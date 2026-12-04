@@ -1,0 +1,9 @@
+# Folderele de compilare Code::Blocks
+bin/
+obj/
+
+# Fișiere temporare și executabile
+*.o
+*.exe
+*.depend
+*.layout
