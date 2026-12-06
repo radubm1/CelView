@@ -2,7 +2,7 @@
 
 **CelView** is a modern, lightweight spreadsheet and data-grid application built to organize, calculate, and visualize tabular data effortlessly. 
 
-<img src = 'celview.png'/>
+<img src = 'CelView.png'/>
 
 ## ✨ Key Features
 * **Fast Grid Engine:** Smooth scrolling and instant cell calculations.
