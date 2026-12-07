@@ -1,0 +1,23 @@
+<map id="Query::into" name="Query::into">
+<area shape="rect" id="Node000001" title="Operație terminală: scrie rezultatele filtrate și transformate într&#45;o zonă destinație." alt="" coords="5,137,91,164"/>
+<area shape="rect" id="Node000002" href="$class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="156,75,230,101"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,135,149,106,145,110,82,139"/>
+<area shape="rect" id="Node000006" href="$class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="139,163,248,189"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="91,155,126,163,121,165,91,161"/>
+<area shape="rect" id="Node000003" href="$class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="296,56,427,83"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="230,81,283,77,278,79,232,86"/>
+<area shape="rect" id="Node000004" href="$class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="496,5,609,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="414,53,487,36,482,38,416,58"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="678,56,766,83"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="427,67,664,68,659,70,428,72"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="600,30,666,52,660,52,600,35"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="692,55,687,47,691,38,703,32,722,29,742,32,754,41,749,40,741,37,722,35,704,37,695,41,693,47,697,57"/>
+<area shape="rect" id="Node000007" href="$class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="308,172,416,199"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="248,176,295,181,290,182,249,182"/>
+<area shape="poly" id="edge11_Node000007_Node000005" title=" " alt="" coords="400,169,474,143,660,87,665,86,476,148,402,174"/>
+<area shape="rect" id="Node000008" href="$class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="490,181,615,208"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="416,185,478,191,473,191,417,191"/>
+<area shape="rect" id="Node000009" href="$struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="475,232,630,259"/>
+<area shape="poly" id="edge12_Node000007_Node000009" title=" " alt="" coords="407,197,496,227,491,227,406,202"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="523,180,518,173,522,163,533,157,553,155,573,157,585,167,580,166,571,162,552,160,535,162,526,167,523,172,528,182"/>
+</map>

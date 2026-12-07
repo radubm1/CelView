@@ -1,0 +1,5 @@
+var searchData=
+[
+  ['points_0',['points',['../struct_regression_result.html#aab2afa786e3646b670307675ef11e9d6',1,'RegressionResult']]],
+  ['pred_1',['pred',['../struct_query.html#a3fa5a4cc0661027a5b1de6d72c304730',1,'Query']]]
+];

@@ -1,0 +1,29 @@
+<map id="register_user_macros" name="register_user_macros">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,152,144"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="43,117,37,109,42,99,56,93,79,91,103,93,118,101,112,103,102,98,78,96,57,98,45,103,43,108,48,116"/>
+<area shape="rect" id="Node000002" href="$class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722" title="Înregistrează o funcție/script sub un nume unic." alt="" coords="227,5,343,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,115,139,79,198,42,216,36,212,39,201,46,142,83,97,119"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#ad274d626f738cd1f5bfe81f446f4c0d4" title=" " alt="" coords="200,80,370,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,115,195,109,190,111,153,120"/>
+<area shape="rect" id="Node000006" href="$dsl_8hpp.html#abf37473fd3da56548d5a49d16352c694" title="Punctul de intrare pentru construirea unui pipeline de interogare pe un interval." alt="" coords="261,155,308,181"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="152,141,248,160,243,162,152,147"/>
+<area shape="rect" id="Node000007" href="$class_sheet.html#aa4bec87e3125aa738809ead797a6c204" title=" " alt="" coords="244,205,326,232"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="103,142,148,166,201,191,232,204,226,204,199,196,146,171,103,147"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="252,79,247,71,251,62,264,55,285,53,307,56,321,65,315,65,306,61,285,59,265,61,255,65,252,71,258,80"/>
+<area shape="rect" id="Node000004" href="$class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="575,83,688,109"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="370,91,562,95,557,96,371,97"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="769,84,857,111"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="688,94,756,97,751,97,688,99"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="782,82,776,75,780,66,793,59,813,57,835,60,848,69,842,68,833,65,813,63,794,65,784,69,782,75,786,85"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="258,158,248,150,249,138,262,131,285,128,314,133,322,140,322,149,317,146,317,142,312,138,285,133,264,136,254,141,253,148,263,159"/>
+<area shape="rect" id="Node000008" href="$class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="418,180,527,207"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="326,211,400,203,405,202,326,216"/>
+<area shape="rect" id="Node000009" href="$class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="577,168,686,195"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="528,187,564,186,559,187,528,192"/>
+<area shape="poly" id="edge15_Node000009_Node000005" title=" " alt="" coords="655,165,735,123,754,117,759,116,737,128,657,170"/>
+<area shape="rect" id="Node000010" href="$class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="751,161,875,188"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="686,177,738,177,732,178,686,182"/>
+<area shape="rect" id="Node000011" href="$struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="736,212,890,239"/>
+<area shape="poly" id="edge16_Node000009_Node000011" title=" " alt="" coords="686,192,743,208,738,208,686,197"/>
+<area shape="poly" id="edge14_Node000010_Node000010" title=" " alt="" coords="782,160,776,153,780,143,793,137,813,135,835,137,847,147,842,146,833,142,813,140,794,142,784,147,782,152,786,162"/>
+</map>

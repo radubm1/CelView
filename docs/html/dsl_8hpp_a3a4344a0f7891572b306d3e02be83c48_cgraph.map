@@ -1,0 +1,6 @@
+<map id="operator&quot;&quot;_c" name="operator&quot;&quot;_c">
+<area shape="rect" id="Node000001" title="Literal definit de utilizator (UDL) pentru crearea celulelor la timp de compilare." alt="" coords="5,29,98,56"/>
+<area shape="rect" id="Node000002" href="$dsl_8hpp.html#a4379115c373d7e2e3024a32e181bd9c2" title="Parsează la timp de compilare un șir de caractere de forma &quot;COL:ROW&quot; (ex: &quot;AA:12&quot;)." alt="" coords="146,29,238,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,40,133,42,127,43,98,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="167,28,163,21,166,11,176,5,192,3,209,5,219,15,214,14,207,10,192,8,178,10,170,14,168,20,172,30"/>
+</map>

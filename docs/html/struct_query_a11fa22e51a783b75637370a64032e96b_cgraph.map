@@ -1,0 +1,13 @@
+<map id="Query::sum" name="Query::sum">
+<area shape="rect" id="Node000001" title="Operație terminală: calculează suma elementelor filtrate și transformate." alt="" coords="5,31,95,57"/>
+<area shape="rect" id="Node000002" href="$class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="143,31,217,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,41,130,44,125,44,95,47"/>
+<area shape="rect" id="Node000003" href="$class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="265,31,396,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="217,41,252,44,247,44,217,47"/>
+<area shape="rect" id="Node000004" href="$class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="444,5,557,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="396,32,426,30,432,29,397,37"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="605,31,693,57"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="397,41,592,44,586,44,397,47"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="558,26,592,34,587,34,557,31"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="623,29,618,22,622,12,632,6,649,4,667,7,678,16,672,15,665,12,649,9,634,11,626,16,624,21,628,32"/>
+</map>
