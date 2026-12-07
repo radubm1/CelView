@@ -40,7 +40,15 @@
 		<Unit filename="imstb_rectpack.h" />
 		<Unit filename="imstb_textedit.h" />
 		<Unit filename="imstb_truetype.h" />
+		<Unit filename="macros.cpp" />
+		<Unit filename="macros.hpp" />
 		<Unit filename="main.cpp" />
+		<Unit filename="regression.cpp" />
+		<Unit filename="regression.hpp" />
+		<Unit filename="sheet.cpp" />
+		<Unit filename="sheet.hpp" />
+		<Unit filename="win32_gl.cpp" />
+		<Unit filename="win32_gl.hpp" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>
