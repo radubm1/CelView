@@ -1,6 +1,4 @@
-<img src = 'logo.png'/>
-
-# CelView
+<img src = 'logo.png'/> # CelView
 
 **CelView** is a modern, lightweight spreadsheet and data-grid application built to organize, calculate, and visualize tabular data effortlessly. 
 
