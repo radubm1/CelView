@@ -8,6 +8,7 @@
 #include <unordered_map>
 #include <functional>
 #include <utility>
+#include <vector>
 
 // 1. Compile-Time Cell & Range Types ("A:3"_c)
 template <uint32_t C, uint32_t R>
@@ -125,6 +126,16 @@ public:
         it->second(s);
         return true;
     }
+
+    std::vector<std::string> get_names() const {
+    std::vector<std::string> names;
+    names.reserve(scripts.size());
+    for (const auto& pair : scripts) {
+        names.push_back(pair.first);
+    }
+    return names;
+}
+
 };
 
 #endif // DSL_HPP_INCLUDED

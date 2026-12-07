@@ -391,6 +391,11 @@ RegressionResult compute_mse_regression(Sheet& sheet, uint32_t col_x, uint32_t c
 }
 
 void register_user_macros(MacroBook<Sheet>& macros) {
+
+    #if __has_include("recorded_macros.hpp")
+        #include "recorded_macros.hpp"
+    #endif
+
     macros.add("tva", [](Sheet& s) {
         double total = from("A:1"_c >> "A:10"_c)
             .filter([](double x) { return x > 20.0; })
@@ -583,7 +588,12 @@ int main() {
 
     MacroBook<Sheet> macros;
     register_user_macros(macros);
-    std::vector<std::string> macro_names = {"tva", "export_b", "predict_c"};
+
+    std::vector<std::string> macro_names;// = {"tva", "export_b", "predict_c"};
+
+    auto saved_names = macros.get_names();
+    macro_names.insert(macro_names.end(), saved_names.begin(), saved_names.end());
+
 
     sheet.set("A:1"_c, "10");
     sheet.set("A:2"_c, "25");
