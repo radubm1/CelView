@@ -1,0 +1,6 @@
+<map id="ImTriangulatorNode" name="ImTriangulatorNode">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,113,141,140"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="157,116,167,127,159,136,141,140,141,135,157,131,162,127,155,121"/>
+<area shape="rect" id="Node000002" href="$struct_im_vec2.html" title=" " alt="" coords="40,5,106,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,46,76,113,70,112,71,49"/>
+</map>

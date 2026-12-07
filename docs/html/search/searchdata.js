@@ -1,11 +1,12 @@
 var indexSectionsWithContent =
 {
-  0: "acdefghimopqrsvw",
+  0: "1234_abcdefghikmopqrstvw✨",
   1: "cmqrsw",
-  2: "dm",
+  2: "cdmrsw",
   3: "acdefgimoprsw",
-  4: "acdhimprsv",
-  5: "c"
+  4: "acdghimprsv",
+  5: "c",
+  6: "1234_abcdefhikmrstw✨"
 };
 
 var indexSectionNames =
@@ -15,7 +16,8 @@ var indexSectionNames =
   2: "files",
   3: "functions",
   4: "variables",
-  5: "typedefs"
+  5: "typedefs",
+  6: "pages"
 };
 
 var indexSectionLabels =
@@ -25,6 +27,7 @@ var indexSectionLabels =
   2: "Files",
   3: "Functions",
   4: "Variables",
-  5: "Typedefs"
+  5: "Typedefs",
+  6: "Pages"
 };
 

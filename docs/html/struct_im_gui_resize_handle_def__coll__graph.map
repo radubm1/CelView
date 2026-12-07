@@ -1,0 +1,5 @@
+<map id="ImGuiResizeHandleDef" name="ImGuiResizeHandleDef">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,189,165,216"/>
+<area shape="rect" id="Node000002" href="$struct_im_vec2.html" title=" " alt="" coords="52,5,118,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,47,88,189,82,188,82,48"/>
+</map>

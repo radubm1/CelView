@@ -1,0 +1,23 @@
+<map id="ExampleAssetsBrowser" name="ExampleAssetsBrowser">
+<area shape="rect" id="Node000001" title=" " alt="" coords="241,520,403,547"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="15,400,197,427"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,432,301,518,297,521,142,437"/>
+<area shape="rect" id="Node000003" href="$struct_example_asset.html" title=" " alt="" coords="49,301,155,328"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="104,341,108,400,103,399,102,346"/>
+<area shape="rect" id="Node000004" href="$struct_im_gui_table_sort_specs.html" title=" " alt="" coords="28,203,176,229"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="103,243,105,301,99,301,101,248"/>
+<area shape="rect" id="Node000005" href="$struct_im_gui_table_column_sort_specs.html" title=" " alt="" coords="5,104,199,131"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="102,144,105,203,99,202,102,149"/>
+<area shape="rect" id="Node000006" href="$struct_example_selection_with_deletion.html" title=" " alt="" coords="221,400,423,427"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="324,441,324,521,320,518,320,444"/>
+<area shape="rect" id="Node000007" href="$struct_im_gui_selection_basic_storage.html" title=" " alt="" coords="228,301,416,328"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="324,342,324,401,320,399,320,346"/>
+<area shape="rect" id="Node000008" href="$struct_im_gui_storage.html" title=" " alt="" coords="271,203,373,229"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="323,243,324,302,320,300,321,247"/>
+<area shape="rect" id="Node000009" href="$struct_im_vector.html" title=" " alt="" coords="223,104,424,131"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="324,144,325,203,320,202,322,149"/>
+<area shape="rect" id="Node000010" href="$struct_im_gui_storage_pair.html" title=" " alt="" coords="261,5,386,32"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="324,45,326,104,321,103,322,50"/>
+<area shape="rect" id="Node000011" href="$struct_im_vec2.html" title=" " alt="" coords="447,400,512,427"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="459,437,428,469,392,498,350,522,348,517,388,494,424,465,454,439"/>
+</map>

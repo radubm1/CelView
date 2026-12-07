@@ -1,0 +1,13 @@
+<map id="ExampleAppConsole" name="ExampleAppConsole">
+<area shape="rect" id="Node000001" title=" " alt="" coords="173,339,316,365"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="5,219,137,245"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,252,190,312,227,338,222,338,188,317,100,257"/>
+<area shape="rect" id="Node000003" href="$struct_im_vector.html" title=" " alt="" coords="161,219,328,245"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,260,247,339,242,337,242,263"/>
+<area shape="rect" id="Node000004" href="$struct_im_gui_text_filter.html" title=" " alt="" coords="352,219,462,245"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="389,256,360,288,326,317,280,341,278,336,323,312,357,285,384,259"/>
+<area shape="rect" id="Node000005" href="$struct_im_vector.html" title=" " alt="" coords="320,104,494,147"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="409,160,409,219,405,217,405,164"/>
+<area shape="rect" id="Node000006" href="$struct_im_gui_text_filter_item.html" title=" " alt="" coords="339,5,475,32"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="408,45,409,105,405,102,406,50"/>
+</map>

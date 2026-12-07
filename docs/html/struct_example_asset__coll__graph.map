@@ -1,0 +1,7 @@
+<map id="ExampleAsset" name="ExampleAsset">
+<area shape="rect" id="Node000001" title=" " alt="" coords="49,203,155,229"/>
+<area shape="rect" id="Node000002" href="$struct_im_gui_table_sort_specs.html" title=" " alt="" coords="28,104,176,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,145,105,203,99,202,100,148"/>
+<area shape="rect" id="Node000003" href="$struct_im_gui_table_column_sort_specs.html" title=" " alt="" coords="5,5,199,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,45,105,104,99,103,101,50"/>
+</map>

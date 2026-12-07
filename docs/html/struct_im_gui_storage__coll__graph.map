@@ -1,0 +1,7 @@
+<map id="ImGuiStorage" name="ImGuiStorage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="55,203,156,229"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="5,104,206,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,145,108,203,103,202,103,148"/>
+<area shape="rect" id="Node000003" href="$struct_im_gui_storage_pair.html" title=" " alt="" coords="43,5,168,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,45,108,104,103,103,104,50"/>
+</map>

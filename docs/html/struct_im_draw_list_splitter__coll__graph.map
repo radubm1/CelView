@@ -1,0 +1,24 @@
+<map id="ImDrawListSplitter" name="ImDrawListSplitter">
+<area shape="rect" id="Node000001" title=" " alt="" coords="121,813,250,840"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="90,715,281,741"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,755,188,814,183,812,184,759"/>
+<area shape="rect" id="Node000003" href="$struct_im_draw_channel.html" title=" " alt="" coords="128,616,243,643"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="187,656,188,715,183,714,184,661"/>
+<area shape="rect" id="Node000004" href="$struct_im_vector.html" title=" " alt="" coords="5,517,177,544"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="114,553,176,615,171,617,114,558"/>
+<area shape="rect" id="Node000005" href="$struct_im_draw_cmd.html" title=" " alt="" coords="43,419,139,445"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="91,458,94,517,88,517,91,464"/>
+<area shape="rect" id="Node000006" href="$struct_im_vec4.html" title=" " alt="" coords="14,320,80,347"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="47,360,58,393,78,417,73,419,54,396,48,365"/>
+<area shape="rect" id="Node000007" href="$struct_im_texture_ref.html" title=" " alt="" coords="104,320,204,347"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="137,362,117,396,102,419,97,417,113,393,139,357"/>
+<area shape="rect" id="Node000008" href="$struct_im_texture_data.html" title=" " alt="" coords="100,221,207,248"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="154,261,156,320,151,319,153,266"/>
+<area shape="rect" id="Node000009" href="$struct_im_texture_rect.html" title=" " alt="" coords="100,5,207,32"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="150,45,146,104,146,149,154,221,149,221,141,149,141,104,149,50"/>
+<area shape="rect" id="Node000010" href="$struct_im_vector.html" title=" " alt="" coords="234,113,417,140"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="186,38,308,112,303,114,188,43"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="291,151,176,223,172,219,294,146"/>
+<area shape="rect" id="Node000011" href="$struct_im_vector.html" title=" " alt="" coords="201,517,362,544"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="265,555,234,594,206,617,202,614,230,590,262,559"/>
+</map>

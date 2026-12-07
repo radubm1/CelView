@@ -1,0 +1,9 @@
+<map id="ImPool&lt; T &gt;" name="ImPool&lt; T &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="59,301,152,328"/>
+<area shape="rect" id="Node000002" href="$struct_im_gui_storage.html" title=" " alt="" coords="55,203,156,229"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,243,108,302,103,300,103,247"/>
+<area shape="rect" id="Node000003" href="$struct_im_vector.html" title=" " alt="" coords="5,104,206,131"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,144,108,203,103,202,104,149"/>
+<area shape="rect" id="Node000004" href="$struct_im_gui_storage_pair.html" title=" " alt="" coords="43,5,168,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="106,45,108,104,103,103,105,50"/>
+</map>

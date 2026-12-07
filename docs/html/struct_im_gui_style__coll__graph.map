@@ -1,0 +1,7 @@
+<map id="ImGuiStyle" name="ImGuiStyle">
+<area shape="rect" id="Node000001" title=" " alt="" coords="87,317,173,344"/>
+<area shape="rect" id="Node000002" href="$struct_im_vec2.html" title=" " alt="" coords="5,5,71,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="29,50,20,97,12,161,12,196,17,230,26,262,42,292,62,310,89,322,84,324,59,314,38,295,21,264,11,231,7,196,6,161,14,96,29,44"/>
+<area shape="rect" id="Node000003" href="$struct_im_vec4.html" title=" " alt="" coords="189,5,255,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="228,45,234,97,234,161,223,230,211,264,195,295,182,309,166,319,163,314,178,305,190,292,206,262,218,229,229,161,229,97,226,49"/>
+</map>

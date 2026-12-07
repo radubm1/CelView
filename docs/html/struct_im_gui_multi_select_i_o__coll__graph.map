@@ -1,0 +1,7 @@
+<map id="ImGuiMultiSelectIO" name="ImGuiMultiSelectIO">
+<area shape="rect" id="Node000001" title=" " alt="" coords="25,219,160,245"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="5,104,180,147"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,161,95,219,90,217,90,164"/>
+<area shape="rect" id="Node000003" href="$struct_im_gui_selection_request.html" title=" " alt="" coords="13,5,172,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,45,95,104,90,103,91,50"/>
+</map>

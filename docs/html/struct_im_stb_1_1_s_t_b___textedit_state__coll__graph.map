@@ -1,0 +1,7 @@
+<map id="ImStb::STB_TexteditState" name="ImStb::STB_TexteditState">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,203,180,229"/>
+<area shape="rect" id="Node000002" href="$struct_im_stb_1_1_stb_undo_state.html" title=" " alt="" coords="19,104,166,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,145,95,203,90,202,90,148"/>
+<area shape="rect" id="Node000003" href="$struct_im_stb_1_1_stb_undo_record.html" title=" " alt="" coords="14,5,171,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,45,95,104,90,103,91,50"/>
+</map>

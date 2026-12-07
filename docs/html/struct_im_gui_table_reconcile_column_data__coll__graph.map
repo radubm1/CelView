@@ -1,0 +1,9 @@
+<map id="ImGuiTableReconcileColumnData" name="ImGuiTableReconcileColumnData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,323,224,349"/>
+<area shape="rect" id="Node000002" href="$struct_im_gui_table_column.html" title=" " alt="" coords="48,224,181,251"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,265,117,323,112,322,112,268"/>
+<area shape="rect" id="Node000003" href="$struct_im_rect.html" title=" " alt="" coords="82,125,147,152"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="116,165,117,224,112,223,113,170"/>
+<area shape="rect" id="Node000004" href="$struct_im_vec2.html" title=" " alt="" coords="82,5,147,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="115,45,117,125,112,124,114,50"/>
+</map>

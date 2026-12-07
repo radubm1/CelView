@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="download.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
    <div id="projectname">CelView
    </div>
@@ -113,25 +113,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_query.h
 </div><!--header-->
 <div class="contents">
 
-<p>Reprezintă o interogare (query) compusă la timp de compilare asupra unui interval.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;<a class="el" href="dsl_8hpp_source.html">dsl.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4edca568c92d1e5e1994324e2dedef5f" id="r_a4edca568c92d1e5e1994324e2dedef5f"><td class="memTemplParams" colspan="2">template&lt;typename NextPred&gt; </td></tr>
 <tr class="memitem:a4edca568c92d1e5e1994324e2dedef5f template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a4edca568c92d1e5e1994324e2dedef5f">filter</a> (NextPred p) const</td></tr>
-<tr class="memdesc:a4edca568c92d1e5e1994324e2dedef5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adaugă o condiție suplimentară de filtrare (combinată prin AND logic cu filtrele anterioare).  <br /></td></tr>
 <tr class="memitem:aff482af5a7cd46ffae62046fb7e2b43d" id="r_aff482af5a7cd46ffae62046fb7e2b43d"><td class="memTemplParams" colspan="2">template&lt;typename NextMap&gt; </td></tr>
 <tr class="memitem:aff482af5a7cd46ffae62046fb7e2b43d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aff482af5a7cd46ffae62046fb7e2b43d">map</a> (NextMap m) const</td></tr>
-<tr class="memdesc:aff482af5a7cd46ffae62046fb7e2b43d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adaugă o transformare asupra valorilor care au trecut de filtre.  <br /></td></tr>
 <tr class="memitem:a11fa22e51a783b75637370a64032e96b" id="r_a11fa22e51a783b75637370a64032e96b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </td></tr>
 <tr class="memitem:a11fa22e51a783b75637370a64032e96b template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a11fa22e51a783b75637370a64032e96b">sum</a> (const <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
-<tr class="memdesc:a11fa22e51a783b75637370a64032e96b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operație terminală: calculează suma elementelor filtrate și transformate.  <br /></td></tr>
 <tr class="memitem:a92d1ba673b57ad15a1c86bab726cc4ce" id="r_a92d1ba673b57ad15a1c86bab726cc4ce"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>, uint32_t DC, uint32_t DR&gt; </td></tr>
 <tr class="memitem:a92d1ba673b57ad15a1c86bab726cc4ce template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a92d1ba673b57ad15a1c86bab726cc4ce">into</a> (<a class="el" href="class_sheet.html">Sheet</a> &amp;s, <a class="el" href="struct_cell.html">Cell</a>&lt; DC, DR &gt;) const</td></tr>
-<tr class="memdesc:a92d1ba673b57ad15a1c86bab726cc4ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operație terminală: scrie rezultatele filtrate și transformate într-o zonă destinație.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -139,19 +132,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a3fa5a4cc0661027a5b1de6d72c304730" id="r_a3fa5a4cc0661027a5b1de6d72c304730"><td class="memItemLeft">Pred&#160;</td><td class="memItemRight"><a class="el" href="#a3fa5a4cc0661027a5b1de6d72c304730">pred</a></td></tr>
 <tr class="memitem:a263d9f25b5be3fd0156cb7f0f8bf94c5" id="r_a263d9f25b5be3fd0156cb7f0f8bf94c5"><td class="memItemLeft">MapFn&#160;</td><td class="memItemRight"><a class="el" href="#a263d9f25b5be3fd0156cb7f0f8bf94c5">map_fn</a></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename SrcRange, typename Pred, typename MapFn&gt;<br />
-struct Query&lt; SrcRange, Pred, MapFn &gt;</div><p>Reprezintă o interogare (query) compusă la timp de compilare asupra unui interval. </p>
-<p>Implementează un model de tip <em>lazy evaluation</em> (evaluare leneșă): operațiile <span class="tt"><a class="el" href="#a4edca568c92d1e5e1994324e2dedef5f" title="Adaugă o condiție suplimentară de filtrare (combinată prin AND logic cu filtrele anterioare).">filter</a></span> și <span class="tt"><a class="el" href="#aff482af5a7cd46ffae62046fb7e2b43d" title="Adaugă o transformare asupra valorilor care au trecut de filtre.">map</a></span> doar compun funcții lambda noi în tipul obiectului, fără a parcurge datele până la apelul unei operații terminale (<span class="tt"><a class="el" href="#a11fa22e51a783b75637370a64032e96b" title="Operație terminală: calculează suma elementelor filtrate și transformate.">sum</a></span> sau <span class="tt"><a class="el" href="#a92d1ba673b57ad15a1c86bab726cc4ce" title="Operație terminală: scrie rezultatele filtrate și transformate într-o zonă destinație.">into</a></span>).</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">SrcRange</td><td>Tipul intervalului sursă (<span class="tt"><a class="el" href="struct_range.html" title="Reprezintă un interval rectangular normalizat (stânga-sus -&gt; dreapta-jos) la timp de compilare.">Range</a>&lt;...&gt;</span>). </td></tr>
-    <tr><td class="paramname">Pred</td><td>Tipul predicatului de filtrare (<span class="tt">double -&gt; bool</span>). </td></tr>
-    <tr><td class="paramname">MapFn</td><td>Tipul funcției de transformare (<span class="tt">double -&gt; double</span>). </td></tr>
-  </table>
-  </dd>
-</dl>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a4edca568c92d1e5e1994324e2dedef5f" name="a4edca568c92d1e5e1994324e2dedef5f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4edca568c92d1e5e1994324e2dedef5f">&#9670;&#160;</a></span>filter()</h2>
 
@@ -178,15 +159,6 @@ template&lt;typename NextPred&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Adaugă o condiție suplimentară de filtrare (combinată prin AND logic cu filtrele anterioare). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">p</td><td>Funcție/lambda cu semnătura <span class="tt">bool(double)</span>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Un nou obiect <span class="tt"><a class="el" href="struct_query.html" title="Reprezintă o interogare (query) compusă la timp de compilare asupra unui interval.">Query</a></span> cu predicatul compus. </dd></dl>
 
 </div>
 </div>
@@ -220,30 +192,12 @@ template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>, uint32_t D
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Operație terminală: scrie rezultatele filtrate și transformate într-o zonă destinație. </p>
-<p>Parcurge intervalul sursă rând cu rând. Elementele care trec de filtru sunt compactate spre stânga pe rândul curent al destinației. Rândul destinație avansează doar dacă cel puțin o celulă a fost scrisă pe rândul sursă curent (elimină rândurile goale).</p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname"><a class="el" href="class_sheet.html">Sheet</a></td><td>Orice tip de tabel care expune <span class="tt">at(c, r)</span> și <span class="tt">set_raw(c, r, val)</span>. </td></tr>
-    <tr><td class="paramname">DC</td><td>Coloana de start a destinației. </td></tr>
-    <tr><td class="paramname">DR</td><td>Rândul de start a destinației. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>Referință către foaia de calcul în care se face scrierea. </td></tr>
-    <tr><td class="paramname">dest</td><td>Celula de ancoră (stânga-sus) a destinației (ex: <span class="tt">"E:1"_c</span>). </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="struct_query_a92d1ba673b57ad15a1c86bab726cc4ce_cgraph.png" border="0" usemap="#astruct_query_a92d1ba673b57ad15a1c86bab726cc4ce_cgraph" loading="lazy" alt=""/></div>
 <map name="astruct_query_a92d1ba673b57ad15a1c86bab726cc4ce_cgraph" id="astruct_query_a92d1ba673b57ad15a1c86bab726cc4ce_cgraph">
-<area shape="rect" title="Operație terminală: scrie rezultatele filtrate și transformate într&#45;o zonă destinație." alt="" coords="5,137,91,164"/>
+<area shape="rect" title=" " alt="" coords="5,137,91,164"/>
 <area shape="rect" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="156,75,230,101"/>
 <area shape="poly" title=" " alt="" coords="80,135,149,106,145,110,82,139"/>
 <area shape="rect" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="139,163,248,189"/>
@@ -252,7 +206,7 @@ Here is the call graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="230,81,283,77,278,79,232,86"/>
 <area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="496,5,609,32"/>
 <area shape="poly" title=" " alt="" coords="414,53,487,36,482,38,416,58"/>
-<area shape="rect" href="main_8cpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="678,56,766,83"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="678,56,766,83"/>
 <area shape="poly" title=" " alt="" coords="427,67,664,68,659,70,428,72"/>
 <area shape="poly" title=" " alt="" coords="600,30,666,52,660,52,600,35"/>
 <area shape="poly" title=" " alt="" coords="692,55,687,47,691,38,703,32,722,29,742,32,754,41,749,40,741,37,722,35,704,37,695,41,693,47,697,57"/>
@@ -296,15 +250,6 @@ template&lt;typename NextMap&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Adaugă o transformare asupra valorilor care au trecut de filtre. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">m</td><td>Funcție/lambda cu semnătura <span class="tt">double(double)</span>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Un nou obiect <span class="tt"><a class="el" href="struct_query.html" title="Reprezintă o interogare (query) compusă la timp de compilare asupra unui interval.">Query</a></span> cu funcția de mapare compusă (<span class="tt">m(prev(v))</span>). </dd></dl>
-
 </div>
 </div>
 <a id="a11fa22e51a783b75637370a64032e96b" name="a11fa22e51a783b75637370a64032e96b"></a>
@@ -333,34 +278,19 @@ template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Operație terminală: calculează suma elementelor filtrate și transformate. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname"><a class="el" href="class_sheet.html">Sheet</a></td><td>Orice tip de tabel care expune metoda <span class="tt">double at(uint32_t c, uint32_t r) const</span>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>Referință constantă către foaia de calcul. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Suma valorilor rezultate. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="struct_query_a11fa22e51a783b75637370a64032e96b_cgraph.png" border="0" usemap="#astruct_query_a11fa22e51a783b75637370a64032e96b_cgraph" loading="lazy" alt=""/></div>
 <map name="astruct_query_a11fa22e51a783b75637370a64032e96b_cgraph" id="astruct_query_a11fa22e51a783b75637370a64032e96b_cgraph">
-<area shape="rect" title="Operație terminală: calculează suma elementelor filtrate și transformate." alt="" coords="5,31,95,57"/>
+<area shape="rect" title=" " alt="" coords="5,31,95,57"/>
 <area shape="rect" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="143,31,217,57"/>
 <area shape="poly" title=" " alt="" coords="95,41,130,44,125,44,95,47"/>
 <area shape="rect" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="265,31,396,57"/>
 <area shape="poly" title=" " alt="" coords="217,41,252,44,247,44,217,47"/>
 <area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="444,5,557,32"/>
 <area shape="poly" title=" " alt="" coords="396,32,426,30,432,29,397,37"/>
-<area shape="rect" href="main_8cpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="605,31,693,57"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="605,31,693,57"/>
 <area shape="poly" title=" " alt="" coords="397,41,592,44,586,44,397,47"/>
 <area shape="poly" title=" " alt="" coords="558,26,592,34,587,34,557,31"/>
 <area shape="poly" title=" " alt="" coords="623,29,618,22,622,12,632,6,649,4,667,7,678,16,672,15,665,12,649,9,634,11,626,16,624,21,628,32"/>

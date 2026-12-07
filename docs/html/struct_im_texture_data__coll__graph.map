@@ -1,0 +1,8 @@
+<map id="ImTextureData" name="ImTextureData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,221,113,248"/>
+<area shape="rect" id="Node000002" href="$struct_im_texture_rect.html" title=" " alt="" coords="5,5,113,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,45,52,104,52,149,60,221,54,221,46,149,46,104,54,50"/>
+<area shape="rect" id="Node000003" href="$struct_im_vector.html" title=" " alt="" coords="139,113,323,140"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="93,38,213,111,208,114,92,43"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,150,81,223,78,219,196,146"/>
+</map>

@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="download.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
    <div id="projectname">CelView
    </div>
@@ -113,28 +113,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_macro_bo
 </div><!--header-->
 <div class="contents">
 
-<p>Container pentru stocarea și executarea dinamică (la runtime) a scripturilor definite la timp de compilare.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;<a class="el" href="dsl_8hpp_source.html">dsl.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aecd3a8623c74e1f2d2fd0760b11cf722" id="r_aecd3a8623c74e1f2d2fd0760b11cf722"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aecd3a8623c74e1f2d2fd0760b11cf722">add</a> (const std::string &amp;name, std::function&lt; void(<a class="el" href="class_sheet.html">Sheet</a> &amp;)&gt; fn)</td></tr>
-<tr class="memdesc:aecd3a8623c74e1f2d2fd0760b11cf722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Înregistrează o funcție/script sub un nume unic.  <br /></td></tr>
 <tr class="memitem:a80441477fa865fb78f95588f5d6952f9" id="r_a80441477fa865fb78f95588f5d6952f9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a80441477fa865fb78f95588f5d6952f9">exec</a> (const std::string &amp;name, <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
-<tr class="memdesc:a80441477fa865fb78f95588f5d6952f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execută macro-ul asociat numelui dat pe foaia de calcul specificată.  <br /></td></tr>
+<tr class="memitem:a818859c4c821ad26205b82609703ed03" id="r_a818859c4c821ad26205b82609703ed03"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a818859c4c821ad26205b82609703ed03">get_names</a> () const</td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt;<br />
-class MacroBook&lt; Sheet &gt;</div><p>Container pentru stocarea și executarea dinamică (la runtime) a scripturilor definite la timp de compilare. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname"><a class="el" href="class_sheet.html">Sheet</a></td><td>Tipul foii de calcul asupra căreia operează macro-urile. </td></tr>
-  </table>
-  </dd>
-</dl>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aecd3a8623c74e1f2d2fd0760b11cf722" name="aecd3a8623c74e1f2d2fd0760b11cf722"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecd3a8623c74e1f2d2fd0760b11cf722">&#9670;&#160;</a></span>add()</h2>
 
@@ -163,15 +150,6 @@ template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Înregistrează o funcție/script sub un nume unic. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>Identificatorul macro-ului. </td></tr>
-    <tr><td class="paramname">fn</td><td>Funcția sau lambda-ul care primește <span class="tt"><a class="el" href="class_sheet.html">Sheet</a>&amp;</span> și execută transformările. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -204,15 +182,32 @@ template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Execută macro-ul asociat numelui dat pe foaia de calcul specificată. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">name</td><td>Numele macro-ului de executat. </td></tr>
-    <tr><td class="paramname">s</td><td>Referință către foaia de calcul țintă. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> dacă macro-ul a fost găsit și executat, <span class="tt">false</span> altfel. </dd></dl>
+</div>
+</div>
+<a id="a818859c4c821ad26205b82609703ed03" name="a818859c4c821ad26205b82609703ed03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a818859c4c821ad26205b82609703ed03">&#9670;&#160;</a></span>get_names()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; <a class="el" href="class_macro_book.html">MacroBook</a>&lt; <a class="el" href="class_sheet.html">Sheet</a> &gt;::get_names </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

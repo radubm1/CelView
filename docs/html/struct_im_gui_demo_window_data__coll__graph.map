@@ -1,0 +1,11 @@
+<map id="ImGuiDemoWindowData" name="ImGuiDemoWindowData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,203,172,229"/>
+<area shape="rect" id="Node000002" href="$struct_example_tree_node.html" title=" " alt="" coords="172,104,301,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,136,154,157,125,181,101,204,98,200,121,177,151,152,183,138"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="317,108,328,117,320,126,302,129,301,124,317,121,323,117,316,113"/>
+<area shape="rect" id="Node000003" href="$struct_im_vector.html" title=" " alt="" coords="196,203,410,229"/>
+<area shape="poly" id="edge4_Node000003_Node000002" title=" " alt="" coords="230,144,230,162,235,177,246,190,263,203,258,202,243,194,230,180,225,163,226,148"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="290,187,272,156,251,134,253,129,276,153,295,189"/>
+<area shape="rect" id="Node000004" href="$struct_im_vec2.html" title=" " alt="" coords="204,5,269,32"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="238,46,239,105,234,103,235,50"/>
+</map>

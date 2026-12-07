@@ -25,6 +25,11 @@
 var NAVTREE =
 [
   [ "CelView", "index.html", [
+    [ "Contributing to CelView", "md__c_o_n_t_r_i_b_u_t_i_n_g.html", [
+      [ "How to Contribute", "md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1", null ],
+      [ "Rules", "md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md2", null ]
+    ] ],
+    [ "README", "md__r_e_a_d_m_e.html", null ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -39,6 +44,7 @@ var NAVTREE =
       [ "File Members", "globals.html", [
         [ "All", "globals.html", null ],
         [ "Functions", "globals_func.html", null ],
+        [ "Variables", "globals_vars.html", null ],
         [ "Typedefs", "globals_type.html", null ]
       ] ]
     ] ]

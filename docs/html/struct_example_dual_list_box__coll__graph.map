@@ -1,0 +1,13 @@
+<map id="ExampleDualListBox" name="ExampleDualListBox">
+<area shape="rect" id="Node000001" title=" " alt="" coords="43,400,186,427"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="5,301,152,328"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,341,113,400,107,400,87,345"/>
+<area shape="rect" id="Node000003" href="$struct_im_gui_selection_basic_storage.html" title=" " alt="" coords="176,301,365,328"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="240,337,136,402,134,397,235,336"/>
+<area shape="rect" id="Node000004" href="$struct_im_gui_storage.html" title=" " alt="" coords="220,203,321,229"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="272,243,273,302,268,300,269,247"/>
+<area shape="rect" id="Node000005" href="$struct_im_vector.html" title=" " alt="" coords="170,104,371,131"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="272,144,273,203,268,202,269,149"/>
+<area shape="rect" id="Node000006" href="$struct_im_gui_storage_pair.html" title=" " alt="" coords="208,5,333,32"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="272,45,273,104,268,103,269,50"/>
+</map>

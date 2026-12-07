@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['points_0',['points',['../struct_regression_result.html#aab2afa786e3646b670307675ef11e9d6',1,'RegressionResult']]],
-  ['pred_1',['pred',['../struct_query.html#a3fa5a4cc0661027a5b1de6d72c304730',1,'Query']]]
+  ['map_5ffn_0',['map_fn',['../struct_query.html#a263d9f25b5be3fd0156cb7f0f8bf94c5',1,'Query']]],
+  ['mse_1',['mse',['../struct_regression_result.html#acb873cd09644d42106d6189eda20b693',1,'RegressionResult']]],
+  ['msg_2',['msg',['../struct_cell_error.html#af8b420697f27a8bcdb7dacc1fab411c1',1,'CellError']]]
 ];

@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['active_0',['active',['../struct_macro_recorder.html#a571ebe63a52e08a54a102a35ab1f08b3',1,'MacroRecorder']]],
-  ['add_1',['add',['../class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722',1,'MacroBook']]],
-  ['at_2',['at',['../class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc',1,'Sheet']]]
+  ['1_20compile_20time_20address_20translation_20a_3a1_20_5fc_20b_3a10_20_5fc_0',['1. Compile-Time Address Translation (&lt;span class=&quot;tt&quot;&gt;&quot;A:1&quot;_c &amp;gt;&amp;gt; &quot;B:10&quot;_c&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md4',1,'']]]
 ];

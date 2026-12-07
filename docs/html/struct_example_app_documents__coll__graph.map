@@ -1,0 +1,13 @@
+<map id="ExampleAppDocuments" name="ExampleAppDocuments">
+<area shape="rect" id="Node000001" title=" " alt="" coords="123,301,286,328"/>
+<area shape="rect" id="Node000002" href="$struct_im_vector.html" title=" " alt="" coords="117,203,292,229"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,243,207,302,202,300,202,247"/>
+<area shape="rect" id="Node000003" href="$struct_my_document.html" title=" " alt="" coords="155,104,254,131"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="138,130,106,141,72,156,40,177,16,204,9,222,11,237,21,251,37,263,82,284,135,300,131,302,80,289,34,268,17,254,6,239,3,221,11,201,37,173,69,151,104,136,141,127"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="206,144,207,203,202,202,203,149"/>
+<area shape="rect" id="Node000005" href="$struct_im_vector.html" title=" " alt="" coords="316,203,501,229"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="245,135,384,201,379,203,244,140"/>
+<area shape="rect" id="Node000004" href="$struct_im_vec4.html" title=" " alt="" coords="172,5,237,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="206,45,207,104,202,103,203,50"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="372,236,286,280,234,303,232,298,283,275,367,237"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="ImGuiNextWindowData" name="ImGuiNextWindowData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,328,165,355"/>
+<area shape="rect" id="Node000002" href="$struct_im_vec2.html" title=" " alt="" coords="52,5,118,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,45,79,125,77,191,79,256,86,328,81,327,74,256,72,191,74,125,82,50"/>
+<area shape="rect" id="Node000003" href="$struct_im_rect.html" title=" " alt="" coords="222,177,286,204"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="112,39,158,78,206,124,248,177,243,177,202,127,155,82,113,45"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,215,206,258,154,299,108,330,105,325,151,295,202,254,235,218"/>
+</map>

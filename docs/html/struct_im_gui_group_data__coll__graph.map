@@ -1,0 +1,7 @@
+<map id="ImGuiGroupData" name="ImGuiGroupData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="76,168,195,195"/>
+<area shape="rect" id="Node000002" href="$struct_im_vec2.html" title=" " alt="" coords="5,5,71,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="31,45,28,95,32,120,42,142,57,157,78,169,73,170,54,162,37,146,26,122,23,95,30,50"/>
+<area shape="rect" id="Node000003" href="$struct_im_vec1.html" title=" " alt="" coords="201,5,267,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,46,229,96,221,122,207,146,192,160,174,170,172,165,189,155,203,142,216,120,224,95,232,49"/>
+</map>

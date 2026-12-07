@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="download.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
    <div id="projectname">CelView
    </div>
@@ -113,27 +113,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_range.h
 </div><!--header-->
 <div class="contents">
 
-<p>Reprezintă un interval rectangular normalizat (stânga-sus -&gt; dreapta-jos) la timp de compilare.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;<a class="el" href="dsl_8hpp_source.html">dsl.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:a528418beaf1724d874bd70b2c4b78a7e" id="r_a528418beaf1724d874bd70b2c4b78a7e"><td class="memItemLeft">static constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a528418beaf1724d874bd70b2c4b78a7e">c1</a> = (C1 &lt; C2) ? C1 : C2</td></tr>
-<tr class="memdesc:a528418beaf1724d874bd70b2c4b78a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloana de start (minimă).  <br /></td></tr>
 <tr class="memitem:abe74254f6c11ae5282874a2759fa5c6f" id="r_abe74254f6c11ae5282874a2759fa5c6f"><td class="memItemLeft">static constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#abe74254f6c11ae5282874a2759fa5c6f">r1</a> = (R1 &lt; R2) ? R1 : R2</td></tr>
-<tr class="memdesc:abe74254f6c11ae5282874a2759fa5c6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rândul de start (minim).  <br /></td></tr>
 <tr class="memitem:a08583a9e3384780a3c26ef9470b18789" id="r_a08583a9e3384780a3c26ef9470b18789"><td class="memItemLeft">static constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a08583a9e3384780a3c26ef9470b18789">c2</a> = (C1 &gt; C2) ? C1 : C2</td></tr>
-<tr class="memdesc:a08583a9e3384780a3c26ef9470b18789"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coloana de final (maximă).  <br /></td></tr>
 <tr class="memitem:ad41d829f6bd1afed276d4e6a435a44a5" id="r_ad41d829f6bd1afed276d4e6a435a44a5"><td class="memItemLeft">static constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ad41d829f6bd1afed276d4e6a435a44a5">r2</a> = (R1 &gt; R2) ? R1 : R2</td></tr>
-<tr class="memdesc:ad41d829f6bd1afed276d4e6a435a44a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rândul de final (maxim).  <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;uint32_t C1, uint32_t R1, uint32_t C2, uint32_t R2&gt;<br />
-struct Range&lt; C1, R1, C2, R2 &gt;</div><p>Reprezintă un interval rectangular normalizat (stânga-sus -&gt; dreapta-jos) la timp de compilare. </p>
-<p>Normalizează automat coordonatele astfel încât <span class="tt">(<a class="el" href="#a528418beaf1724d874bd70b2c4b78a7e" title="Coloana de start (minimă).">c1</a>, <a class="el" href="#abe74254f6c11ae5282874a2759fa5c6f" title="Rândul de start (minim).">r1</a>)</span> să fie întotdeauna colțul din stânga-sus, iar <span class="tt">(<a class="el" href="#a08583a9e3384780a3c26ef9470b18789" title="Coloana de final (maximă).">c2</a>, <a class="el" href="#ad41d829f6bd1afed276d4e6a435a44a5" title="Rândul de final (maxim).">r2</a>)</span> colțul din dreapta-jos, indiferent de ordinea în care au fost date celulele. </p>
-</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a528418beaf1724d874bd70b2c4b78a7e" name="a528418beaf1724d874bd70b2c4b78a7e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a528418beaf1724d874bd70b2c4b78a7e">&#9670;&#160;</a></span>c1</h2>
 
@@ -155,8 +144,6 @@ template&lt;uint32_t C1, uint32_t R1, uint32_t C2, uint32_t R2&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Coloana de start (minimă). </p>
 
 </div>
 </div>
@@ -182,8 +169,6 @@ template&lt;uint32_t C1, uint32_t R1, uint32_t C2, uint32_t R2&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Coloana de final (maximă). </p>
-
 </div>
 </div>
 <a id="abe74254f6c11ae5282874a2759fa5c6f" name="abe74254f6c11ae5282874a2759fa5c6f"></a>
@@ -208,8 +193,6 @@ template&lt;uint32_t C1, uint32_t R1, uint32_t C2, uint32_t R2&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Rândul de start (minim). </p>
-
 </div>
 </div>
 <a id="ad41d829f6bd1afed276d4e6a435a44a5" name="ad41d829f6bd1afed276d4e6a435a44a5"></a>
@@ -233,8 +216,6 @@ template&lt;uint32_t C1, uint32_t R1, uint32_t C2, uint32_t R2&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Rândul de final (maxim). </p>
 
 </div>
 </div>

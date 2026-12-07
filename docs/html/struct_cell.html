@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="download.jpg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
    <div id="projectname">CelView
    </div>
@@ -113,35 +113,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_cell.ht
 </div><!--header-->
 <div class="contents">
 
-<p>Reprezintă o coordonată de celulă (coloană, rând) indexată de la zero, evaluată la timp de compilare.  
- <a href="#details">More...</a></p>
-
 <p><code>#include &lt;<a class="el" href="dsl_8hpp_source.html">dsl.hpp</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5b3a3d1324140ea67e11a0c2202bf97a" id="r_a5b3a3d1324140ea67e11a0c2202bf97a"><td class="memTemplParams" colspan="2">template&lt;int32_t DC, int32_t DR&gt; </td></tr>
 <tr class="memitem:a5b3a3d1324140ea67e11a0c2202bf97a template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5b3a3d1324140ea67e11a0c2202bf97a">shift</a> () const</td></tr>
-<tr class="memdesc:a5b3a3d1324140ea67e11a0c2202bf97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returnează o nouă celulă decalată față de poziția curentă.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:aae3264f1ce0990662c8d4dfae5684d1d" id="r_aae3264f1ce0990662c8d4dfae5684d1d"><td class="memItemLeft">static constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aae3264f1ce0990662c8d4dfae5684d1d">col</a> = C</td></tr>
-<tr class="memdesc:aae3264f1ce0990662c8d4dfae5684d1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indexul coloanei (0-based).  <br /></td></tr>
 <tr class="memitem:ad0b524662092cc13306d369e06f869c6" id="r_ad0b524662092cc13306d369e06f869c6"><td class="memItemLeft">static constexpr uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ad0b524662092cc13306d369e06f869c6">row</a> = R</td></tr>
-<tr class="memdesc:ad0b524662092cc13306d369e06f869c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indexul rândului (0-based).  <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><div class="compoundTemplParams">template&lt;uint32_t C, uint32_t R&gt;<br />
-struct Cell&lt; C, R &gt;</div><p>Reprezintă o coordonată de celulă (coloană, rând) indexată de la zero, evaluată la timp de compilare. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">C</td><td>Indexul coloanei (0 = A, 1 = B, ..., 26 = AA). </td></tr>
-    <tr><td class="paramname">R</td><td>Indexul rândului (0 = Rândul 1). </td></tr>
-  </table>
-  </dd>
-</dl>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a5b3a3d1324140ea67e11a0c2202bf97a" name="a5b3a3d1324140ea67e11a0c2202bf97a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5b3a3d1324140ea67e11a0c2202bf97a">&#9670;&#160;</a></span>shift()</h2>
 
@@ -169,17 +153,6 @@ template&lt;int32_t DC, int32_t DR&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Returnează o nouă celulă decalată față de poziția curentă. </p>
-<dl class="tparams"><dt>Template Parameters</dt><dd>
-  <table class="tparams">
-    <tr><td class="paramname">DC</td><td>Deplasamentul pe coloană (poate fi negativ). </td></tr>
-    <tr><td class="paramname">DR</td><td>Deplasamentul pe rând (poate fi negativ). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>O nouă instanță <span class="tt"><a class="el" href="struct_cell.html" title="Reprezintă o coordonată de celulă (coloană, rând) indexată de la zero, evaluată la timp de compilare.">Cell</a></span> cu coordonatele actualizate. </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Generează o eroare la compilare (<span class="tt">static_assert</span>) dacă rezultatul are coordonate negative. </dd></dl>
-
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
@@ -205,8 +178,6 @@ template&lt;uint32_t C, uint32_t R&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Indexul coloanei (0-based). </p>
-
 </div>
 </div>
 <a id="ad0b524662092cc13306d369e06f869c6" name="ad0b524662092cc13306d369e06f869c6"></a>
@@ -230,8 +201,6 @@ template&lt;uint32_t C, uint32_t R&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Indexul rândului (0-based). </p>
 
 </div>
 </div>

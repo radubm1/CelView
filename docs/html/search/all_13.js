@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['r_0',['r',['../struct_recorded_step.html#a64801471ac5629972968aac1261fde40',1,'RecordedStep']]],
+  ['r1_1',['r1',['../struct_range.html#abe74254f6c11ae5282874a2759fa5c6f',1,'Range']]],
+  ['r2_2',['r2',['../struct_range.html#ad41d829f6bd1afed276d4e6a435a44a5',1,'Range::r2'],['../struct_regression_result.html#a3b0c46469010e57871b5e67cd0cfbdb8',1,'RegressionResult::r2']]],
+  ['range_3',['Range',['../struct_range.html',1,'']]],
+  ['raw_4',['raw',['../struct_cell_data.html#a71bf039efdfec88a5a20b5b9a258e5c1',1,'CellData']]],
+  ['rdeps_5',['rdeps',['../struct_cell_data.html#a64a28b12689daa20a599e4fd9d1a7043',1,'CellData']]],
+  ['readme_6',['README',['../md__r_e_a_d_m_e.html',1,'']]],
+  ['readme_2emd_7',['README.md',['../_r_e_a_d_m_e_8md.html',1,'']]],
+  ['recipe_20without_20touching_20the_20data_20from_20filter_20map_8',['2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md5',1,'']]],
+  ['record_9',['record',['../struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7',1,'MacroRecorder']]],
+  ['recorded_5fmacros_2ehpp_10',['recorded_macros.hpp',['../recorded__macros_8hpp.html',1,'']]],
+  ['recordedstep_11',['RecordedStep',['../struct_recorded_step.html',1,'']]],
+  ['recorder_12',['recorder',['../class_sheet.html#a6b2fd2db53a5a3ec94fc3c7a548e69fc',1,'Sheet']]],
+  ['register_5fuser_5fmacros_13',['register_user_macros',['../macros_8cpp.html#a3215e4d1203dc8fc0d0d208b5ad2a8e7',1,'register_user_macros(MacroBook&lt; Sheet &gt; &amp;macros):&#160;macros.cpp'],['../macros_8hpp.html#a3215e4d1203dc8fc0d0d208b5ad2a8e7',1,'register_user_macros(MacroBook&lt; Sheet &gt; &amp;macros):&#160;macros.cpp']]],
+  ['registration_20and_20invocation_20macrobook_14',['4. Runtime Registration and Invocation (&lt;span class=&quot;tt&quot;&gt;MacroBook&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md7',1,'']]],
+  ['regression_2ecpp_15',['regression.cpp',['../regression_8cpp.html',1,'']]],
+  ['regression_2ehpp_16',['regression.hpp',['../regression_8hpp.html',1,'']]],
+  ['regressionresult_17',['RegressionResult',['../struct_regression_result.html',1,'']]],
+  ['renderregressionwindow_18',['RenderRegressionWindow',['../regression_8cpp.html#a63928cb70931c69bfbd8f603a4c0912b',1,'RenderRegressionWindow(bool *p_open, const RegressionResult &amp;reg, const std::string &amp;lx, const std::string &amp;ly):&#160;regression.cpp'],['../regression_8hpp.html#a63928cb70931c69bfbd8f603a4c0912b',1,'RenderRegressionWindow(bool *p_open, const RegressionResult &amp;reg, const std::string &amp;lx, const std::string &amp;ly):&#160;regression.cpp']]],
+  ['rng_19',['rng',['../struct_query.html#a0ddfb9a022594db979f695b49a6ce16c',1,'Query']]],
+  ['row_20',['row',['../struct_cell.html#ad0b524662092cc13306d369e06f869c6',1,'Cell']]],
+  ['rules_21',['Rules',['../md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md2',1,'']]],
+  ['runtime_20registration_20and_20invocation_20macrobook_22',['4. Runtime Registration and Invocation (&lt;span class=&quot;tt&quot;&gt;MacroBook&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md7',1,'']]]
+];
