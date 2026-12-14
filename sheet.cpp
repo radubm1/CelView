@@ -317,3 +317,72 @@ CellValue Sheet::eval_formula(CellCoord owner, const std::string& expr) {
     if (p.err || p.pos != expr.size()) return CellError{p.err_msg};
     return res;
 }
+
+#include <algorithm>
+#include <cstdint>
+#include <fstream>
+#include <string>
+#include <utility>
+#include <vector>
+#include "sheet.hpp"
+
+// Escapes quotes and backslashes so strings/formulas remain valid C++ literals
+static std::string escape_cpp_string(const std::string& input) {
+    std::string out;
+    out.reserve(input.size());
+    for (char ch : input) {
+        if (ch == '"' || ch == '\\') out += '\\';
+        out += ch;
+    }
+    return out;
+}
+
+bool Sheet::save_to_file(const std::string& filepath) const {
+    std::ofstream out(filepath, std::ios::binary);
+    if (!out.is_open()) return false;
+
+    out << "CELVIEW_SHEET 1\n";
+    for (const auto& [coord, data] : cells) {
+        if (data.raw.empty()) continue;
+
+        uint32_t r = static_cast<uint32_t>(coord >> 32);
+        uint32_t c = static_cast<uint32_t>(coord & 0xFFFFFFFFULL);
+
+        // Format: r c byte_length\n<exact raw bytes>\n
+        out << r << ' ' << c << ' ' << data.raw.size() << '\n';
+        out.write(data.raw.data(), static_cast<std::streamsize>(data.raw.size()));
+        out.put('\n');
+    }
+    return true;
+}
+
+bool Sheet::load_from_file(const std::string& filepath) {
+    std::ifstream in(filepath, std::ios::binary);
+    if (!in.is_open()) return false;
+
+    std::string header;
+    int version = 0;
+    if (!(in >> header >> version) || header != "CELVIEW_SHEET") {
+        return false;
+    }
+
+    // Clear existing grid state before loading
+    cells.clear();
+    visiting.clear();
+
+    uint32_t r = 0, c = 0;
+    size_t len = 0;
+    while (in >> r >> c >> len) {
+        in.get(); // Consume the single '\n' after byte_length
+        std::string raw(len, '\0');
+        if (len > 0) {
+            in.read(&raw[0], static_cast<std::streamsize>(len));
+        }
+        in.get(); // Consume trailing '\n'
+
+        // Re-populates cell and rebuilds dependency graph (deps/rdeps)
+        set_cell(r, c, raw);
+    }
+    return true;
+}
+

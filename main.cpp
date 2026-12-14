@@ -45,6 +45,7 @@ int main() {
     ImGui_ImplOpenGL2_Init();
 
     Sheet sheet;
+    sheet.load_from_file("autosave.cel");
     MacroRecorder recorder;
     sheet.recorder = &recorder;
 
@@ -349,7 +350,7 @@ int main() {
 
         ImGui::Text("Sel [%s]:", active_label.c_str());
         ImGui::SameLine();
-        ImGui::SetNextItemWidth(-80);
+        ImGui::SetNextItemWidth(-150);
         if (ImGui::InputText("##FormulaBar", formula_buf, sizeof(formula_buf),
                              ImGuiInputTextFlags_EnterReturnsTrue)) {
             sheet.set_cell(cur_r, cur_c, std::string(formula_buf));
@@ -359,6 +360,15 @@ int main() {
         if (ImGui::Button("Apply", ImVec2(70, 0))) {
             sheet.set_cell(cur_r, cur_c, std::string(formula_buf));
             is_editing_cell = false;
+        }
+
+        ImGui::SameLine();
+        if (ImGui::Button("Export", ImVec2(70, 0))) {
+            if (sheet.save_to_file("autosave.cel")) {
+                MessageBoxA(nullptr, "Sheet saved to autosave.cel", "CelView", MB_OK | MB_ICONINFORMATION);
+            } else {
+                MessageBoxA(nullptr, "Failed to save autosave.cel", "CelView", MB_OK | MB_ICONERROR);
+            }
         }
 
         ImGui::Separator();

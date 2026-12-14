@@ -22,6 +22,11 @@
 				<Option object_output="obj/Release/" />
 				<Option type="1" />
 				<Option compiler="gcc-mingw64" />
+				<Linker>
+					<Add library="opengl32" />
+					<Add library="gdi32" />
+					<Add library="dwmapi" />
+				</Linker>
 			</Target>
 		</Build>
 		<Unit filename="dsl.hpp" />

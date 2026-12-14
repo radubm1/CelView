@@ -51,6 +51,10 @@ public:
     double get_number(uint32_t r, uint32_t c, CellCoord requester, bool& err, std::string& err_msg);
     std::string display_text(uint32_t r, uint32_t c);
 
+    bool save_to_file(const std::string& filepath) const;
+    bool load_from_file(const std::string& filepath);
+
+
 private:
     struct Parser {
         const std::string& src;
