@@ -4,7 +4,9 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <variant>
+#include <vector>
 #include "dsl.hpp"
 
 struct MacroRecorder;
@@ -54,6 +56,10 @@ public:
     bool save_to_file(const std::string& filepath) const;
     bool load_from_file(const std::string& filepath);
 
+    std::pair<uint32_t, uint32_t> used_bounds();
+    bool export_csv(const std::string& filepath);
+    bool export_json(const std::string& filepath);
+
 
 private:
     struct Parser {
@@ -69,9 +75,7 @@ private:
         double parse_term();
         double parse_factor();
         double parse_func(std::string name);
-
-        template <typename Fn>
-        bool eval_range(const std::string& arg, Fn&& callback);
+        bool eval_arg(const std::string& arg, std::vector<double>& out);
     };
 
     CellValue eval_formula(CellCoord owner, const std::string& expr);

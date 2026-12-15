@@ -21,3 +21,6 @@ struct MacroRecorder {
 };
 
 void register_user_macros(MacroBook<Sheet>& macros);
+bool append_macro_to_file(const std::string& filepath, const std::string& name,
+                          const std::vector<RecordedStep>& steps);
+void load_runtime_macros(MacroBook<Sheet>& macros, const std::string& filepath);
