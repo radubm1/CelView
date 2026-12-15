@@ -6,10 +6,54 @@
 
 ## ✨ Key Features
 * **Fast Grid Engine:** Smooth scrolling and instant cell calculations.
+* **Unbounded Grid:** Navigate up to 1,000,000 rows × 16,384 columns with mouse-wheel or keyboard panning.
 * **Clean Interface:** Distraction-free workspace focused on data clarity.
-* **Flexible Export:** Seamless compatibility with `.csv`, `.xlsx`, and `.json` formats.
-* **Real-Time Insights:** Built-in formulas and instant visual summaries.
+* **Flexible Export:** Native `.cel` format plus `export.csv` and `export.json` via one-click buttons.
+* **Real-Time Insights:** Built-in formulas, incremental recalculation, and instant visual summaries.
+* **Undo / Redo:** Full edit history (Ctrl+Z / Ctrl+Y), including multi-cell operations and macros.
+* **Persistent Macros:** Record actions once, replay them forever — saved to `user_macros.celmac` and reloaded at startup.
 
+## ⌨️ Controls
+| Action | Shortcut |
+|---|---|
+| Move cell | Arrow keys / PageUp / PageDown / Ctrl+Home |
+| Extend selection | Shift + arrows / Shift + click |
+| Edit cell | Double-click, F2, Enter, or just start typing |
+| Copy / Cut / Paste | Ctrl+C / Ctrl+X / Ctrl+V (TSV-compatible with Excel) |
+| Clear selection | Del / Backspace |
+| Undo / Redo | Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) |
+| Pan viewport | Mouse wheel (vertical) / Shift+wheel or horizontal wheel (columns) |
+
+## 🧮 Formulas
+Cells starting with `=` are evaluated with a dependency graph — editing a cell instantly recalculates everything that depends on it. Cycles are detected and reported as `#CYCLE!`.
+
+Supported: `+ - * /`, parentheses, unary `+`/`-`, cell refs (`A1`), ranges (`A1:B2`), and functions `SUM`, `AVERAGE`, `MIN`, `MAX`, `COUNT` with multiple arguments and nesting:
+
+```
+=SUM(A1:A10, B1, MAX(C1:C5))
+=-(A1+B2)*1.19
+=SUM(SUM(A1:A3), 10)
+```
+
+## 🛠 Build
+
+### CMake (recommended)
+```bash
+cmake -B build
+cmake --build build --config Release
+./build/Release/celview.exe
+```
+
+### Code::Blocks
+Open `WS.cbp` (MinGW gcc) and build. Third-party ImGui sources live in `third_party/imgui/`.
+
+### Tests
+```bash
+cmake -B build && cmake --build build --target celview_tests
+ctest --test-dir build
+```
+
+## 📜 The TMP DSL
 The following code snippet works by combining compile-time evaluation (for addresses and operation composition) with runtime polymorphism (for storing and invoking functions by name).
 
 ```cpp
@@ -48,3 +92,15 @@ Only when `.into()` is called does the program begin iterating through the cells
 ### 4. Runtime Registration and Invocation (`MacroBook`)
 * **`macros.add(...)`:** The entire `[](MySheet& sheet) { ... }` block is a lambda function. `MacroBook` converts it into a `std::function<void(MySheet&)>` (a process known as *type erasure*) and stores it in a `std::unordered_map` under the key `"apply_vat_and_filter"`.
 * **`macros.exec(...)`:** At runtime, when the user (or another module) requests to execute the macro by its string name, `MacroBook` looks up the key in the map and invokes the previously compiled, optimized function.
+
+## 📁 Project Layout
+```
+main.cpp            GUI shell (ImGui + Win32/OpenGL2), input, undo/redo
+sheet.cpp/hpp       Cell store, formula parser, dependency graph, .cel/CSV/JSON I/O
+dsl.hpp             Compile-time Cell/Range DSL + MacroBook registry
+macros.cpp/hpp      Built-in macros, action recorder, runtime macro persistence
+regression.cpp/hpp  Linear regression (MSE) analysis window
+win32_gl.cpp/hpp    Win32 window + WGL/GL context setup
+third_party/imgui/  Dear ImGui (vendored)
+tests/              Headless unit tests (parser, deps, serialization)
+```

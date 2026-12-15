@@ -120,6 +120,10 @@ public:
         scripts[name] = std::move(fn);
     }
 
+    bool contains(const std::string& name) const {
+        return scripts.find(name) != scripts.end();
+    }
+
     bool exec(const std::string& name, Sheet& s) const {
         auto it = scripts.find(name);
         if (it == scripts.end()) return false;

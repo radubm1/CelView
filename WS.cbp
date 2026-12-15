@@ -11,6 +11,9 @@
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc-mingw64" />
+				<Compiler>
+					<Add directory="third_party/imgui" />
+				</Compiler>
 				<Linker>
 					<Add library="opengl32" />
 					<Add library="gdi32" />
@@ -22,6 +25,9 @@
 				<Option object_output="obj/Release/" />
 				<Option type="1" />
 				<Option compiler="gcc-mingw64" />
+				<Compiler>
+					<Add directory="third_party/imgui" />
+				</Compiler>
 				<Linker>
 					<Add library="opengl32" />
 					<Add library="gdi32" />
@@ -30,21 +36,6 @@
 			</Target>
 		</Build>
 		<Unit filename="dsl.hpp" />
-		<Unit filename="imconfig.h" />
-		<Unit filename="imgui.cpp" />
-		<Unit filename="imgui.h" />
-		<Unit filename="imgui_demo.cpp" />
-		<Unit filename="imgui_draw.cpp" />
-		<Unit filename="imgui_impl_opengl2.cpp" />
-		<Unit filename="imgui_impl_opengl2.h" />
-		<Unit filename="imgui_impl_win32.cpp" />
-		<Unit filename="imgui_impl_win32.h" />
-		<Unit filename="imgui_internal.h" />
-		<Unit filename="imgui_tables.cpp" />
-		<Unit filename="imgui_widgets.cpp" />
-		<Unit filename="imstb_rectpack.h" />
-		<Unit filename="imstb_textedit.h" />
-		<Unit filename="imstb_truetype.h" />
 		<Unit filename="macros.cpp" />
 		<Unit filename="macros.hpp" />
 		<Unit filename="main.cpp" />
@@ -54,6 +45,21 @@
 		<Unit filename="sheet.hpp" />
 		<Unit filename="win32_gl.cpp" />
 		<Unit filename="win32_gl.hpp" />
+		<Unit filename="third_party/imgui/imconfig.h" />
+		<Unit filename="third_party/imgui/imgui.cpp" />
+		<Unit filename="third_party/imgui/imgui.h" />
+		<Unit filename="third_party/imgui/imgui_demo.cpp" />
+		<Unit filename="third_party/imgui/imgui_draw.cpp" />
+		<Unit filename="third_party/imgui/imgui_impl_opengl2.cpp" />
+		<Unit filename="third_party/imgui/imgui_impl_opengl2.h" />
+		<Unit filename="third_party/imgui/imgui_impl_win32.cpp" />
+		<Unit filename="third_party/imgui/imgui_impl_win32.h" />
+		<Unit filename="third_party/imgui/imgui_internal.h" />
+		<Unit filename="third_party/imgui/imgui_tables.cpp" />
+		<Unit filename="third_party/imgui/imgui_widgets.cpp" />
+		<Unit filename="third_party/imgui/imstb_rectpack.h" />
+		<Unit filename="third_party/imgui/imstb_textedit.h" />
+		<Unit filename="third_party/imgui/imstb_truetype.h" />
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>
