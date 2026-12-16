@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['imgui_5fimplwin32_5fwndprochandler_0',['ImGui_ImplWin32_WndProcHandler',['../win32__gl_8cpp.html#a87a3f9652a75339308cf5fd5699ef1fd',1,'win32_gl.cpp']]],
-  ['into_1',['into',['../struct_query.html#a92d1ba673b57ad15a1c86bab726cc4ce',1,'Query']]]
+  ['get_5fcell_5fvalue_0',['get_cell_value',['../class_sheet.html#a043b8315dd90ae6b1a756935cfbf0cdf',1,'Sheet']]],
+  ['get_5fnames_1',['get_names',['../class_macro_book.html#a818859c4c821ad26205b82609703ed03',1,'MacroBook']]],
+  ['get_5fnumber_2',['get_number',['../class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c',1,'Sheet']]]
 ];

@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['operator_22_22_5fc_0',['operator&quot;&quot;_c',['../dsl_8hpp.html#a3a4344a0f7891572b306d3e02be83c48',1,'dsl.hpp']]],
-  ['operator_3e_3e_1',['operator&gt;&gt;',['../dsl_8hpp.html#ad89ed7fe380354f6577492598f867b71',1,'dsl.hpp']]]
+  ['load_5fbaked_5fcel_0',['load_baked_cel',['../bake_8cpp.html#a0107bce291577eb1e50973a97ad3b71e',1,'load_baked_cel(Sheet &amp;sheet, const std::string &amp;filepath):&#160;bake.cpp'],['../bake_8hpp.html#a0107bce291577eb1e50973a97ad3b71e',1,'load_baked_cel(Sheet &amp;sheet, const std::string &amp;filepath):&#160;bake.cpp']]],
+  ['load_5ffrom_5ffile_1',['load_from_file',['../class_sheet.html#a3f526cccad4d94cd0a44de7de97a7cd3',1,'Sheet']]],
+  ['load_5fruntime_5fmacros_2',['load_runtime_macros',['../macros_8cpp.html#a6b3dbf0b747e8b3402ac3680a92d396d',1,'load_runtime_macros(MacroBook&lt; Sheet &gt; &amp;macros, const std::string &amp;filepath):&#160;macros.cpp'],['../macros_8hpp.html#a6b3dbf0b747e8b3402ac3680a92d396d',1,'load_runtime_macros(MacroBook&lt; Sheet &gt; &amp;macros, const std::string &amp;filepath):&#160;macros.cpp']]]
 ];

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['sheet_0',['Sheet',['../class_sheet.html',1,'']]]
+  ['macrobook_0',['MacroBook',['../class_macro_book.html',1,'']]],
+  ['macrorecorder_1',['MacroRecorder',['../struct_macro_recorder.html',1,'']]]
 ];

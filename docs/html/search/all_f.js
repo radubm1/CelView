@@ -1,14 +1,11 @@
 var searchData=
 [
-  ['macrobook_0',['MacroBook',['../md__r_e_a_d_m_e.html#autotoc_md7',1,'4. Runtime Registration and Invocation (&lt;span class=&quot;tt&quot;&gt;MacroBook&lt;/span&gt;)'],['../class_macro_book.html',1,'MacroBook&lt; Sheet &gt;']]],
-  ['macrorecorder_1',['MacroRecorder',['../struct_macro_recorder.html',1,'']]],
-  ['macros_2ecpp_2',['macros.cpp',['../macros_8cpp.html',1,'']]],
-  ['macros_2ehpp_3',['macros.hpp',['../macros_8hpp.html',1,'']]],
-  ['main_4',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
-  ['main_2ecpp_5',['main.cpp',['../main_8cpp.html',1,'']]],
-  ['map_6',['map',['../md__r_e_a_d_m_e.html#autotoc_md5',1,'2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)'],['../struct_query.html#aff482af5a7cd46ffae62046fb7e2b43d',1,'Query::map(NextMap m) const']]],
-  ['map_5ffn_7',['map_fn',['../struct_query.html#a263d9f25b5be3fd0156cb7f0f8bf94c5',1,'Query']]],
-  ['mark_5fdirty_8',['mark_dirty',['../class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf',1,'Sheet']]],
-  ['mse_9',['mse',['../struct_regression_result.html#acb873cd09644d42106d6189eda20b693',1,'RegressionResult']]],
-  ['msg_10',['msg',['../struct_cell_error.html#af8b420697f27a8bcdb7dacc1fab411c1',1,'CellError']]]
+  ['imgui_5fimplwin32_5fwndprochandler_0',['ImGui_ImplWin32_WndProcHandler',['../win32__gl_8cpp.html#a87a3f9652a75339308cf5fd5699ef1fd',1,'win32_gl.cpp']]],
+  ['improvements_2emd_1',['IMPROVEMENTS.md',['../_i_m_p_r_o_v_e_m_e_n_t_s_8md.html',1,'']]],
+  ['inferencegraph_2',['InferenceGraph',['../struct_inference_graph.html',1,'']]],
+  ['input_3',['input',['../struct_recorded_step.html#a30e98ca11aeba80af561325c4a9126d1',1,'RecordedStep']]],
+  ['intercept_4',['intercept',['../struct_regression_result.html#a73a4ee1d712f4487130dfb4359aafece',1,'RegressionResult']]],
+  ['into_5',['into',['../struct_query.html#a92d1ba673b57ad15a1c86bab726cc4ce',1,'Query']]],
+  ['into_20sheet_20d_3a1_20_5fc_6',['3. Actual Execution (&lt;span class=&quot;tt&quot;&gt;.into(sheet, &quot;D:1&quot;_c)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]],
+  ['invocation_20macrobook_7',['4. Runtime Registration and Invocation (&lt;span class=&quot;tt&quot;&gt;MacroBook&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md34',1,'']]]
 ];

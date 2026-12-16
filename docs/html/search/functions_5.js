@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['get_5fnames_0',['get_names',['../class_macro_book.html#a818859c4c821ad26205b82609703ed03',1,'MacroBook']]],
-  ['get_5fnumber_1',['get_number',['../class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c',1,'Sheet']]]
+  ['filter_0',['filter',['../struct_query.html#a4edca568c92d1e5e1994324e2dedef5f',1,'Query']]],
+  ['from_1',['from',['../dsl_8hpp.html#abf37473fd3da56548d5a49d16352c694',1,'dsl.hpp']]]
 ];

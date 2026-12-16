@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['valid_0',['valid',['../struct_regression_result.html#a5bbd514dc2b6a57111a615e1365ad3ec',1,'RegressionResult']]],
-  ['visiting_1',['visiting',['../class_sheet.html#adb498e1faf7c72774a4dcb1b3b396d66',1,'Sheet']]]
+  ['op_0',['op',['../struct_ast_node.html#a08f109276214440409e1d7d6d43bb4af',1,'AstNode']]],
+  ['ordered_5fcells_1',['ordered_cells',['../struct_baked_sheet.html#acc7449468b137a00a275514cfa03ab57',1,'BakedSheet']]]
 ];

@@ -1,0 +1,13 @@
+<map id="load_baked_cel" name="load_baked_cel">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,117,107"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="33,80,29,71,32,62,43,56,61,53,80,56,91,64,86,65,78,61,61,59,45,61,36,65,34,71,39,79"/>
+<area shape="rect" id="Node000002" href="$class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="165,80,273,107"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="117,91,152,92,147,94,118,96"/>
+<area shape="rect" id="Node000003" href="$class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="336,5,460,32"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="245,77,320,42,335,38,340,37,322,46,247,82"/>
+<area shape="rect" id="Node000004" href="$sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="354,80,442,107"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="273,91,341,93,336,94,274,96"/>
+<area shape="rect" id="Node000005" href="$struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="321,131,475,157"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="269,105,337,126,331,126,269,110"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="367,79,362,71,366,62,378,55,398,53,420,56,433,65,427,64,418,61,398,59,380,61,370,65,367,71,372,81"/>
+</map>

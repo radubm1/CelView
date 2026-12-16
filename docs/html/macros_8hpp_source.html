@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CelView: macros.hpp Source File</title>
+<title>CelView: D:/Interfete/WS/macros.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
-   <div id="projectname">CelView
+   <div id="projectname">CelView<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -139,15 +139,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('macros_8hpp_so
 </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">void</span> <a class="code hl_function" href="macros_8cpp.html#a3215e4d1203dc8fc0d0d208b5ad2a8e7">register_user_macros</a>(<a class="code hl_class" href="class_macro_book.html">MacroBook&lt;Sheet&gt;</a>&amp; macros);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keywordtype">bool</span> <a class="code hl_function" href="macros_8cpp.html#aaebf467ba82599fbccb3070119b9e3cc">append_macro_to_file</a>(<span class="keyword">const</span> std::string&amp; filepath, <span class="keyword">const</span> std::string&amp; name,</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>                          <span class="keyword">const</span> std::vector&lt;RecordedStep&gt;&amp; steps);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keywordtype">void</span> <a class="code hl_function" href="macros_8cpp.html#a6b3dbf0b747e8b3402ac3680a92d396d">load_runtime_macros</a>(<a class="code hl_class" href="class_macro_book.html">MacroBook&lt;Sheet&gt;</a>&amp; macros, <span class="keyword">const</span> std::string&amp; filepath);</div>
 <div class="ttc" id="aclass_macro_book_html"><div class="ttname"><a href="class_macro_book.html">MacroBook</a></div><div class="ttdef"><b>Definition</b> dsl.hpp:116</div></div>
 <div class="ttc" id="adsl_8hpp_html"><div class="ttname"><a href="dsl_8hpp.html">dsl.hpp</a></div></div>
-<div class="ttc" id="amacros_8cpp_html_a3215e4d1203dc8fc0d0d208b5ad2a8e7"><div class="ttname"><a href="macros_8cpp.html#a3215e4d1203dc8fc0d0d208b5ad2a8e7">register_user_macros</a></div><div class="ttdeci">void register_user_macros(MacroBook&lt; Sheet &gt; &amp;macros)</div><div class="ttdef"><b>Definition</b> macros.cpp:26</div></div>
+<div class="ttc" id="amacros_8cpp_html_a3215e4d1203dc8fc0d0d208b5ad2a8e7"><div class="ttname"><a href="macros_8cpp.html#a3215e4d1203dc8fc0d0d208b5ad2a8e7">register_user_macros</a></div><div class="ttdeci">void register_user_macros(MacroBook&lt; Sheet &gt; &amp;macros)</div><div class="ttdef"><b>Definition</b> macros.cpp:134</div></div>
+<div class="ttc" id="amacros_8cpp_html_a6b3dbf0b747e8b3402ac3680a92d396d"><div class="ttname"><a href="macros_8cpp.html#a6b3dbf0b747e8b3402ac3680a92d396d">load_runtime_macros</a></div><div class="ttdeci">void load_runtime_macros(MacroBook&lt; Sheet &gt; &amp;macros, const std::string &amp;filepath)</div><div class="ttdef"><b>Definition</b> macros.cpp:67</div></div>
+<div class="ttc" id="amacros_8cpp_html_aaebf467ba82599fbccb3070119b9e3cc"><div class="ttname"><a href="macros_8cpp.html#aaebf467ba82599fbccb3070119b9e3cc">append_macro_to_file</a></div><div class="ttdeci">bool append_macro_to_file(const std::string &amp;filepath, const std::string &amp;name, const std::vector&lt; RecordedStep &gt; &amp;steps)</div><div class="ttdef"><b>Definition</b> macros.cpp:50</div></div>
 <div class="ttc" id="asheet_8hpp_html"><div class="ttname"><a href="sheet_8hpp.html">sheet.hpp</a></div></div>
 <div class="ttc" id="astruct_macro_recorder_html"><div class="ttname"><a href="struct_macro_recorder.html">MacroRecorder</a></div><div class="ttdef"><b>Definition</b> macros.hpp:14</div></div>
-<div class="ttc" id="astruct_macro_recorder_html_a1360c2b09b90368a476df8d6084843d7"><div class="ttname"><a href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7">MacroRecorder::record</a></div><div class="ttdeci">void record(uint32_t r, uint32_t c, const std::string &amp;input)</div><div class="ttdef"><b>Definition</b> macros.cpp:10</div></div>
-<div class="ttc" id="astruct_macro_recorder_html_a14fe51ca9afb5eeb409da84032c4f1f5"><div class="ttname"><a href="struct_macro_recorder.html#a14fe51ca9afb5eeb409da84032c4f1f5">MacroRecorder::start</a></div><div class="ttdeci">void start()</div><div class="ttdef"><b>Definition</b> macros.cpp:5</div></div>
+<div class="ttc" id="astruct_macro_recorder_html_a1360c2b09b90368a476df8d6084843d7"><div class="ttname"><a href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7">MacroRecorder::record</a></div><div class="ttdeci">void record(uint32_t r, uint32_t c, const std::string &amp;input)</div><div class="ttdef"><b>Definition</b> macros.cpp:13</div></div>
+<div class="ttc" id="astruct_macro_recorder_html_a14fe51ca9afb5eeb409da84032c4f1f5"><div class="ttname"><a href="struct_macro_recorder.html#a14fe51ca9afb5eeb409da84032c4f1f5">MacroRecorder::start</a></div><div class="ttdeci">void start()</div><div class="ttdef"><b>Definition</b> macros.cpp:8</div></div>
 <div class="ttc" id="astruct_macro_recorder_html_a571ebe63a52e08a54a102a35ab1f08b3"><div class="ttname"><a href="struct_macro_recorder.html#a571ebe63a52e08a54a102a35ab1f08b3">MacroRecorder::active</a></div><div class="ttdeci">bool active</div><div class="ttdef"><b>Definition</b> macros.hpp:15</div></div>
-<div class="ttc" id="astruct_macro_recorder_html_a674fcc1b00fc7280992baae48157c242"><div class="ttname"><a href="struct_macro_recorder.html#a674fcc1b00fc7280992baae48157c242">MacroRecorder::export_tmp_cpp</a></div><div class="ttdeci">void export_tmp_cpp(const std::string &amp;macro_name) const</div><div class="ttdef"><b>Definition</b> macros.cpp:14</div></div>
+<div class="ttc" id="astruct_macro_recorder_html_a674fcc1b00fc7280992baae48157c242"><div class="ttname"><a href="struct_macro_recorder.html#a674fcc1b00fc7280992baae48157c242">MacroRecorder::export_tmp_cpp</a></div><div class="ttdeci">void export_tmp_cpp(const std::string &amp;macro_name) const</div><div class="ttdef"><b>Definition</b> macros.cpp:37</div></div>
 <div class="ttc" id="astruct_macro_recorder_html_ab93391797468f52163495167dfe855f8"><div class="ttname"><a href="struct_macro_recorder.html#ab93391797468f52163495167dfe855f8">MacroRecorder::steps</a></div><div class="ttdeci">std::vector&lt; RecordedStep &gt; steps</div><div class="ttdef"><b>Definition</b> macros.hpp:16</div></div>
 <div class="ttc" id="astruct_recorded_step_html"><div class="ttname"><a href="struct_recorded_step.html">RecordedStep</a></div><div class="ttdef"><b>Definition</b> macros.hpp:9</div></div>
 <div class="ttc" id="astruct_recorded_step_html_a30e98ca11aeba80af561325c4a9126d1"><div class="ttname"><a href="struct_recorded_step.html#a30e98ca11aeba80af561325c4a9126d1">RecordedStep::input</a></div><div class="ttdeci">std::string input</div><div class="ttdef"><b>Definition</b> macros.hpp:11</div></div>
@@ -159,7 +164,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('macros_8hpp_so
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="macros_8hpp.html">macros.hpp</a></li>
+    <li class="navelem"><a href="dir_275089585c7fc1b5fd5d7d42c69cb1da.html">D:</a></li><li class="navelem"><a href="dir_319157ed5c845c72392c7fa21ee907e9.html">Interfete</a></li><li class="navelem"><a href="dir_7b89bcb5c7f33764e839c102efd3103e.html">WS</a></li><li class="navelem"><a href="macros_8hpp.html">macros.hpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

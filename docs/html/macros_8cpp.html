@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CelView: macros.cpp File Reference</title>
+<title>CelView: D:/Interfete/WS/macros.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
-   <div id="projectname">CelView
+   <div id="projectname">CelView<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -115,60 +115,145 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('macros_8cpp.ht
 <div class="textblock"><code>#include &quot;<a class="el" href="macros_8hpp_source.html">macros.hpp</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="regression_8hpp_source.html">regression.hpp</a>&quot;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;cctype&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for macros.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="macros_8cpp__incl.png" border="0" usemap="#amacros_8cpp" loading="lazy" alt=""/></div>
-<map name="amacros_8cpp" id="amacros_8cpp">
-<area shape="rect" title=" " alt="" coords="416,5,506,32"/>
-<area shape="rect" href="macros_8hpp.html" title=" " alt="" coords="295,80,384,107"/>
-<area shape="poly" title=" " alt="" coords="438,34,375,74,373,69,442,31"/>
-<area shape="rect" href="regression_8hpp.html" title=" " alt="" coords="408,80,514,107"/>
-<area shape="poly" title=" " alt="" coords="462,30,463,66,459,63,460,35"/>
-<area shape="rect" title=" " alt="" coords="538,80,603,107"/>
-<area shape="poly" title=" " alt="" coords="480,30,542,71,536,71,480,35"/>
-<area shape="rect" title=" " alt="" coords="660,304,721,331"/>
-<area shape="poly" title=" " alt="" coords="374,105,425,125,478,152,533,187,586,225,668,294,663,293,583,229,531,191,476,157,422,130,374,110"/>
-<area shape="rect" title=" " alt="" coords="132,304,185,331"/>
-<area shape="poly" title=" " alt="" coords="293,102,196,123,152,138,136,147,126,156,113,180,112,202,126,255,143,291,137,291,121,257,107,203,108,179,122,153,133,143,150,134,195,118,297,99"/>
-<area shape="rect" title=" " alt="" coords="12,304,70,331"/>
-<area shape="poly" title=" " alt="" coords="292,98,224,104,142,114,69,131,42,143,24,156,15,171,10,187,10,223,18,258,30,289,25,290,13,260,4,224,5,187,10,169,20,153,39,138,67,126,141,109,223,99,297,95"/>
-<area shape="rect" href="dsl_8hpp.html" title=" " alt="" coords="443,229,506,256"/>
-<area shape="poly" title=" " alt="" coords="381,104,420,124,438,137,454,153,469,183,475,215,471,212,464,184,450,156,435,141,417,128,380,110"/>
-<area shape="rect" href="sheet_8hpp.html" title=" " alt="" coords="362,155,440,181"/>
-<area shape="poly" title=" " alt="" coords="351,105,383,143,378,143,350,110"/>
-<area shape="poly" title=" " alt="" coords="507,252,648,301,643,301,506,257"/>
-<area shape="poly" title=" " alt="" coords="445,251,424,259,201,309,200,304,423,253,440,252"/>
-<area shape="poly" title=" " alt="" coords="443,252,86,311,85,306,442,247"/>
-<area shape="rect" title=" " alt="" coords="328,304,415,331"/>
-<area shape="poly" title=" " alt="" coords="459,256,403,297,401,292,454,257"/>
-<area shape="rect" title=" " alt="" coords="439,304,550,331"/>
-<area shape="poly" title=" " alt="" coords="479,254,489,290,485,288,476,259"/>
-<area shape="rect" title=" " alt="" coords="226,304,304,331"/>
-<area shape="poly" title=" " alt="" coords="445,255,317,301,315,296,440,255"/>
-<area shape="rect" title=" " alt="" coords="574,304,626,331"/>
-<area shape="poly" title=" " alt="" coords="497,254,568,296,562,296,496,259"/>
-<area shape="poly" title=" " alt="" coords="433,179,541,227,660,296,655,295,539,232,432,185"/>
-<area shape="poly" title=" " alt="" coords="403,180,401,219,394,240,381,258,356,270,309,284,201,310,200,304,307,279,354,265,378,254,389,237,396,218,400,184"/>
-<area shape="poly" title=" " alt="" coords="415,179,454,219,448,218,413,184"/>
-<area shape="poly" title=" " alt="" coords="441,175,485,194,505,209,521,228,526,244,526,261,513,292,510,288,520,260,521,245,516,231,501,213,482,199,440,181"/>
-<area shape="rect" title=" " alt="" coords="180,229,283,256"/>
-<area shape="poly" title=" " alt="" coords="374,181,276,225,274,220,369,183"/>
-<area shape="rect" title=" " alt="" coords="307,229,367,256"/>
-<area shape="poly" title=" " alt="" coords="392,181,360,220,357,215,388,183"/>
-<area shape="poly" title=" " alt="" coords="475,104,527,153,669,293,664,293,523,157,474,110"/>
-<area shape="poly" title=" " alt="" coords="419,108,357,133,280,163,212,198,186,215,170,231,159,259,157,290,152,287,154,258,166,228,183,210,209,193,278,159,355,128,424,106"/>
-<area shape="poly" title=" " alt="" coords="405,107,311,132,266,145,234,157,183,189,136,226,64,294,61,290,132,222,180,184,232,152,264,140,309,127,410,105"/>
-<area shape="poly" title=" " alt="" coords="470,105,587,291,581,291,467,109"/>
-<area shape="poly" title=" " alt="" coords="453,106,423,145,419,141,448,109"/>
+<div class="center"><img src="macros_8cpp__incl.png" border="0" usemap="#a_d_1_2_interfete_2_w_s_2macros_8cpp" loading="lazy" alt=""/></div>
+<map name="a_d_1_2_interfete_2_w_s_2macros_8cpp" id="a_d_1_2_interfete_2_w_s_2macros_8cpp">
+<area shape="rect" title=" " alt="" coords="373,5,559,32"/>
+<area shape="rect" href="macros_8hpp.html" title=" " alt="" coords="245,80,335,107"/>
+<area shape="poly" title=" " alt="" coords="433,34,336,76,334,71,438,31"/>
+<area shape="rect" href="regression_8hpp.html" title=" " alt="" coords="358,80,465,107"/>
+<area shape="poly" title=" " alt="" coords="459,31,432,69,428,66,455,34"/>
+<area shape="rect" title=" " alt="" coords="488,80,553,107"/>
+<area shape="poly" title=" " alt="" coords="476,30,505,68,499,67,475,35"/>
+<area shape="rect" title=" " alt="" coords="577,80,638,107"/>
+<area shape="poly" title=" " alt="" coords="491,30,572,72,567,73,491,35"/>
+<area shape="rect" title=" " alt="" coords="612,304,672,331"/>
+<area shape="poly" title=" " alt="" coords="332,105,485,159,561,193,590,211,611,228,629,258,639,291,635,288,625,260,607,231,587,215,559,198,483,164,331,110"/>
+<area shape="rect" title=" " alt="" coords="26,304,79,331"/>
+<area shape="poly" title=" " alt="" coords="243,101,186,113,118,136,85,153,55,174,30,200,11,230,8,246,12,262,31,292,26,294,7,264,3,246,6,228,26,197,52,170,82,149,116,132,184,108,247,98"/>
+<area shape="rect" title=" " alt="" coords="115,304,172,331"/>
+<area shape="poly" title=" " alt="" coords="243,97,211,103,174,113,140,130,112,156,104,172,100,189,103,225,115,260,130,291,125,291,110,262,98,226,95,188,99,170,108,153,137,126,172,108,210,98,247,94"/>
+<area shape="rect" href="dsl_8hpp.html" title=" " alt="" coords="268,229,331,256"/>
+<area shape="poly" title=" " alt="" coords="293,105,300,215,295,213,289,109"/>
+<area shape="rect" href="sheet_8hpp.html" title=" " alt="" coords="371,155,449,181"/>
+<area shape="poly" title=" " alt="" coords="311,105,379,146,374,147,311,110"/>
+<area shape="poly" title=" " alt="" coords="332,250,344,253,599,306,594,308,343,259,332,256"/>
+<area shape="poly" title=" " alt="" coords="268,256,96,306,94,301,266,251"/>
+<area shape="poly" title=" " alt="" coords="275,256,185,300,184,295,270,257"/>
+<area shape="rect" title=" " alt="" coords="210,304,298,331"/>
+<area shape="poly" title=" " alt="" coords="294,255,272,293,268,289,289,258"/>
+<area shape="rect" title=" " alt="" coords="459,304,569,331"/>
+<area shape="poly" title=" " alt="" coords="332,252,465,298,460,299,331,257"/>
+<area shape="rect" title=" " alt="" coords="322,304,399,331"/>
+<area shape="poly" title=" " alt="" coords="311,254,343,293,338,292,309,259"/>
+<area shape="rect" title=" " alt="" coords="707,304,759,331"/>
+<area shape="poly" title=" " alt="" coords="332,251,344,253,439,270,514,278,589,286,685,301,694,306,688,305,684,307,589,291,514,283,439,275,343,259,331,256"/>
+<area shape="poly" title=" " alt="" coords="450,174,513,193,547,208,578,227,609,257,631,291,626,289,604,260,575,231,545,213,512,198,450,180"/>
+<area shape="poly" title=" " alt="" coords="368,180,297,202,212,232,144,265,87,298,84,293,142,260,210,227,295,197,373,178"/>
+<area shape="poly" title=" " alt="" coords="368,182,316,204,257,232,210,263,170,296,167,291,206,259,254,227,314,199,373,180"/>
+<area shape="poly" title=" " alt="" coords="393,181,333,223,330,218,388,183"/>
+<area shape="poly" title=" " alt="" coords="450,171,478,177,508,188,536,205,558,228,563,245,560,263,539,295,536,291,555,261,558,245,553,231,532,209,506,193,477,183,450,176"/>
+<area shape="poly" title=" " alt="" coords="450,175,526,195,610,227,664,259,709,295,704,294,661,263,608,232,524,200,450,180"/>
+<area shape="rect" title=" " alt="" coords="356,229,459,256"/>
+<area shape="poly" title=" " alt="" coords="411,180,411,215,406,212,408,184"/>
+<area shape="rect" title=" " alt="" coords="483,229,543,256"/>
+<area shape="poly" title=" " alt="" coords="429,179,485,220,480,220,427,184"/>
+<area shape="poly" title=" " alt="" coords="465,102,613,131,702,153,718,179,720,203,714,228,703,257,690,278,673,297,671,292,686,275,698,255,709,227,715,203,713,180,699,157,612,137,465,108"/>
+<area shape="poly" title=" " alt="" coords="373,108,325,130,270,157,215,192,162,230,79,296,76,292,158,226,212,187,267,152,323,125,377,106"/>
+<area shape="poly" title=" " alt="" coords="390,106,308,159,259,193,213,231,185,262,161,293,158,289,181,259,210,227,256,189,305,154,386,108"/>
+<area shape="poly" title=" " alt="" coords="465,102,728,153,746,186,751,222,749,259,743,291,739,287,744,258,746,223,741,187,725,157,465,107"/>
+<area shape="poly" title=" " alt="" coords="413,105,413,140,408,138,410,109"/>
 </map>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:aaebf467ba82599fbccb3070119b9e3cc" id="r_aaebf467ba82599fbccb3070119b9e3cc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaebf467ba82599fbccb3070119b9e3cc">append_macro_to_file</a> (const std::string &amp;filepath, const std::string &amp;name, const std::vector&lt; <a class="el" href="struct_recorded_step.html">RecordedStep</a> &gt; &amp;steps)</td></tr>
+<tr class="memitem:a6b3dbf0b747e8b3402ac3680a92d396d" id="r_a6b3dbf0b747e8b3402ac3680a92d396d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6b3dbf0b747e8b3402ac3680a92d396d">load_runtime_macros</a> (<a class="el" href="class_macro_book.html">MacroBook</a>&lt; <a class="el" href="class_sheet.html">Sheet</a> &gt; &amp;macros, const std::string &amp;filepath)</td></tr>
 <tr class="memitem:a3215e4d1203dc8fc0d0d208b5ad2a8e7" id="r_a3215e4d1203dc8fc0d0d208b5ad2a8e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3215e4d1203dc8fc0d0d208b5ad2a8e7">register_user_macros</a> (<a class="el" href="class_macro_book.html">MacroBook</a>&lt; <a class="el" href="class_sheet.html">Sheet</a> &gt; &amp;macros)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="aaebf467ba82599fbccb3070119b9e3cc" name="aaebf467ba82599fbccb3070119b9e3cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaebf467ba82599fbccb3070119b9e3cc">&#9670;&#160;</a></span>append_macro_to_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool append_macro_to_file </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_recorded_step.html">RecordedStep</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>steps</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="macros_8cpp_aaebf467ba82599fbccb3070119b9e3cc_cgraph.png" border="0" usemap="#amacros_8cpp_aaebf467ba82599fbccb3070119b9e3cc_cgraph" loading="lazy" alt=""/></div>
+<map name="amacros_8cpp_aaebf467ba82599fbccb3070119b9e3cc_cgraph" id="amacros_8cpp_aaebf467ba82599fbccb3070119b9e3cc_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,154,56"/>
+<area shape="poly" title=" " alt="" coords="53,28,49,21,52,11,63,5,80,3,98,5,108,14,103,14,96,10,79,8,64,10,56,14,54,20,59,29"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a6b3dbf0b747e8b3402ac3680a92d396d" name="a6b3dbf0b747e8b3402ac3680a92d396d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b3dbf0b747e8b3402ac3680a92d396d">&#9670;&#160;</a></span>load_runtime_macros()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void load_runtime_macros </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_macro_book.html">MacroBook</a>&lt; <a class="el" href="class_sheet.html">Sheet</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>macros</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="macros_8cpp_a6b3dbf0b747e8b3402ac3680a92d396d_cgraph.png" border="0" usemap="#amacros_8cpp_a6b3dbf0b747e8b3402ac3680a92d396d_cgraph" loading="lazy" alt=""/></div>
+<map name="amacros_8cpp_a6b3dbf0b747e8b3402ac3680a92d396d_cgraph" id="amacros_8cpp_a6b3dbf0b747e8b3402ac3680a92d396d_cgraph">
+<area shape="rect" title=" " alt="" coords="5,56,151,83"/>
+<area shape="poly" title=" " alt="" coords="45,56,39,47,43,38,57,31,78,29,101,32,115,40,110,42,99,37,78,35,58,37,47,41,45,47,50,55"/>
+<area shape="rect" href="class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722" title=" " alt="" coords="213,5,329,32"/>
+<area shape="poly" title=" " alt="" coords="131,53,204,35,200,38,133,58"/>
+<area shape="rect" href="class_macro_book.html#a7e2aa1ac22162261c9a29a478dee610f" title=" " alt="" coords="199,56,343,83"/>
+<area shape="poly" title=" " alt="" coords="151,67,185,68,180,70,152,72"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="217,107,325,133"/>
+<area shape="poly" title=" " alt="" coords="132,81,205,101,200,103,132,86"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="406,32,530,59"/>
+<area shape="poly" title=" " alt="" coords="313,104,342,92,390,68,405,65,410,64,392,73,344,97,315,109"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="424,107,512,133"/>
+<area shape="poly" title=" " alt="" coords="325,117,411,120,406,120,326,123"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="391,157,545,184"/>
+<area shape="poly" title=" " alt="" coords="326,131,401,153,396,153,325,136"/>
+<area shape="poly" title=" " alt="" coords="434,105,429,98,433,88,446,82,468,80,492,83,506,92,500,91,490,88,468,85,448,87,436,92,434,97,439,107"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a3215e4d1203dc8fc0d0d208b5ad2a8e7" name="a3215e4d1203dc8fc0d0d208b5ad2a8e7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3215e4d1203dc8fc0d0d208b5ad2a8e7">&#9670;&#160;</a></span>register_user_macros()</h2>
 
@@ -199,22 +284,21 @@ Here is the call graph for this function:</div>
 <area shape="rect" href="class_sheet.html#aa4bec87e3125aa738809ead797a6c204" title=" " alt="" coords="244,205,326,232"/>
 <area shape="poly" title=" " alt="" coords="103,142,148,166,201,191,232,204,226,204,199,196,146,171,103,147"/>
 <area shape="poly" title=" " alt="" coords="252,79,247,71,251,62,264,55,285,53,307,56,321,65,315,65,306,61,285,59,265,61,255,65,252,71,258,80"/>
-<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="575,83,688,109"/>
-<area shape="poly" title=" " alt="" coords="370,91,562,95,557,96,371,97"/>
-<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="769,84,857,111"/>
-<area shape="poly" title=" " alt="" coords="688,94,756,97,751,97,688,99"/>
-<area shape="poly" title=" " alt="" coords="782,82,776,75,780,66,793,59,813,57,835,60,848,69,842,68,833,65,813,63,794,65,784,69,782,75,786,85"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="575,84,688,111"/>
+<area shape="poly" title=" " alt="" coords="370,92,562,96,557,97,371,97"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="769,85,857,112"/>
+<area shape="poly" title=" " alt="" coords="688,95,756,98,751,99,688,100"/>
+<area shape="poly" title=" " alt="" coords="782,84,776,77,780,67,793,61,813,59,835,61,848,70,842,70,833,66,813,64,794,66,784,71,782,76,786,86"/>
 <area shape="poly" title=" " alt="" coords="258,158,248,150,249,138,262,131,285,128,314,133,322,140,322,149,317,146,317,142,312,138,285,133,264,136,254,141,253,148,263,159"/>
-<area shape="rect" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="418,180,527,207"/>
-<area shape="poly" title=" " alt="" coords="326,211,400,203,405,202,326,216"/>
-<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="577,168,686,195"/>
-<area shape="poly" title=" " alt="" coords="528,187,564,186,559,187,528,192"/>
-<area shape="poly" title=" " alt="" coords="655,165,735,123,754,117,759,116,737,128,657,170"/>
-<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="751,161,875,188"/>
-<area shape="poly" title=" " alt="" coords="686,177,738,177,732,178,686,182"/>
-<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="736,212,890,239"/>
-<area shape="poly" title=" " alt="" coords="686,192,743,208,738,208,686,197"/>
-<area shape="poly" title=" " alt="" coords="782,160,776,153,780,143,793,137,813,135,835,137,847,147,842,146,833,142,813,140,794,142,784,147,782,152,786,162"/>
+<area shape="rect" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="418,168,527,195"/>
+<area shape="poly" title=" " alt="" coords="325,208,400,195,405,195,326,213"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="577,149,686,176"/>
+<area shape="poly" title=" " alt="" coords="527,172,559,171,564,171,528,178"/>
+<area shape="poly" title=" " alt="" coords="671,146,756,118,761,117,672,151"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="751,140,875,167"/>
+<area shape="poly" title=" " alt="" coords="686,157,738,157,732,158,686,163"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="736,191,890,217"/>
+<area shape="poly" title=" " alt="" coords="686,172,739,187,734,187,686,178"/>
 </map>
 </div>
 
@@ -233,7 +317,7 @@ Here is the call graph for this function:</div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="macros_8cpp.html">macros.cpp</a></li>
+    <li class="navelem"><a href="dir_275089585c7fc1b5fd5d7d42c69cb1da.html">D:</a></li><li class="navelem"><a href="dir_319157ed5c845c72392c7fa21ee907e9.html">Interfete</a></li><li class="navelem"><a href="dir_7b89bcb5c7f33764e839c102efd3103e.html">WS</a></li><li class="navelem"><a href="macros_8cpp.html">macros.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['wgl_5fwindowdata_0',['WGL_WindowData',['../struct_w_g_l___window_data.html',1,'']]]
+  ['query_0',['Query',['../struct_query.html',1,'']]]
 ];

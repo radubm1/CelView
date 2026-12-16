@@ -25,18 +25,37 @@
 var NAVTREE =
 [
   [ "CelView", "index.html", [
-    [ "Contributing to CelView", "md__c_o_n_t_r_i_b_u_t_i_n_g.html", [
-      [ "How to Contribute", "md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1", null ],
-      [ "Rules", "md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md2", null ]
+    [ "Contributing to CelView", "md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html", [
+      [ "How to Contribute", "md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1", null ],
+      [ "Rules", "md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md2", null ]
     ] ],
-    [ "README", "md__r_e_a_d_m_e.html", null ],
+    [ "CelView — Analiză și Îmbunătățiri", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html", [
+      [ "1. Probleme găsite în codul original", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md5", [
+        [ "Bug-uri critice", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md6", null ],
+        [ "Mismatch documentație ↔ realitate", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md7", null ],
+        [ "Calitate engineering", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md8", null ]
+      ] ],
+      [ "2. Remedieri aplicate", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md10", [
+        [ "Parser de formule (<span class=\"tt\">sheet.cpp</span>)", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md11", null ],
+        [ "Model de date (<span class=\"tt\">sheet.cpp/.hpp</span>)", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md12", null ],
+        [ "Macro-uri (<span class=\"tt\">macros.cpp/.hpp</span>, <span class=\"tt\">dsl.hpp</span>)", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md13", null ],
+        [ "GUI (<span class=\"tt\">main.cpp</span> — rescris semnificativ)", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14", null ],
+        [ "Build &amp; structură", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md15", null ],
+        [ "Documentație", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md16", null ]
+      ] ],
+      [ "3. Fișiere modificate", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md18", null ],
+      [ "4. Verificare", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md20", null ],
+      [ "5. Cum build-uiești", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md21", null ],
+      [ "6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22", null ]
+    ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
       [ "Class Members", "functions.html", [
         [ "All", "functions.html", null ],
         [ "Functions", "functions_func.html", null ],
-        [ "Variables", "functions_vars.html", null ]
+        [ "Variables", "functions_vars.html", null ],
+        [ "Enumerations", "functions_enum.html", null ]
       ] ]
     ] ],
     [ "Files", "files.html", [
@@ -45,7 +64,8 @@ var NAVTREE =
         [ "All", "globals.html", null ],
         [ "Functions", "globals_func.html", null ],
         [ "Variables", "globals_vars.html", null ],
-        [ "Typedefs", "globals_type.html", null ]
+        [ "Typedefs", "globals_type.html", null ],
+        [ "Enumerations", "globals_enum.html", null ]
       ] ]
     ] ]
   ] ]

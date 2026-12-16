@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['g_5fheight_0',['g_Height',['../win32__gl_8cpp.html#a005c002b5602e7f9175c6825576c3f4e',1,'g_Height:&#160;win32_gl.cpp'],['../win32__gl_8hpp.html#a005c002b5602e7f9175c6825576c3f4e',1,'g_Height:&#160;win32_gl.cpp']]],
-  ['g_5fhrc_1',['g_hRC',['../win32__gl_8cpp.html#af401317c7cf67a3243183d0067a192a5',1,'g_hRC:&#160;win32_gl.cpp'],['../win32__gl_8hpp.html#af401317c7cf67a3243183d0067a192a5',1,'g_hRC:&#160;win32_gl.cpp']]],
-  ['g_5fmainwindow_2',['g_MainWindow',['../win32__gl_8cpp.html#ac525c996394e08f22f9fb2ad328606c4',1,'g_MainWindow:&#160;win32_gl.cpp'],['../win32__gl_8hpp.html#ac525c996394e08f22f9fb2ad328606c4',1,'g_MainWindow:&#160;win32_gl.cpp']]],
-  ['g_5fwidth_3',['g_Width',['../win32__gl_8cpp.html#a2c4aa9106f5ebdacfcceafb85733f872',1,'g_Width:&#160;win32_gl.cpp'],['../win32__gl_8hpp.html#a2c4aa9106f5ebdacfcceafb85733f872',1,'g_Width:&#160;win32_gl.cpp']]]
+  ['formula_5fchildren_0',['formula_children',['../struct_inference_graph.html#a2fb74749dcee72f9e6d66e7b7070c56a',1,'InferenceGraph']]],
+  ['formula_5fparents_1',['formula_parents',['../struct_inference_graph.html#ae005d265c6eab0f5030428115b24e33d',1,'InferenceGraph']]]
 ];

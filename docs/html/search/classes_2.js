@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['query_0',['Query',['../struct_query.html',1,'']]]
+  ['cell_0',['Cell',['../struct_cell.html',1,'']]],
+  ['celldata_1',['CellData',['../struct_cell_data.html',1,'']]],
+  ['cellerror_2',['CellError',['../struct_cell_error.html',1,'']]]
 ];

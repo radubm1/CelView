@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
-   <div id="projectname">CelView
+   <div id="projectname">CelView<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -119,13 +119,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_sheet.ht
   <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#a00ccb4853135632a43eef2eac2d3807f">cells</a></td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a6f2cd9aea5a30e4149baaa13c4426119">display_text</a>(uint32_t r, uint32_t c)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4">evaluate</a>(uint32_t r, uint32_t c)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c">get_number</a>(uint32_t r, uint32_t c, CellCoord requester, bool &amp;err, std::string &amp;err_msg)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a0229b637fa12bb6519450a031184f2f2">export_csv</a>(const std::string &amp;filepath)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#a46b97eea3d8bca42892bb6cd8943e8c6">export_json</a>(const std::string &amp;filepath)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a043b8315dd90ae6b1a756935cfbf0cdf">get_cell_value</a>(uint32_t r, uint32_t c, CellCoord requester)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c">get_number</a>(uint32_t r, uint32_t c, CellCoord requester, bool &amp;err, std::string &amp;err_msg)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a3f526cccad4d94cd0a44de7de97a7cd3">load_from_file</a>(const std::string &amp;filepath)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf">mark_dirty</a>(CellCoord id)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a6b2fd2db53a5a3ec94fc3c7a548e69fc">recorder</a></td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#aa4bec87e3125aa738809ead797a6c204">set</a>(Cell&lt; C, R &gt;, double val)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a654cd5fbfac8dc0983376d457cef3ef6">set</a>(Cell&lt; C, R &gt;, const std::string &amp;input)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2">set_cell</a>(uint32_t r, uint32_t c, const std::string &amp;input)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1">set_raw</a>(uint32_t c, uint32_t r, double val)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#ad5f58cbcd75423643d32561ebcb72875">save_to_file</a>(const std::string &amp;filepath) const</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#aa4bec87e3125aa738809ead797a6c204">set</a>(Cell&lt; C, R &gt;, double val)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#a654cd5fbfac8dc0983376d457cef3ef6">set</a>(Cell&lt; C, R &gt;, const std::string &amp;input)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2">set_cell</a>(uint32_t r, uint32_t c, const std::string &amp;input)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1">set_raw</a>(uint32_t c, uint32_t r, double val)</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_sheet.html#a8f95920f8cdde78005e429b98fa60b65">used_bounds</a>()</td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_sheet.html#adb498e1faf7c72774a4dcb1b3b396d66">visiting</a></td><td class="entry"><a class="el" href="class_sheet.html">Sheet</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->

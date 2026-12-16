@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['contributing_2emd_0',['CONTRIBUTING.md',['../_c_o_n_t_r_i_b_u_t_i_n_g_8md.html',1,'']]]
+  ['bake_2ecpp_0',['bake.cpp',['../bake_8cpp.html',1,'']]],
+  ['bake_2ehpp_1',['bake.hpp',['../bake_8hpp.html',1,'']]]
 ];

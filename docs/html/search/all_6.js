@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['b_3a10_20_5fc_0',['1. Compile-Time Address Translation (&lt;span class=&quot;tt&quot;&gt;&quot;A:1&quot;_c &amp;gt;&amp;gt; &quot;B:10&quot;_c&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md4',1,'']]],
-  ['building_20the_20recipe_20without_20touching_20the_20data_20from_20filter_20map_1',['2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md5',1,'']]]
+  ['_5fc_0',['_c',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md31',1,'1. Compile-Time Address Translation (&lt;span class=&quot;tt&quot;&gt;&quot;A:1&quot;_c &amp;gt;&amp;gt; &quot;B:10&quot;_c&lt;/span&gt;)'],['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'3. Actual Execution (&lt;span class=&quot;tt&quot;&gt;.into(sheet, &quot;D:1&quot;_c)&lt;/span&gt;)']]],
+  ['_5fc_20b_3a10_20_5fc_1',['1. Compile-Time Address Translation (&lt;span class=&quot;tt&quot;&gt;&quot;A:1&quot;_c &amp;gt;&amp;gt; &quot;B:10&quot;_c&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md31',1,'']]]
 ];

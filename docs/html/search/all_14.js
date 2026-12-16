@@ -1,16 +1,9 @@
 var searchData=
 [
-  ['set_0',['set',['../class_sheet.html#aa4bec87e3125aa738809ead797a6c204',1,'Sheet::set(Cell&lt; C, R &gt;, double val)'],['../class_sheet.html#a654cd5fbfac8dc0983376d457cef3ef6',1,'Sheet::set(Cell&lt; C, R &gt;, const std::string &amp;input)']]],
-  ['set_5fcell_1',['set_cell',['../class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2',1,'Sheet']]],
-  ['set_5fraw_2',['set_raw',['../class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1',1,'Sheet']]],
-  ['sheet_3',['Sheet',['../class_sheet.html',1,'']]],
-  ['sheet_20d_3a1_20_5fc_4',['3. Actual Execution (&lt;span class=&quot;tt&quot;&gt;.into(sheet, &quot;D:1&quot;_c)&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md6',1,'']]],
-  ['sheet_2ecpp_5',['sheet.cpp',['../sheet_8cpp.html',1,'']]],
-  ['sheet_2ehpp_6',['sheet.hpp',['../sheet_8hpp.html',1,'']]],
-  ['shift_7',['shift',['../struct_cell.html#a5b3a3d1324140ea67e11a0c2202bf97a',1,'Cell']]],
-  ['shift_5fformula_5frefs_8',['shift_formula_refs',['../sheet_8cpp.html#acf2ce258a133538aec81693ddc274688',1,'shift_formula_refs(const std::string &amp;raw, int dr, int dc):&#160;sheet.cpp'],['../sheet_8hpp.html#acf2ce258a133538aec81693ddc274688',1,'shift_formula_refs(const std::string &amp;raw, int dr, int dc):&#160;sheet.cpp']]],
-  ['slope_9',['slope',['../struct_regression_result.html#a7b94505001d3d8148e6a8643234a76a9',1,'RegressionResult']]],
-  ['start_10',['start',['../struct_macro_recorder.html#a14fe51ca9afb5eeb409da84032c4f1f5',1,'MacroRecorder']]],
-  ['steps_11',['steps',['../struct_macro_recorder.html#ab93391797468f52163495167dfe855f8',1,'MacroRecorder']]],
-  ['sum_12',['sum',['../struct_query.html#a11fa22e51a783b75637370a64032e96b',1,'Query']]]
+  ['off_0',['Off',['../main_8cpp.html#aa2c2f5f7b5e699c0e0f9d35e380fcba5ad15305d7a4e34e02489c74a5ef542f36',1,'main.cpp']]],
+  ['op_1',['op',['../struct_ast_node.html#a08f109276214440409e1d7d6d43bb4af',1,'AstNode']]],
+  ['operator_22_22_5fc_2',['operator&quot;&quot;_c',['../dsl_8hpp.html#a3a4344a0f7891572b306d3e02be83c48',1,'dsl.hpp']]],
+  ['operator_3e_3e_3',['operator&gt;&gt;',['../dsl_8hpp.html#ad89ed7fe380354f6577492598f867b71',1,'dsl.hpp']]],
+  ['ordered_5fcells_4',['ordered_cells',['../struct_baked_sheet.html#acc7449468b137a00a275514cfa03ab57',1,'BakedSheet']]],
+  ['original_5',['1. Probleme găsite în codul original',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md5',1,'']]]
 ];

@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
-   <div id="projectname">CelView
+   <div id="projectname">CelView<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -138,6 +138,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4fbd323242fa6e03ed2ffdd8597f83f4" id="r_a4fbd323242fa6e03ed2ffdd8597f83f4"><td class="memItemLeft"><a class="el" href="sheet_8hpp.html#a892e65c440b7f0436ef325428dc8d563">CellValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4fbd323242fa6e03ed2ffdd8597f83f4">evaluate</a> (uint32_t r, uint32_t c)</td></tr>
 <tr class="memitem:a5ab1062b2e6446924b5b231526a89c3c" id="r_a5ab1062b2e6446924b5b231526a89c3c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a5ab1062b2e6446924b5b231526a89c3c">get_number</a> (uint32_t r, uint32_t c, <a class="el" href="sheet_8hpp.html#ac78ae219ca64d4c03364823f9139bcda">CellCoord</a> requester, bool &amp;err, std::string &amp;err_msg)</td></tr>
 <tr class="memitem:a6f2cd9aea5a30e4149baaa13c4426119" id="r_a6f2cd9aea5a30e4149baaa13c4426119"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a6f2cd9aea5a30e4149baaa13c4426119">display_text</a> (uint32_t r, uint32_t c)</td></tr>
+<tr class="memitem:a043b8315dd90ae6b1a756935cfbf0cdf" id="r_a043b8315dd90ae6b1a756935cfbf0cdf"><td class="memItemLeft"><a class="el" href="sheet_8hpp.html#a892e65c440b7f0436ef325428dc8d563">CellValue</a>&#160;</td><td class="memItemRight"><a class="el" href="#a043b8315dd90ae6b1a756935cfbf0cdf">get_cell_value</a> (uint32_t r, uint32_t c, <a class="el" href="sheet_8hpp.html#ac78ae219ca64d4c03364823f9139bcda">CellCoord</a> requester)</td></tr>
+<tr class="memitem:ad5f58cbcd75423643d32561ebcb72875" id="r_ad5f58cbcd75423643d32561ebcb72875"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad5f58cbcd75423643d32561ebcb72875">save_to_file</a> (const std::string &amp;filepath) const</td></tr>
+<tr class="memitem:a3f526cccad4d94cd0a44de7de97a7cd3" id="r_a3f526cccad4d94cd0a44de7de97a7cd3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3f526cccad4d94cd0a44de7de97a7cd3">load_from_file</a> (const std::string &amp;filepath)</td></tr>
+<tr class="memitem:a8f95920f8cdde78005e429b98fa60b65" id="r_a8f95920f8cdde78005e429b98fa60b65"><td class="memItemLeft">std::pair&lt; uint32_t, uint32_t &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8f95920f8cdde78005e429b98fa60b65">used_bounds</a> ()</td></tr>
+<tr class="memitem:a0229b637fa12bb6519450a031184f2f2" id="r_a0229b637fa12bb6519450a031184f2f2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0229b637fa12bb6519450a031184f2f2">export_csv</a> (const std::string &amp;filepath)</td></tr>
+<tr class="memitem:a46b97eea3d8bca42892bb6cd8943e8c6" id="r_a46b97eea3d8bca42892bb6cd8943e8c6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a46b97eea3d8bca42892bb6cd8943e8c6">export_json</a> (const std::string &amp;filepath)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -249,6 +255,141 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a0229b637fa12bb6519450a031184f2f2" name="a0229b637fa12bb6519450a031184f2f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0229b637fa12bb6519450a031184f2f2">&#9670;&#160;</a></span>export_csv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Sheet::export_csv </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_sheet_a0229b637fa12bb6519450a031184f2f2_cgraph.png" border="0" usemap="#aclass_sheet_a0229b637fa12bb6519450a031184f2f2_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_sheet_a0229b637fa12bb6519450a031184f2f2_cgraph" id="aclass_sheet_a0229b637fa12bb6519450a031184f2f2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,55,133,81"/>
+<area shape="rect" href="class_sheet.html#a6f2cd9aea5a30e4149baaa13c4426119" title=" " alt="" coords="184,29,318,56"/>
+<area shape="poly" title=" " alt="" coords="132,57,171,53,166,55,134,62"/>
+<area shape="rect" href="class_sheet.html#a8f95920f8cdde78005e429b98fa60b65" title=" " alt="" coords="181,80,321,107"/>
+<area shape="poly" title=" " alt="" coords="133,74,168,81,163,82,133,80"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="369,29,481,56"/>
+<area shape="poly" title=" " alt="" coords="318,40,356,42,351,43,318,45"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="529,29,618,56"/>
+<area shape="poly" title=" " alt="" coords="482,40,517,42,511,43,482,45"/>
+<area shape="poly" title=" " alt="" coords="548,28,543,21,546,11,557,5,574,3,592,5,602,15,597,14,590,10,573,8,558,10,550,14,548,20,552,30"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a46b97eea3d8bca42892bb6cd8943e8c6" name="a46b97eea3d8bca42892bb6cd8943e8c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46b97eea3d8bca42892bb6cd8943e8c6">&#9670;&#160;</a></span>export_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Sheet::export_json </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_sheet_a46b97eea3d8bca42892bb6cd8943e8c6_cgraph.png" border="0" usemap="#aclass_sheet_a46b97eea3d8bca42892bb6cd8943e8c6_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_sheet_a46b97eea3d8bca42892bb6cd8943e8c6_cgraph" id="aclass_sheet_a46b97eea3d8bca42892bb6cd8943e8c6_cgraph">
+<area shape="rect" title=" " alt="" coords="5,105,136,132"/>
+<area shape="rect" href="sheet_8cpp.html#a4d79049dd89c3af74be7ab5301eb2652" title=" " alt="" coords="206,29,302,56"/>
+<area shape="poly" title=" " alt="" coords="100,102,183,66,201,61,196,63,185,70,102,107"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="198,80,310,107"/>
+<area shape="poly" title=" " alt="" coords="135,107,185,102,180,104,137,112"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="372,105,460,132"/>
+<area shape="poly" title=" " alt="" coords="136,116,358,116,355,121,136,121"/>
+<area shape="rect" href="class_sheet.html#a8f95920f8cdde78005e429b98fa60b65" title=" " alt="" coords="184,181,324,208"/>
+<area shape="poly" title=" " alt="" coords="106,130,208,174,204,177,104,135"/>
+<area shape="poly" title=" " alt="" coords="225,28,221,21,224,11,236,5,254,3,273,5,285,14,280,14,272,10,254,8,237,10,228,15,226,20,231,29"/>
+<area shape="poly" title=" " alt="" coords="310,99,359,109,354,110,311,105"/>
+<area shape="poly" title=" " alt="" coords="388,104,383,97,387,87,398,81,416,79,436,81,448,90,442,90,434,86,416,84,399,86,391,91,388,96,393,106"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a043b8315dd90ae6b1a756935cfbf0cdf" name="a043b8315dd90ae6b1a756935cfbf0cdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a043b8315dd90ae6b1a756935cfbf0cdf">&#9670;&#160;</a></span>get_cell_value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="sheet_8hpp.html#a892e65c440b7f0436ef325428dc8d563">CellValue</a> Sheet::get_cell_value </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>r</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="sheet_8hpp.html#ac78ae219ca64d4c03364823f9139bcda">CellCoord</a></td>          <td class="paramname"><span class="paramname"><em>requester</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_sheet_a043b8315dd90ae6b1a756935cfbf0cdf_cgraph.png" border="0" usemap="#aclass_sheet_a043b8315dd90ae6b1a756935cfbf0cdf_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_sheet_a043b8315dd90ae6b1a756935cfbf0cdf_cgraph" id="aclass_sheet_a043b8315dd90ae6b1a756935cfbf0cdf_cgraph">
+<area shape="rect" title=" " alt="" coords="5,132,152,159"/>
+<area shape="rect" href="class_sheet.html#a0229b637fa12bb6519450a031184f2f2" title=" " alt="" coords="208,31,336,57"/>
+<area shape="poly" title=" " alt="" coords="101,129,198,74,226,62,222,66,201,78,104,133"/>
+<area shape="rect" href="class_sheet.html#a8f95920f8cdde78005e429b98fa60b65" title=" " alt="" coords="392,56,532,83"/>
+<area shape="poly" title=" " alt="" coords="143,129,199,117,379,83,375,87,200,123,146,134"/>
+<area shape="rect" href="class_sheet.html#a46b97eea3d8bca42892bb6cd8943e8c6" title=" " alt="" coords="207,132,337,159"/>
+<area shape="poly" title=" " alt="" coords="151,143,194,144,189,147,153,148"/>
+<area shape="rect" href="class_sheet.html#a3f526cccad4d94cd0a44de7de97a7cd3" title=" " alt="" coords="200,183,344,209"/>
+<area shape="poly" title=" " alt="" coords="132,157,206,177,202,180,133,162"/>
+<area shape="rect" href="class_sheet.html#ad5f58cbcd75423643d32561ebcb72875" title=" " alt="" coords="205,233,338,260"/>
+<area shape="poly" title=" " alt="" coords="99,156,145,187,201,219,215,227,210,227,198,224,142,192,99,162"/>
+<area shape="rect" href="class_sheet.html#a6f2cd9aea5a30e4149baaa13c4426119" title=" " alt="" coords="396,5,529,32"/>
+<area shape="poly" title=" " alt="" coords="335,33,383,28,378,31,337,38"/>
+<area shape="poly" title=" " alt="" coords="335,50,379,57,374,59,336,55"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="601,107,714,133"/>
+<area shape="poly" title=" " alt="" coords="505,30,533,42,582,68,627,98,621,98,580,73,531,46,506,35"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="783,157,871,184"/>
+<area shape="poly" title=" " alt="" coords="705,131,771,153,765,153,705,137"/>
+<area shape="poly" title=" " alt="" coords="797,156,792,149,796,139,808,133,827,131,847,133,859,142,854,142,846,138,827,136,809,138,800,143,798,148,802,158"/>
+<area shape="poly" title=" " alt="" coords="337,138,588,123,584,126,338,144"/>
+<area shape="poly" title=" " alt="" coords="337,146,768,166,765,170,338,151"/>
+<area shape="poly" title=" " alt="" coords="306,129,415,87,411,90,309,134"/>
+<area shape="rect" href="sheet_8cpp.html#a4d79049dd89c3af74be7ab5301eb2652" title=" " alt="" coords="414,232,510,259"/>
+<area shape="poly" title=" " alt="" coords="317,157,345,168,391,194,433,223,427,223,388,199,343,173,317,162"/>
+<area shape="poly" title=" " alt="" coords="429,231,424,223,428,214,441,207,462,205,485,208,498,217,493,216,483,213,462,211,442,213,432,217,429,223,434,232"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="408,283,516,309"/>
+<area shape="poly" title=" " alt="" coords="322,207,345,219,361,232,370,244,379,256,394,268,403,276,398,275,390,273,375,260,366,248,357,236,343,224,321,213"/>
+<area shape="poly" title=" " alt="" coords="503,280,768,190,773,189,504,285"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="595,276,720,303"/>
+<area shape="poly" title=" " alt="" coords="516,291,582,292,577,292,517,297"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="580,327,735,353"/>
+<area shape="poly" title=" " alt="" coords="517,305,583,323,578,323,516,311"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a5ab1062b2e6446924b5b231526a89c3c" name="a5ab1062b2e6446924b5b231526a89c3c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ab1062b2e6446924b5b231526a89c3c">&#9670;&#160;</a></span>get_number()</h2>
 
@@ -299,6 +440,40 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a3f526cccad4d94cd0a44de7de97a7cd3" name="a3f526cccad4d94cd0a44de7de97a7cd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f526cccad4d94cd0a44de7de97a7cd3">&#9670;&#160;</a></span>load_from_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Sheet::load_from_file </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="class_sheet_a3f526cccad4d94cd0a44de7de97a7cd3_cgraph.png" border="0" usemap="#aclass_sheet_a3f526cccad4d94cd0a44de7de97a7cd3_cgraph" loading="lazy" alt=""/></div>
+<map name="aclass_sheet_a3f526cccad4d94cd0a44de7de97a7cd3_cgraph" id="aclass_sheet_a3f526cccad4d94cd0a44de7de97a7cd3_cgraph">
+<area shape="rect" title=" " alt="" coords="5,80,150,107"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="198,80,306,107"/>
+<area shape="poly" title=" " alt="" coords="150,91,185,93,180,94,151,96"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="369,5,493,32"/>
+<area shape="poly" title=" " alt="" coords="278,77,353,42,368,38,373,37,355,46,280,82"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="387,80,475,107"/>
+<area shape="poly" title=" " alt="" coords="306,91,374,93,369,94,307,96"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="354,131,508,157"/>
+<area shape="poly" title=" " alt="" coords="302,105,370,126,364,126,302,110"/>
+<area shape="poly" title=" " alt="" coords="400,79,395,71,399,62,411,55,431,53,453,56,466,65,460,64,451,61,431,59,413,61,403,65,400,71,405,81"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="ae0f0024bc46ea606f02b42d0bab530cf" name="ae0f0024bc46ea606f02b42d0bab530cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae0f0024bc46ea606f02b42d0bab530cf">&#9670;&#160;</a></span>mark_dirty()</h2>
 
@@ -313,15 +488,23 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="class_sheet_ae0f0024bc46ea606f02b42d0bab530cf_cgraph.png" border="0" usemap="#aclass_sheet_ae0f0024bc46ea606f02b42d0bab530cf_cgraph" loading="lazy" alt=""/></div>
-<map name="aclass_sheet_ae0f0024bc46ea606f02b42d0bab530cf_cgraph" id="aclass_sheet_ae0f0024bc46ea606f02b42d0bab530cf_cgraph">
-<area shape="rect" title=" " alt="" coords="5,29,130,56"/>
-<area shape="poly" title=" " alt="" coords="45,29,42,20,44,11,53,5,68,3,83,5,92,14,87,14,81,10,67,8,55,10,49,14,47,20,50,29"/>
-</map>
+
 </div>
+</div>
+<a id="ad5f58cbcd75423643d32561ebcb72875" name="ad5f58cbcd75423643d32561ebcb72875"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5f58cbcd75423643d32561ebcb72875">&#9670;&#160;</a></span>save_to_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Sheet::save_to_file </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filepath</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -358,17 +541,16 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_sheet_a654cd5fbfac8dc0983376d457cef3ef6_cgraph.png" border="0" usemap="#aclass_sheet_a654cd5fbfac8dc0983376d457cef3ef6_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_sheet_a654cd5fbfac8dc0983376d457cef3ef6_cgraph" id="aclass_sheet_a654cd5fbfac8dc0983376d457cef3ef6_cgraph">
-<area shape="rect" title=" " alt="" coords="5,104,87,131"/>
-<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="135,104,243,131"/>
-<area shape="poly" title=" " alt="" coords="87,115,122,116,117,119,88,120"/>
-<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="306,29,430,56"/>
-<area shape="poly" title=" " alt="" coords="215,101,290,66,310,61,305,63,292,70,217,106"/>
-<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="324,104,412,131"/>
-<area shape="poly" title=" " alt="" coords="243,115,311,117,306,118,244,120"/>
-<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="291,155,445,181"/>
-<area shape="poly" title=" " alt="" coords="239,129,307,150,301,150,239,134"/>
-<area shape="poly" title=" " alt="" coords="337,28,332,21,336,11,348,5,368,3,390,5,403,14,397,14,388,10,368,8,350,10,340,15,337,20,342,30"/>
-<area shape="poly" title=" " alt="" coords="337,103,332,95,336,86,348,79,368,77,390,80,403,89,397,88,388,85,368,83,350,85,340,89,337,95,342,105"/>
+<area shape="rect" title=" " alt="" coords="5,80,87,107"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="135,80,243,107"/>
+<area shape="poly" title=" " alt="" coords="87,91,122,92,117,95,88,96"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="306,5,430,32"/>
+<area shape="poly" title=" " alt="" coords="215,77,290,42,310,37,305,39,292,46,217,82"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="324,80,412,107"/>
+<area shape="poly" title=" " alt="" coords="243,91,311,93,306,94,244,96"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="291,131,445,157"/>
+<area shape="poly" title=" " alt="" coords="239,105,307,126,301,126,239,110"/>
+<area shape="poly" title=" " alt="" coords="337,79,332,71,336,62,348,55,368,53,390,56,403,65,397,64,388,61,368,59,350,61,340,65,337,71,342,81"/>
 </map>
 </div>
 
@@ -407,19 +589,18 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_sheet_aa4bec87e3125aa738809ead797a6c204_cgraph.png" border="0" usemap="#aclass_sheet_aa4bec87e3125aa738809ead797a6c204_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_sheet_aa4bec87e3125aa738809ead797a6c204_cgraph" id="aclass_sheet_aa4bec87e3125aa738809ead797a6c204_cgraph">
-<area shape="rect" title=" " alt="" coords="5,104,87,131"/>
-<area shape="rect" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="135,104,244,131"/>
-<area shape="poly" title=" " alt="" coords="87,115,121,116,117,119,88,120"/>
-<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="292,104,400,131"/>
-<area shape="poly" title=" " alt="" coords="244,115,279,117,274,118,245,120"/>
-<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="463,29,588,56"/>
-<area shape="poly" title=" " alt="" coords="373,101,447,66,463,62,468,61,449,70,375,106"/>
-<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="481,104,570,131"/>
-<area shape="poly" title=" " alt="" coords="401,115,469,117,464,118,401,120"/>
-<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="448,155,603,181"/>
-<area shape="poly" title=" " alt="" coords="397,129,464,150,459,150,396,134"/>
-<area shape="poly" title=" " alt="" coords="494,28,489,21,493,11,505,5,526,3,547,5,560,14,555,14,545,10,525,8,507,10,497,15,495,20,500,30"/>
-<area shape="poly" title=" " alt="" coords="495,102,489,95,493,86,505,79,526,77,547,80,560,89,555,88,545,85,525,83,507,85,497,89,495,95,499,105"/>
+<area shape="rect" title=" " alt="" coords="5,80,87,107"/>
+<area shape="rect" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1" title=" " alt="" coords="135,80,244,107"/>
+<area shape="poly" title=" " alt="" coords="87,91,121,92,117,95,88,96"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="292,80,400,107"/>
+<area shape="poly" title=" " alt="" coords="244,91,279,93,274,94,245,96"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="463,5,588,32"/>
+<area shape="poly" title=" " alt="" coords="373,77,447,42,463,38,468,37,449,46,375,82"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="481,80,570,107"/>
+<area shape="poly" title=" " alt="" coords="401,91,469,93,464,94,401,96"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="448,131,603,157"/>
+<area shape="poly" title=" " alt="" coords="397,105,464,126,459,126,396,110"/>
+<area shape="poly" title=" " alt="" coords="495,78,489,71,493,62,505,55,526,53,547,56,560,65,555,64,545,61,525,59,507,61,497,65,495,71,499,81"/>
 </map>
 </div>
 
@@ -453,15 +634,14 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_sheet_a54b9f15e0928bffb32cf251b94d965f2_cgraph.png" border="0" usemap="#aclass_sheet_a54b9f15e0928bffb32cf251b94d965f2_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_sheet_a54b9f15e0928bffb32cf251b94d965f2_cgraph" id="aclass_sheet_a54b9f15e0928bffb32cf251b94d965f2_cgraph">
-<area shape="rect" title=" " alt="" coords="5,104,114,131"/>
-<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="177,29,301,56"/>
-<area shape="poly" title=" " alt="" coords="86,101,161,66,181,60,176,63,163,70,88,106"/>
-<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="195,104,283,131"/>
-<area shape="poly" title=" " alt="" coords="114,115,182,116,177,119,115,120"/>
-<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="162,155,316,181"/>
-<area shape="poly" title=" " alt="" coords="110,129,177,149,172,151,109,134"/>
-<area shape="poly" title=" " alt="" coords="208,28,203,21,206,11,219,5,239,3,260,5,273,14,268,14,259,10,239,8,220,10,210,15,208,20,213,29"/>
-<area shape="poly" title=" " alt="" coords="208,103,203,95,206,86,219,79,239,77,260,80,273,89,268,89,259,85,239,83,220,85,210,89,208,95,213,104"/>
+<area shape="rect" title=" " alt="" coords="5,80,114,107"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="177,5,301,32"/>
+<area shape="poly" title=" " alt="" coords="86,77,161,42,181,36,176,39,163,46,88,82"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="195,80,283,107"/>
+<area shape="poly" title=" " alt="" coords="114,91,182,92,177,95,115,96"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="162,131,316,157"/>
+<area shape="poly" title=" " alt="" coords="110,105,177,125,172,127,109,110"/>
+<area shape="poly" title=" " alt="" coords="208,79,203,71,206,62,219,55,239,53,260,56,273,65,268,65,259,61,239,59,220,61,210,65,208,71,213,80"/>
 </map>
 </div>
 
@@ -495,19 +675,35 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="class_sheet_aba5e04684e4ca0275b23f10ea57629a1_cgraph.png" border="0" usemap="#aclass_sheet_aba5e04684e4ca0275b23f10ea57629a1_cgraph" loading="lazy" alt=""/></div>
 <map name="aclass_sheet_aba5e04684e4ca0275b23f10ea57629a1_cgraph" id="aclass_sheet_aba5e04684e4ca0275b23f10ea57629a1_cgraph">
-<area shape="rect" title=" " alt="" coords="5,104,115,131"/>
-<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="163,104,271,131"/>
-<area shape="poly" title=" " alt="" coords="115,115,150,116,145,118,116,120"/>
-<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="334,29,458,56"/>
-<area shape="poly" title=" " alt="" coords="243,101,318,66,333,62,338,61,320,70,245,106"/>
-<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="352,104,440,131"/>
-<area shape="poly" title=" " alt="" coords="271,115,339,117,334,118,272,120"/>
-<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="319,155,473,181"/>
-<area shape="poly" title=" " alt="" coords="267,129,335,150,329,150,267,134"/>
-<area shape="poly" title=" " alt="" coords="365,28,360,21,364,11,376,5,396,3,418,5,431,14,425,14,416,10,396,8,378,10,368,15,365,20,370,30"/>
-<area shape="poly" title=" " alt="" coords="365,103,360,95,364,86,376,79,396,77,418,80,431,89,425,88,416,85,396,83,378,85,368,89,365,95,370,105"/>
+<area shape="rect" title=" " alt="" coords="5,80,115,107"/>
+<area shape="rect" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2" title=" " alt="" coords="163,80,271,107"/>
+<area shape="poly" title=" " alt="" coords="115,91,150,92,145,94,116,96"/>
+<area shape="rect" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf" title=" " alt="" coords="334,5,458,32"/>
+<area shape="poly" title=" " alt="" coords="243,77,318,42,333,38,338,37,320,46,245,82"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="352,80,440,107"/>
+<area shape="poly" title=" " alt="" coords="271,91,339,93,334,94,272,96"/>
+<area shape="rect" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7" title=" " alt="" coords="319,131,473,157"/>
+<area shape="poly" title=" " alt="" coords="267,105,335,126,329,126,267,110"/>
+<area shape="poly" title=" " alt="" coords="365,79,360,71,364,62,376,55,396,53,418,56,431,65,425,64,416,61,396,59,378,61,368,65,365,71,370,81"/>
 </map>
 </div>
+
+</div>
+</div>
+<a id="a8f95920f8cdde78005e429b98fa60b65" name="a8f95920f8cdde78005e429b98fa60b65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f95920f8cdde78005e429b98fa60b65">&#9670;&#160;</a></span>used_bounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; uint32_t, uint32_t &gt; Sheet::used_bounds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -555,8 +751,8 @@ Here is the call graph for this function:</div>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li><a class="el" href="sheet_8hpp_source.html">sheet.hpp</a></li>
-<li><a class="el" href="sheet_8cpp.html">sheet.cpp</a></li>
+<li>D:/Interfete/WS/<a class="el" href="sheet_8hpp_source.html">sheet.hpp</a></li>
+<li>D:/Interfete/WS/<a class="el" href="sheet_8cpp.html">sheet.cpp</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

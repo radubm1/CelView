@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['operator_22_22_5fc_0',['operator&quot;&quot;_c',['../dsl_8hpp.html#a3a4344a0f7891572b306d3e02be83c48',1,'dsl.hpp']]],
-  ['operator_3e_3e_1',['operator&gt;&gt;',['../dsl_8hpp.html#ad89ed7fe380354f6577492598f867b71',1,'dsl.hpp']]]
+  ['key_20features_0',['✨ Key Features',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md23',1,'']]],
+  ['kind_1',['Kind',['../struct_ast_node.html#a62a05258d0fc43dc0376ea06240b5617',1,'AstNode']]],
+  ['kind_2',['kind',['../struct_ast_node.html#a8f0aa570da91815f270d2d97d71dd47a',1,'AstNode']]]
 ];

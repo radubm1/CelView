@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['how_20to_20contribute_0',['How to Contribute',['../md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1',1,'']]]
+  ['engineering_0',['Calitate engineering',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md8',1,'']]],
+  ['execution_20into_20sheet_20d_3a1_20_5fc_1',['3. Actual Execution (&lt;span class=&quot;tt&quot;&gt;.into(sheet, &quot;D:1&quot;_c)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]]
 ];

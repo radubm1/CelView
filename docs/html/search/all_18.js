@@ -1,4 +1,26 @@
 var searchData=
 [
-  ['✨_20key_20features_0',['✨ Key Features',['../md__r_e_a_d_m_e.html#autotoc_md3',1,'']]]
+  ['s_20a_20făcut_20posibile_20îmbunătățiri_20viitoare_0',['6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22',1,'']]],
+  ['save_5fbaked_5fcel_1',['save_baked_cel',['../bake_8cpp.html#a1547d14efc1ce7c11d4c75614dfa89cb',1,'save_baked_cel(const Sheet &amp;sheet, const std::string &amp;filepath):&#160;bake.cpp'],['../bake_8hpp.html#a1547d14efc1ce7c11d4c75614dfa89cb',1,'save_baked_cel(const Sheet &amp;sheet, const std::string &amp;filepath):&#160;bake.cpp']]],
+  ['save_5fto_5ffile_2',['save_to_file',['../class_sheet.html#ad5f58cbcd75423643d32561ebcb72875',1,'Sheet']]],
+  ['semnificativ_3',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]],
+  ['set_4',['set',['../class_sheet.html#aa4bec87e3125aa738809ead797a6c204',1,'Sheet::set(Cell&lt; C, R &gt;, double val)'],['../class_sheet.html#a654cd5fbfac8dc0983376d457cef3ef6',1,'Sheet::set(Cell&lt; C, R &gt;, const std::string &amp;input)']]],
+  ['set_5fcell_5',['set_cell',['../class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2',1,'Sheet']]],
+  ['set_5fraw_6',['set_raw',['../class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1',1,'Sheet']]],
+  ['sheet_7',['Sheet',['../class_sheet.html',1,'']]],
+  ['sheet_20cpp_8',['Parser de formule (&lt;span class=&quot;tt&quot;&gt;sheet.cpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md11',1,'']]],
+  ['sheet_20cpp_20hpp_9',['Model de date (&lt;span class=&quot;tt&quot;&gt;sheet.cpp/.hpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md12',1,'']]],
+  ['sheet_20d_3a1_20_5fc_10',['3. Actual Execution (&lt;span class=&quot;tt&quot;&gt;.into(sheet, &quot;D:1&quot;_c)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]],
+  ['sheet_2ecpp_11',['sheet.cpp',['../sheet_8cpp.html',1,'']]],
+  ['sheet_2ehpp_12',['sheet.hpp',['../sheet_8hpp.html',1,'']]],
+  ['shift_13',['shift',['../struct_cell.html#a5b3a3d1324140ea67e11a0c2202bf97a',1,'Cell']]],
+  ['shift_5fformula_5frefs_14',['shift_formula_refs',['../sheet_8cpp.html#acf2ce258a133538aec81693ddc274688',1,'shift_formula_refs(const std::string &amp;raw, int dr, int dc):&#160;sheet.cpp'],['../sheet_8hpp.html#acf2ce258a133538aec81693ddc274688',1,'shift_formula_refs(const std::string &amp;raw, int dr, int dc):&#160;sheet.cpp']]],
+  ['slope_15',['slope',['../struct_regression_result.html#a7b94505001d3d8148e6a8643234a76a9',1,'RegressionResult']]],
+  ['spatial_16',['Spatial',['../main_8cpp.html#aa2c2f5f7b5e699c0e0f9d35e380fcba5a33d7f1ec5fe18e7ba799474138e71504',1,'main.cpp']]],
+  ['spatial_5fcost_17',['spatial_cost',['../struct_ast_node.html#a43f08e0fc92d6d74bdb2adafc99ad385',1,'AstNode']]],
+  ['start_18',['start',['../struct_macro_recorder.html#a14fe51ca9afb5eeb409da84032c4f1f5',1,'MacroRecorder']]],
+  ['steps_19',['steps',['../struct_macro_recorder.html#ab93391797468f52163495167dfe855f8',1,'MacroRecorder']]],
+  ['string_20',['String',['../struct_ast_node.html#a62a05258d0fc43dc0376ea06240b5617a27118326006d3829667a400ad23d5d98',1,'AstNode']]],
+  ['structură_21',['Build &amp;amp; structură',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md15',1,'']]],
+  ['sum_22',['sum',['../struct_query.html#a11fa22e51a783b75637370a64032e96b',1,'Query']]]
 ];

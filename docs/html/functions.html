@@ -26,7 +26,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="logo.jpg"/></td>
   <td id="projectalign">
-   <div id="projectname">CelView
+   <div id="projectname">CelView<span id="projectnumber">&#160;1.0</span>
    </div>
   </td>
  </tr>
@@ -110,28 +110,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions.html
 
 <div class="contents">
 <div class="textblock">Here is a list of all class members with links to the classes they belong to:</div><br/>
-<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a></div>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index_w">W</a></div>
 
 
 <h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
 <li>active&#160;:&#160;<a class="el" href="struct_macro_recorder.html#a571ebe63a52e08a54a102a35ab1f08b3">MacroRecorder</a></li>
 <li>add()&#160;:&#160;<a class="el" href="class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722">MacroBook&lt; Sheet &gt;</a></li>
+<li>ast&#160;:&#160;<a class="el" href="struct_baked_cell.html#a59dc556bb27c09698c50f6a6257bf254">BakedCell</a></li>
 <li>at()&#160;:&#160;<a class="el" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc">Sheet</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
-<li>c&#160;:&#160;<a class="el" href="struct_recorded_step.html#ab80390ed9e5dd6f65b0833cdd872ef7d">RecordedStep</a></li>
-<li>c1&#160;:&#160;<a class="el" href="struct_range.html#a528418beaf1724d874bd70b2c4b78a7e">Range&lt; C1, R1, C2, R2 &gt;</a></li>
-<li>c2&#160;:&#160;<a class="el" href="struct_range.html#a08583a9e3384780a3c26ef9470b18789">Range&lt; C1, R1, C2, R2 &gt;</a></li>
+<li>c&#160;:&#160;<a class="el" href="struct_baked_cell.html#aa9d28429802e798f9b2a106d2810ddee">BakedCell</a>, <a class="el" href="struct_recorded_step.html#ab80390ed9e5dd6f65b0833cdd872ef7d">RecordedStep</a></li>
+<li>c1&#160;:&#160;<a class="el" href="struct_ast_node.html#a87d6509058c1ee763d750507193c8e7f">AstNode</a>, <a class="el" href="struct_range.html#a528418beaf1724d874bd70b2c4b78a7e">Range&lt; C1, R1, C2, R2 &gt;</a></li>
+<li>c2&#160;:&#160;<a class="el" href="struct_ast_node.html#a831f998fbc097cd99f495e733a2cdb2a">AstNode</a>, <a class="el" href="struct_range.html#a08583a9e3384780a3c26ef9470b18789">Range&lt; C1, R1, C2, R2 &gt;</a></li>
 <li>cached&#160;:&#160;<a class="el" href="struct_cell_data.html#a2a98b36bd15b7a34e993435c55828d42">CellData</a></li>
+<li>cell_to_entity&#160;:&#160;<a class="el" href="struct_inference_graph.html#a23fd70ad340c9f534490804e57c85c04">InferenceGraph</a></li>
 <li>cells&#160;:&#160;<a class="el" href="class_sheet.html#a00ccb4853135632a43eef2eac2d3807f">Sheet</a></li>
+<li>children&#160;:&#160;<a class="el" href="struct_ast_node.html#afbcba3aacb2c50a29ef8f123a19e03b9">AstNode</a></li>
 <li>col&#160;:&#160;<a class="el" href="struct_cell.html#aae3264f1ce0990662c8d4dfae5684d1d">Cell&lt; C, R &gt;</a></li>
+<li>contains()&#160;:&#160;<a class="el" href="class_macro_book.html#a7e2aa1ac22162261c9a29a478dee610f">MacroBook&lt; Sheet &gt;</a></li>
+<li>coord&#160;:&#160;<a class="el" href="struct_baked_cell.html#a939995749987129066814e7aa0b100fd">BakedCell</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
 <li>deps&#160;:&#160;<a class="el" href="struct_cell_data.html#a29726250fdfa578e0c16eacc1dd715a4">CellData</a></li>
+<li>depth&#160;:&#160;<a class="el" href="struct_ast_node.html#a7815a08557ac17459b4bbb5410446c6d">AstNode</a></li>
+<li>direct_children&#160;:&#160;<a class="el" href="struct_inference_graph.html#a4964bf5c448bbbbf11c2c5ce17604c2a">InferenceGraph</a></li>
+<li>direct_parents&#160;:&#160;<a class="el" href="struct_inference_graph.html#ae28d8965fac15e3c1790e74656aa49fa">InferenceGraph</a></li>
 <li>dirty&#160;:&#160;<a class="el" href="struct_cell_data.html#a5a754f9799059c043370859bafe0814a">CellData</a></li>
 <li>display_text()&#160;:&#160;<a class="el" href="class_sheet.html#a6f2cd9aea5a30e4149baaa13c4426119">Sheet</a></li>
 </ul>
@@ -140,22 +148,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions.html
 <h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
 <li>evaluate()&#160;:&#160;<a class="el" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4">Sheet</a></li>
 <li>exec()&#160;:&#160;<a class="el" href="class_macro_book.html#a80441477fa865fb78f95588f5d6952f9">MacroBook&lt; Sheet &gt;</a></li>
+<li>export_csv()&#160;:&#160;<a class="el" href="class_sheet.html#a0229b637fa12bb6519450a031184f2f2">Sheet</a></li>
+<li>export_json()&#160;:&#160;<a class="el" href="class_sheet.html#a46b97eea3d8bca42892bb6cd8943e8c6">Sheet</a></li>
 <li>export_tmp_cpp()&#160;:&#160;<a class="el" href="struct_macro_recorder.html#a674fcc1b00fc7280992baae48157c242">MacroRecorder</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_f" name="index_f"></a>- f -</h3><ul>
 <li>filter()&#160;:&#160;<a class="el" href="struct_query.html#a4edca568c92d1e5e1994324e2dedef5f">Query&lt; SrcRange, Pred, MapFn &gt;</a></li>
+<li>formula_children&#160;:&#160;<a class="el" href="struct_inference_graph.html#a2fb74749dcee72f9e6d66e7b7070c56a">InferenceGraph</a></li>
+<li>formula_parents&#160;:&#160;<a class="el" href="struct_inference_graph.html#ae005d265c6eab0f5030428115b24e33d">InferenceGraph</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<li>get_cell_value()&#160;:&#160;<a class="el" href="class_sheet.html#a043b8315dd90ae6b1a756935cfbf0cdf">Sheet</a></li>
 <li>get_names()&#160;:&#160;<a class="el" href="class_macro_book.html#a818859c4c821ad26205b82609703ed03">MacroBook&lt; Sheet &gt;</a></li>
 <li>get_number()&#160;:&#160;<a class="el" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c">Sheet</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>has_cycles&#160;:&#160;<a class="el" href="struct_baked_sheet.html#a5acb5c555950a3fb2ce45c9456fce58d">BakedSheet</a></li>
 <li>hDC&#160;:&#160;<a class="el" href="struct_w_g_l___window_data.html#a09f865b8a17e2e19154df6a4b47e325b">WGL_WindowData</a></li>
 </ul>
 
@@ -167,26 +181,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions.html
 </ul>
 
 
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>Kind&#160;:&#160;<a class="el" href="struct_ast_node.html#a62a05258d0fc43dc0376ea06240b5617">AstNode</a></li>
+<li>kind&#160;:&#160;<a class="el" href="struct_ast_node.html#a8f0aa570da91815f270d2d97d71dd47a">AstNode</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>load_from_file()&#160;:&#160;<a class="el" href="class_sheet.html#a3f526cccad4d94cd0a44de7de97a7cd3">Sheet</a></li>
+</ul>
+
+
 <h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
 <li>map()&#160;:&#160;<a class="el" href="struct_query.html#aff482af5a7cd46ffae62046fb7e2b43d">Query&lt; SrcRange, Pred, MapFn &gt;</a></li>
 <li>map_fn&#160;:&#160;<a class="el" href="struct_query.html#a263d9f25b5be3fd0156cb7f0f8bf94c5">Query&lt; SrcRange, Pred, MapFn &gt;</a></li>
 <li>mark_dirty()&#160;:&#160;<a class="el" href="class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf">Sheet</a></li>
+<li>max_depth&#160;:&#160;<a class="el" href="struct_baked_sheet.html#a74297feeab50e13bd9c8f9baeb02bdb1">BakedSheet</a></li>
 <li>mse&#160;:&#160;<a class="el" href="struct_regression_result.html#acb873cd09644d42106d6189eda20b693">RegressionResult</a></li>
 <li>msg&#160;:&#160;<a class="el" href="struct_cell_error.html#af8b420697f27a8bcdb7dacc1fab411c1">CellError</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
+<li>num&#160;:&#160;<a class="el" href="struct_ast_node.html#a1b414891cc7af7176996d9ac28025838">AstNode</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>op&#160;:&#160;<a class="el" href="struct_ast_node.html#a08f109276214440409e1d7d6d43bb4af">AstNode</a></li>
+<li>ordered_cells&#160;:&#160;<a class="el" href="struct_baked_sheet.html#acc7449468b137a00a275514cfa03ab57">BakedSheet</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
 <li>points&#160;:&#160;<a class="el" href="struct_regression_result.html#aab2afa786e3646b670307675ef11e9d6">RegressionResult</a></li>
 <li>pred&#160;:&#160;<a class="el" href="struct_query.html#a3fa5a4cc0661027a5b1de6d72c304730">Query&lt; SrcRange, Pred, MapFn &gt;</a></li>
+<li>primary_cell&#160;:&#160;<a class="el" href="struct_inference_graph.html#ab34d0a6ff645621eb27b9311f1cd3330">InferenceGraph</a></li>
 </ul>
 
 
 <h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
-<li>r&#160;:&#160;<a class="el" href="struct_recorded_step.html#a64801471ac5629972968aac1261fde40">RecordedStep</a></li>
-<li>r1&#160;:&#160;<a class="el" href="struct_range.html#abe74254f6c11ae5282874a2759fa5c6f">Range&lt; C1, R1, C2, R2 &gt;</a></li>
-<li>r2&#160;:&#160;<a class="el" href="struct_range.html#ad41d829f6bd1afed276d4e6a435a44a5">Range&lt; C1, R1, C2, R2 &gt;</a>, <a class="el" href="struct_regression_result.html#a3b0c46469010e57871b5e67cd0cfbdb8">RegressionResult</a></li>
-<li>raw&#160;:&#160;<a class="el" href="struct_cell_data.html#a71bf039efdfec88a5a20b5b9a258e5c1">CellData</a></li>
+<li>r&#160;:&#160;<a class="el" href="struct_baked_cell.html#aaf9b27a04d84ec74ede05aa1609a4a06">BakedCell</a>, <a class="el" href="struct_recorded_step.html#a64801471ac5629972968aac1261fde40">RecordedStep</a></li>
+<li>r1&#160;:&#160;<a class="el" href="struct_ast_node.html#a079a8ce400cc7604a65de4a3041e56e1">AstNode</a>, <a class="el" href="struct_range.html#abe74254f6c11ae5282874a2759fa5c6f">Range&lt; C1, R1, C2, R2 &gt;</a></li>
+<li>r2&#160;:&#160;<a class="el" href="struct_ast_node.html#a1982be09fa220b89c7aec15571f803dc">AstNode</a>, <a class="el" href="struct_range.html#ad41d829f6bd1afed276d4e6a435a44a5">Range&lt; C1, R1, C2, R2 &gt;</a>, <a class="el" href="struct_regression_result.html#a3b0c46469010e57871b5e67cd0cfbdb8">RegressionResult</a></li>
+<li>raw&#160;:&#160;<a class="el" href="struct_baked_cell.html#a5db2b18c6d2fa228e384df37f9fb367e">BakedCell</a>, <a class="el" href="struct_cell_data.html#a71bf039efdfec88a5a20b5b9a258e5c1">CellData</a></li>
 <li>rdeps&#160;:&#160;<a class="el" href="struct_cell_data.html#a64a28b12689daa20a599e4fd9d1a7043">CellData</a></li>
 <li>record()&#160;:&#160;<a class="el" href="struct_macro_recorder.html#a1360c2b09b90368a476df8d6084843d7">MacroRecorder</a></li>
 <li>recorder&#160;:&#160;<a class="el" href="class_sheet.html#a6b2fd2db53a5a3ec94fc3c7a548e69fc">Sheet</a></li>
@@ -196,20 +234,38 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('functions.html
 
 
 <h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>save_to_file()&#160;:&#160;<a class="el" href="class_sheet.html#ad5f58cbcd75423643d32561ebcb72875">Sheet</a></li>
 <li>set()&#160;:&#160;<a class="el" href="class_sheet.html#aa4bec87e3125aa738809ead797a6c204">Sheet</a></li>
 <li>set_cell()&#160;:&#160;<a class="el" href="class_sheet.html#a54b9f15e0928bffb32cf251b94d965f2">Sheet</a></li>
 <li>set_raw()&#160;:&#160;<a class="el" href="class_sheet.html#aba5e04684e4ca0275b23f10ea57629a1">Sheet</a></li>
 <li>shift()&#160;:&#160;<a class="el" href="struct_cell.html#a5b3a3d1324140ea67e11a0c2202bf97a">Cell&lt; C, R &gt;</a></li>
 <li>slope&#160;:&#160;<a class="el" href="struct_regression_result.html#a7b94505001d3d8148e6a8643234a76a9">RegressionResult</a></li>
+<li>spatial_cost&#160;:&#160;<a class="el" href="struct_ast_node.html#a43f08e0fc92d6d74bdb2adafc99ad385">AstNode</a></li>
 <li>start()&#160;:&#160;<a class="el" href="struct_macro_recorder.html#a14fe51ca9afb5eeb409da84032c4f1f5">MacroRecorder</a></li>
 <li>steps&#160;:&#160;<a class="el" href="struct_macro_recorder.html#ab93391797468f52163495167dfe855f8">MacroRecorder</a></li>
 <li>sum()&#160;:&#160;<a class="el" href="struct_query.html#a11fa22e51a783b75637370a64032e96b">Query&lt; SrcRange, Pred, MapFn &gt;</a></li>
 </ul>
 
 
+<h3 class="doxsection"><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<li>text&#160;:&#160;<a class="el" href="struct_ast_node.html#a708be449dce23d6db2413cc0383cfc8c">AstNode</a></li>
+<li>total_weight&#160;:&#160;<a class="el" href="struct_baked_sheet.html#ac9e1f450f748f40b383bec9d5a49aecb">BakedSheet</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>used_bounds()&#160;:&#160;<a class="el" href="class_sheet.html#a8f95920f8cdde78005e429b98fa60b65">Sheet</a></li>
+</ul>
+
+
 <h3 class="doxsection"><a id="index_v" name="index_v"></a>- v -</h3><ul>
 <li>valid&#160;:&#160;<a class="el" href="struct_regression_result.html#a5bbd514dc2b6a57111a615e1365ad3ec">RegressionResult</a></li>
 <li>visiting&#160;:&#160;<a class="el" href="class_sheet.html#adb498e1faf7c72774a4dcb1b3b396d66">Sheet</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>weight&#160;:&#160;<a class="el" href="struct_ast_node.html#aded5e107756bcdcad0ae3494b6203631">AstNode</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
