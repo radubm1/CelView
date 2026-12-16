@@ -52,6 +52,7 @@ public:
     CellValue evaluate(uint32_t r, uint32_t c);
     double get_number(uint32_t r, uint32_t c, CellCoord requester, bool& err, std::string& err_msg);
     std::string display_text(uint32_t r, uint32_t c);
+    CellValue get_cell_value(uint32_t r, uint32_t c, CellCoord requester);
 
     bool save_to_file(const std::string& filepath) const;
     bool load_from_file(const std::string& filepath);
@@ -59,7 +60,6 @@ public:
     std::pair<uint32_t, uint32_t> used_bounds();
     bool export_csv(const std::string& filepath);
     bool export_json(const std::string& filepath);
-
 
 private:
     struct Parser {
@@ -76,6 +76,9 @@ private:
         double parse_factor();
         double parse_func(std::string name);
         bool eval_arg(const std::string& arg, std::vector<double>& out);
+
+        template <typename Fn>
+        bool eval_range(const std::string& arg, Fn&& callback);
     };
 
     CellValue eval_formula(CellCoord owner, const std::string& expr);

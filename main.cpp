@@ -1,9 +1,13 @@
 #include <algorithm>
+#include <cctype>
 #include <cstring>
 #include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
+#include <cmath>
+#include <unordered_map>
+#include <unordered_set>
 
 #include <windows.h>
 #include <gl/GL.h>
@@ -12,6 +16,7 @@
 #include "imgui_impl_win32.h"
 #include "imgui_impl_opengl2.h"
 
+#include "bake.hpp"
 #include "dsl.hpp"
 #include "sheet.hpp"
 #include "macros.hpp"
@@ -29,6 +34,253 @@ constexpr size_t UNDO_LIMIT = 100;
 inline uint32_t clamp_row(uint32_t r) { return std::min(r, MAX_CELL_ROW - 1); }
 inline uint32_t clamp_col(uint32_t c) { return std::min(c, MAX_CELL_COL - 1); }
 } // namespace
+
+enum class ProfileMode { Off = 0, Weight, Depth, Spatial };
+
+static ImU32 heat_color(float t, float alpha = 0.38f) {
+    t = std::clamp(t, 0.0f, 1.0f);
+    float r = std::clamp(1.5f - std::abs(4.0f * t - 3.0f), 0.0f, 1.0f);
+    float g = std::clamp(1.5f - std::abs(4.0f * t - 2.0f), 0.0f, 1.0f);
+    float b = std::clamp(1.5f - std::abs(4.0f * t - 1.0f), 0.0f, 1.0f);
+    return ImGui::GetColorU32(ImVec4(r, g, b, alpha));
+}
+
+static size_t compute_sheet_hash(const Sheet& sheet) {
+    size_t h = sheet.cells.size();
+    std::hash<std::string> str_hash;
+    for (const auto& [coord, data] : sheet.cells) {
+        h ^= std::hash<uint64_t>{}(coord) + 0x9e3779b9 + (h << 6) + (h >> 2);
+        h ^= str_hash(data.raw) + 0x9e3779b9 + (h << 6) + (h >> 2);
+    }
+    return h;
+}
+
+static std::string normalize_text(const std::string& s) {
+    size_t first = s.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) return "";
+    size_t last = s.find_last_not_of(" \t\r\n");
+    std::string out = s.substr(first, last - first + 1);
+    for (char& ch : out) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    return out;
+}
+
+static bool is_pure_text_value(const CellValue& v, std::string& out_norm) {
+    if (!std::holds_alternative<std::string>(v)) return false;
+    out_norm = normalize_text(std::get<std::string>(v));
+    if (out_norm.empty()) return false;
+    char* endptr = nullptr;
+    std::strtod(out_norm.c_str(), &endptr);
+    if (endptr != out_norm.c_str() && *endptr == '\0') return false;
+    return true;
+}
+
+struct InferenceGraph {
+    std::unordered_map<CellCoord, std::unordered_set<CellCoord>> formula_parents;
+    std::unordered_map<CellCoord, std::unordered_set<CellCoord>> formula_children;
+
+    std::unordered_map<std::string, std::unordered_set<std::string>> direct_parents;
+    std::unordered_map<std::string, std::unordered_set<std::string>> direct_children;
+    std::unordered_map<std::string, CellCoord> primary_cell;
+    std::unordered_map<CellCoord, std::string> cell_to_entity;
+};
+
+static std::string coord_key(CellCoord id) {
+    uint32_t r = static_cast<uint32_t>(id >> 32);
+    uint32_t c = static_cast<uint32_t>(id & 0xFFFFFFFFULL);
+    return col_to_name(c) + std::to_string(r + 1);
+}
+
+static InferenceGraph build_inference_graph(Sheet& sheet) {
+    InferenceGraph g;
+
+    std::vector<CellCoord> all_coords;
+    all_coords.reserve(sheet.cells.size());
+    for (const auto& [coord, _] : sheet.cells) {
+        all_coords.push_back(coord);
+    }
+    std::sort(all_coords.begin(), all_coords.end());
+
+    for (CellCoord coord : all_coords) {
+        const auto& data = sheet.cells[coord];
+        uint32_t r = static_cast<uint32_t>(coord >> 32);
+        uint32_t c = static_cast<uint32_t>(coord & 0xFFFFFFFFULL);
+
+        std::string entity;
+        if (!data.raw.empty()) {
+            CellValue val = sheet.evaluate(r, c);
+            std::string norm;
+            if (is_pure_text_value(val, norm)) {
+                entity = "TXT:" + norm;
+            }
+        }
+        if (entity.empty()) {
+            entity = "CELL:" + coord_key(coord);
+        }
+
+        g.cell_to_entity[coord] = entity;
+        if (!g.primary_cell.count(entity)) {
+            g.primary_cell[entity] = coord;
+        }
+    }
+
+    for (CellCoord coord : all_coords) {
+        const auto& data = sheet.cells[coord];
+        const std::string& child_ent = g.cell_to_entity[coord];
+
+        for (CellCoord d : data.deps) {
+            if (d != coord) {
+                g.formula_parents[coord].insert(d);
+                g.formula_children[d].insert(coord);
+
+                if (g.cell_to_entity.count(d)) {
+                    const std::string& parent_ent = g.cell_to_entity[d];
+                    if (parent_ent != child_ent) {
+                        g.direct_parents[child_ent].insert(parent_ent);
+                        g.direct_children[parent_ent].insert(child_ent);
+                    }
+                }
+            }
+        }
+        for (CellCoord rd : data.rdeps) {
+            if (rd != coord) {
+                g.formula_children[coord].insert(rd);
+                g.formula_parents[rd].insert(coord);
+
+                if (g.cell_to_entity.count(rd)) {
+                    const std::string& rchild_ent = g.cell_to_entity[rd];
+                    if (rchild_ent != child_ent) {
+                        g.direct_parents[rchild_ent].insert(child_ent);
+                        g.direct_children[child_ent].insert(rchild_ent);
+                    }
+                }
+            }
+        }
+
+        if (child_ent.rfind("TXT:", 0) == 0) {
+            uint32_t r = static_cast<uint32_t>(coord >> 32);
+            uint32_t c = static_cast<uint32_t>(coord & 0xFFFFFFFFULL);
+            CellCoord right_coord = pack_coord(r, c + 1);
+            auto it_right = g.cell_to_entity.find(right_coord);
+            if (it_right != g.cell_to_entity.end() && it_right->second.rfind("TXT:", 0) == 0) {
+                const std::string& right_ent = it_right->second;
+                if (right_ent != child_ent) {
+                    g.direct_parents[right_ent].insert(child_ent);
+                    g.direct_children[child_ent].insert(right_ent);
+                }
+            }
+        }
+    }
+
+    return g;
+}
+
+static std::vector<std::pair<CellCoord, int>> infer_higher_order_ancestors(const InferenceGraph& g, CellCoord start_coord) {
+    std::vector<std::pair<CellCoord, int>> result;
+    auto it_ent = g.cell_to_entity.find(start_coord);
+    if (it_ent == g.cell_to_entity.end()) return result;
+
+    const std::string& start_ent = it_ent->second;
+    std::unordered_map<std::string, int> dist;
+    std::vector<std::string> q;
+
+    dist[start_ent] = 0;
+    q.push_back(start_ent);
+
+    for (size_t i = 0; i < q.size(); ++i) {
+        const std::string& curr = q[i];
+        int d = dist[curr];
+        auto it_p = g.direct_parents.find(curr);
+        if (it_p == g.direct_parents.end()) continue;
+
+        for (const std::string& p : it_p->second) {
+            if (!dist.count(p)) {
+                dist[p] = d + 1;
+                q.push_back(p);
+                if (d + 1 >= 2 && g.primary_cell.count(p)) {
+                    result.push_back({g.primary_cell.at(p), d + 1});
+                }
+            }
+        }
+    }
+    return result;
+}
+
+static std::vector<std::pair<CellCoord, int>> infer_higher_order_descendants(const InferenceGraph& g, CellCoord start_coord) {
+    std::vector<std::pair<CellCoord, int>> result;
+    auto it_ent = g.cell_to_entity.find(start_coord);
+    if (it_ent == g.cell_to_entity.end()) return result;
+
+    const std::string& start_ent = it_ent->second;
+    std::unordered_map<std::string, int> dist;
+    std::vector<std::string> q;
+
+    dist[start_ent] = 0;
+    q.push_back(start_ent);
+
+    for (size_t i = 0; i < q.size(); ++i) {
+        const std::string& curr = q[i];
+        int d = dist[curr];
+        auto it_c = g.direct_children.find(curr);
+        if (it_c == g.direct_children.end()) continue;
+
+        for (const std::string& ch : it_c->second) {
+            if (!dist.count(ch)) {
+                dist[ch] = d + 1;
+                q.push_back(ch);
+                if (d + 1 >= 2 && g.primary_cell.count(ch)) {
+                    result.push_back({g.primary_cell.at(ch), d + 1});
+                }
+            }
+        }
+    }
+    return result;
+}
+
+static std::string format_coord_list(const std::unordered_set<CellCoord>& coords) {
+    if (coords.empty()) return "Niciuna";
+    std::vector<std::string> names;
+    names.reserve(coords.size());
+    for (CellCoord id : coords) {
+        uint32_t r = static_cast<uint32_t>(id >> 32);
+        uint32_t c = static_cast<uint32_t>(id & 0xFFFFFFFFULL);
+        names.push_back(col_to_name(c) + std::to_string(r + 1));
+    }
+    std::sort(names.begin(), names.end());
+    std::string out;
+    for (size_t i = 0; i < names.size(); ++i) {
+        if (i > 0) out += ", ";
+        if (i >= 8) {
+            out += "... (+" + std::to_string(names.size() - i) + ")";
+            break;
+        }
+        out += names[i];
+    }
+    return out;
+}
+
+static std::string format_inferred_list(const std::vector<std::pair<CellCoord, int>>& items, bool is_ancestor) {
+    if (items.empty()) return "Niciuna";
+    std::string out;
+    for (size_t i = 0; i < items.size(); ++i) {
+        if (i > 0) out += ", ";
+        if (i >= 6) {
+            out += "... (+" + std::to_string(items.size() - i) + ")";
+            break;
+        }
+        CellCoord id = items[i].first;
+        int deg = items[i].second;
+        uint32_t r = static_cast<uint32_t>(id >> 32);
+        uint32_t c = static_cast<uint32_t>(id & 0xFFFFFFFFULL);
+
+        std::string role;
+        if (deg == 2) role = is_ancestor ? "Bunic" : "Nepot";
+        else if (deg == 3) role = is_ancestor ? "Strabunic" : "Stranepot";
+        else role = "Grad " + std::to_string(deg);
+
+        out += col_to_name(c) + std::to_string(r + 1) + " (" + role + ")";
+    }
+    return out;
+}
 
 int main() {
     WNDCLASSEXW wc = { sizeof(wc), CS_OWNDC, WndProc, 0L, 0L, GetModuleHandle(nullptr),
@@ -52,13 +304,17 @@ int main() {
     style.Colors[ImGuiCol_HeaderHovered] = ImVec4(1.00f, 0.55f, 0.00f, 0.70f);
     style.Colors[ImGuiCol_HeaderActive]  = ImVec4(1.00f, 0.55f, 0.00f, 0.90f);
     style.Colors[ImGuiCol_Button]        = ImVec4(0.85f, 0.45f, 0.00f, 0.65f);
-    style.Colors[ImGuiCol_ButtonHovered] = ImVec4(1.00f, 0.55f, 0.00f, 0.85f);
+    style.Colors[ImGuiCol_ButtonHovered] = ImVec4(0.85f, 0.55f, 0.00f, 0.85f);
 
     ImGui_ImplWin32_InitForOpenGL(hwnd);
     ImGui_ImplOpenGL2_Init();
 
     Sheet sheet;
     bool loaded = sheet.load_from_file("autosave.cel");
+    if (!loaded) {
+        loaded = load_baked_cel(sheet, "autosave.cel");
+    }
+
     MacroRecorder recorder;
     sheet.recorder = &recorder;
 
@@ -68,7 +324,7 @@ int main() {
 
     std::vector<std::string> macro_names = macros.get_names();
 
-    if (!loaded) {
+    if (!loaded && sheet.cells.empty()) {
         sheet.set("A:1"_c, "10");
         sheet.set("A:2"_c, "25");
         sheet.set("A:3"_c, "40");
@@ -78,6 +334,7 @@ int main() {
     uint32_t cur_r = 0, cur_c = 0;
     uint32_t anchor_r = 0, anchor_c = 0;
     uint32_t view_r0 = 0, view_c0 = 0;
+    bool is_mouse_dragging = false;
 
     char formula_buf[256] = "10";
     bool is_editing_cell = false;
@@ -93,6 +350,14 @@ int main() {
     } clipboard;
 
     std::string status_msg = "Ready";
+
+    BakedSheet baked_info;
+    InferenceGraph inf_graph;
+    std::unordered_map<CellCoord, BakedCell> baked_lookup;
+    uint32_t max_w = 1, max_d = 1, max_s = 1;
+    ProfileMode prof_mode = ProfileMode::Weight;
+    size_t last_cells_hash = 0;
+    bool force_rebake = true;
 
     char macro_name_buf[64] = "";
     int selected_macro = 0;
@@ -380,6 +645,7 @@ int main() {
         ImGui::NewFrame();
 
         ImGuiIO& io = ImGui::GetIO();
+        if (!ImGui::IsMouseDown(0)) is_mouse_dragging = false;
 
         if (!is_editing_cell && !io.WantTextInput) {
             bool shift = io.KeyShift;
@@ -525,6 +791,20 @@ int main() {
             }
         }
 
+        ImGui::SameLine(0, 20);
+        const char* mode_names[] = {
+            "Grid Normal",
+            "Inferenta: Complexitate",
+            "Inferenta: Nivel DAG",
+            "Inferenta: Distanta"
+        };
+        int current_mode = static_cast<int>(prof_mode);
+        ImGui::SetNextItemWidth(175.0f);
+        if (ImGui::Combo("##ProfMode", &current_mode, mode_names, IM_ARRAYSIZE(mode_names))) {
+            prof_mode = static_cast<ProfileMode>(current_mode);
+            if (prof_mode != ProfileMode::Off) force_rebake = true;
+        }
+
         ImGui::Separator();
 
         uint32_t sel_r1, sel_c1, sel_r2, sel_c2;
@@ -537,7 +817,7 @@ int main() {
 
         ImGui::Text("Sel [%s]:", active_label.c_str());
         ImGui::SameLine();
-        ImGui::SetNextItemWidth(-150);
+        ImGui::SetNextItemWidth(-275);
         if (ImGui::InputText("##FormulaBar", formula_buf, sizeof(formula_buf),
                              ImGuiInputTextFlags_EnterReturnsTrue)) {
             push_undo_coords({pack_coord(cur_r, cur_c)});
@@ -545,19 +825,17 @@ int main() {
             is_editing_cell = false;
         }
         ImGui::SameLine();
-        if (ImGui::Button("Apply", ImVec2(70, 0))) {
+        if (ImGui::Button("Apply", ImVec2(65, 0))) {
             push_undo_coords({pack_coord(cur_r, cur_c)});
             sheet.set_cell(cur_r, cur_c, std::string(formula_buf));
             is_editing_cell = false;
         }
 
         ImGui::SameLine();
-        if (ImGui::Button("Save", ImVec2(60, 0))) {
-            if (sheet.save_to_file("autosave.cel")) {
-                status_msg = "Saved autosave.cel";
-            } else {
-                status_msg = "Failed to save autosave.cel";
-            }
+        if (ImGui::Button("Save", ImVec2(55, 0))) {
+            bool ok = sheet.save_to_file("autosave.cel");
+            save_baked_cel(sheet, "autosave.cel");
+            status_msg = ok ? "Saved autosave.cel" : "Failed to save autosave.cel";
         }
         ImGui::SameLine();
         if (ImGui::Button("CSV", ImVec2(55, 0))) {
@@ -591,6 +869,26 @@ int main() {
         float avail_w = ImGui::GetContentRegionAvail().x;
         float col_w = std::max(60.0f, (avail_w - 36.0f) / static_cast<float>(WIN_COLS));
 
+        if (prof_mode != ProfileMode::Off) {
+            size_t current_hash = compute_sheet_hash(sheet);
+            if (force_rebake || current_hash != last_cells_hash) {
+                baked_info = bake_sheet(sheet);
+                inf_graph = build_inference_graph(sheet);
+                baked_lookup.clear();
+                max_w = 1; max_d = 1; max_s = 1;
+                for (const auto& bc : baked_info.ordered_cells) {
+                    max_w = std::max(max_w, bc.ast.weight);
+                    max_d = std::max(max_d, bc.ast.depth);
+                    max_s = std::max(max_s, bc.ast.spatial_cost);
+                    baked_lookup[bc.coord] = bc;
+                }
+                last_cells_hash = current_hash;
+                force_rebake = false;
+            }
+        }
+
+        std::unordered_map<CellCoord, ImVec2> cell_centers;
+
         if (ImGui::BeginTable("SpreadsheetGrid", WIN_COLS + 1, flags, ImVec2(0, -footer_height))) {
             ImGui::TableSetupScrollFreeze(1, 1);
             ImGui::TableSetupColumn("#", ImGuiTableColumnFlags_WidthFixed, 36.0f);
@@ -609,6 +907,21 @@ int main() {
                 for (uint32_t vc = 0; vc < WIN_COLS; ++vc) {
                     uint32_t c = view_c0 + vc;
                     ImGui::TableSetColumnIndex(vc + 1);
+                    CellCoord coord = pack_coord(r, c);
+
+                    if (prof_mode != ProfileMode::Off) {
+                        auto it = baked_lookup.find(coord);
+                        if (it != baked_lookup.end()) {
+                            const BakedCell& bc = it->second;
+                            float ratio = 0.0f;
+                            if (prof_mode == ProfileMode::Weight)  ratio = static_cast<float>(bc.ast.weight) / max_w;
+                            if (prof_mode == ProfileMode::Depth)   ratio = static_cast<float>(bc.ast.depth) / max_d;
+                            if (prof_mode == ProfileMode::Spatial) ratio = static_cast<float>(bc.ast.spatial_cost) / max_s;
+
+                            ImGui::TableSetBgColor(ImGuiTableBgTarget_CellBg, heat_color(ratio));
+                        }
+                    }
+
                     ImGui::PushID(static_cast<int>(r));
                     ImGui::PushID(static_cast<int>(c));
 
@@ -645,6 +958,68 @@ int main() {
                             }
                         }
 
+                        // Suport click + drag cu mouse-ul pentru selectia unui interval (range)
+                        if (ImGui::IsItemClicked(0)) {
+                            is_editing_cell = false;
+                            is_mouse_dragging = true;
+                            select_cell(r, c, io.KeyShift);
+                        }
+                        if (is_mouse_dragging && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByActiveItem)) {
+                            if (cur_r != r || cur_c != c) {
+                                select_cell(r, c, true);
+                            }
+                        }
+
+                        if (prof_mode != ProfileMode::Off && ImGui::IsItemHovered()) {
+                            auto it = baked_lookup.find(coord);
+                            auto cell_it = sheet.cells.find(coord);
+                            std::unordered_set<CellCoord> empty_set;
+                            const auto& f_in = inf_graph.formula_parents.count(coord) ? inf_graph.formula_parents[coord] : empty_set;
+                            const auto& f_out = inf_graph.formula_children.count(coord) ? inf_graph.formula_children[coord] : empty_set;
+                            auto higher_anc = infer_higher_order_ancestors(inf_graph, coord);
+                            auto higher_desc = infer_higher_order_descendants(inf_graph, coord);
+
+                            bool is_text_cell = inf_graph.cell_to_entity.count(coord) &&
+                                                inf_graph.cell_to_entity[coord].rfind("TXT:", 0) == 0;
+                            bool suppress_direct = is_text_cell && (!higher_anc.empty() || !higher_desc.empty());
+
+                            if (it != baked_lookup.end() || cell_it != sheet.cells.end() || !f_in.empty() || !f_out.empty() || !higher_anc.empty() || !higher_desc.empty()) {
+                                std::string raw_txt = (cell_it != sheet.cells.end() && !cell_it->second.raw.empty())
+                                                      ? cell_it->second.raw : "(gol)";
+
+                                ImGui::BeginTooltip();
+                                ImGui::TextColored(ImVec4(1.0f, 0.65f, 0.15f, 1.0f),
+                                                   "Motor Inferenta [%s%u]", col_to_name(c).c_str(), r + 1);
+                                ImGui::Separator();
+                                ImGui::Text("Continut:             %s", raw_txt.c_str());
+
+                                if (!suppress_direct) {
+                                    if (!f_in.empty()) {
+                                        ImGui::TextColored(ImVec4(0.15f, 0.90f, 1.00f, 1.00f),
+                                                           "Formule sursa:        %s", format_coord_list(f_in).c_str());
+                                    }
+                                    if (!f_out.empty()) {
+                                        ImGui::TextColored(ImVec4(1.00f, 0.75f, 0.10f, 1.00f),
+                                                           "Formule tinta:        %s", format_coord_list(f_out).c_str());
+                                    }
+                                }
+                                if (is_text_cell) {
+                                    ImGui::TextColored(ImVec4(0.85f, 0.45f, 1.00f, 1.00f),
+                                                       "Stramosi (ord >= 2):  %s", format_inferred_list(higher_anc, true).c_str());
+                                    ImGui::TextColored(ImVec4(0.25f, 0.95f, 0.55f, 1.00f),
+                                                       "Descendenti (ord >=2):%s", format_inferred_list(higher_desc, false).c_str());
+                                }
+
+                                if (it != baked_lookup.end()) {
+                                    const BakedCell& bc = it->second;
+                                    ImGui::Separator();
+                                    ImGui::TextDisabled("Complexitate: %u/%u | Nivel DAG: %u/%u | Dist: %u",
+                                                        bc.ast.weight, max_w, bc.ast.depth, max_d, bc.ast.spatial_cost);
+                                }
+                                ImGui::EndTooltip();
+                            }
+                        }
+
                         if (ImGui::BeginPopupContextItem("CellContext")) {
                             if (!in_range) select_cell(r, c, false);
                             if (ImGui::MenuItem("Copy", "Ctrl+C")) perform_copy(false);
@@ -660,6 +1035,11 @@ int main() {
                             start_editing(r, c);
                         }
                     }
+
+                    ImVec2 r_min = ImGui::GetItemRectMin();
+                    ImVec2 r_max = ImGui::GetItemRectMax();
+                    cell_centers[coord] = ImVec2((r_min.x + r_max.x) * 0.5f, (r_min.y + r_max.y) * 0.5f);
+
                     ImGui::PopID();
                     ImGui::PopID();
                 }
@@ -667,9 +1047,90 @@ int main() {
             ImGui::EndTable();
         }
 
-        ImGui::TextDisabled("Status: %s  |  Cell %s | View @%s | Tips: Arrows/Wheel navigate, Shift+Click range, Ctrl+Z/Y undo/redo",
-                            status_msg.c_str(), active_label.c_str(),
-                            (col_to_name(view_c0) + std::to_string(view_r0 + 1)).c_str());
+        if (prof_mode != ProfileMode::Off) {
+            CellCoord sel_id = pack_coord(cur_r, cur_c);
+            auto dst_pos_it = cell_centers.find(sel_id);
+            if (dst_pos_it != cell_centers.end()) {
+                ImDrawList* draw = ImGui::GetWindowDrawList();
+                ImVec2 dst = dst_pos_it->second;
+
+                auto draw_arrow = [&](ImVec2 p1, ImVec2 p2, ImU32 col, float thickness = 2.0f) {
+                    draw->AddLine(p1, p2, col, thickness);
+                    draw->AddCircleFilled(p1, thickness + 1.5f, col);
+
+                    float dx = p2.x - p1.x, dy = p2.y - p1.y;
+                    float len = std::sqrt(dx * dx + dy * dy);
+                    if (len > 12.0f) {
+                        dx /= len; dy /= len;
+                        ImVec2 tip(p2.x - dx * 6.0f, p2.y - dy * 6.0f);
+                        ImVec2 left(tip.x - dx * 8.0f + dy * 4.5f, tip.y - dy * 8.0f - dx * 4.5f);
+                        ImVec2 right(tip.x - dx * 8.0f - dy * 4.5f, tip.y - dy * 8.0f + dx * 4.5f);
+                        draw->AddTriangleFilled(tip, left, right, col);
+                    }
+                };
+
+                bool is_text_cell = inf_graph.cell_to_entity.count(sel_id) &&
+                                    inf_graph.cell_to_entity[sel_id].rfind("TXT:", 0) == 0;
+
+                if (!is_text_cell) {
+                    ImU32 col_f_in = ImGui::GetColorU32(ImVec4(0.15f, 0.90f, 1.00f, 0.95f));
+                    if (inf_graph.formula_parents.count(sel_id)) {
+                        for (CellCoord f_src : inf_graph.formula_parents[sel_id]) {
+                            auto src_pos_it = cell_centers.find(f_src);
+                            if (src_pos_it != cell_centers.end()) {
+                                draw_arrow(src_pos_it->second, dst, col_f_in, 2.2f);
+                            }
+                        }
+                    }
+
+                    ImU32 col_f_out = ImGui::GetColorU32(ImVec4(1.00f, 0.75f, 0.10f, 0.95f));
+                    if (inf_graph.formula_children.count(sel_id)) {
+                        for (CellCoord f_dst : inf_graph.formula_children[sel_id]) {
+                            auto out_pos_it = cell_centers.find(f_dst);
+                            if (out_pos_it != cell_centers.end()) {
+                                draw_arrow(dst, out_pos_it->second, col_f_out, 2.2f);
+                            }
+                        }
+                    }
+                } else {
+                    auto higher_ancestors = infer_higher_order_ancestors(inf_graph, sel_id);
+                    auto higher_descendants = infer_higher_order_descendants(inf_graph, sel_id);
+
+                    ImU32 col_anc = ImGui::GetColorU32(ImVec4(0.85f, 0.45f, 1.00f, 0.95f));
+                    for (const auto& [anc_coord, deg] : higher_ancestors) {
+                        auto anc_pos_it = cell_centers.find(anc_coord);
+                        if (anc_pos_it != cell_centers.end()) {
+                            draw_arrow(anc_pos_it->second, dst, col_anc, 2.2f);
+                        }
+                    }
+
+                    ImU32 col_desc = ImGui::GetColorU32(ImVec4(0.25f, 0.95f, 0.55f, 0.95f));
+                    for (const auto& [desc_coord, deg] : higher_descendants) {
+                        auto desc_pos_it = cell_centers.find(desc_coord);
+                        if (desc_pos_it != cell_centers.end()) {
+                            draw_arrow(dst, desc_pos_it->second, col_desc, 2.2f);
+                        }
+                    }
+                }
+            }
+            if (baked_info.has_cycles) {
+                ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f),
+                    "Status: %s  |  Cell %s | View @%s | Graf: %zu celule active | Nivel max: %u [CICLU DETECTAT!]",
+                    status_msg.c_str(), active_label.c_str(),
+                    (col_to_name(view_c0) + std::to_string(view_r0 + 1)).c_str(),
+                    baked_info.ordered_cells.size(), baked_info.max_depth);
+            } else {
+                ImGui::TextDisabled(
+                    "Status: %s  |  Cell %s | View @%s | Graf: %zu celule active | Nivel max: %u",
+                    status_msg.c_str(), active_label.c_str(),
+                    (col_to_name(view_c0) + std::to_string(view_r0 + 1)).c_str(),
+                    baked_info.ordered_cells.size(), baked_info.max_depth);
+            }
+        } else {
+            ImGui::TextDisabled("Status: %s  |  Cell %s | View @%s | Tips: Arrows/Wheel navigate, Drag/Shift+Click range, Ctrl+Z/Y undo/redo",
+                                status_msg.c_str(), active_label.c_str(),
+                                (col_to_name(view_c0) + std::to_string(view_r0 + 1)).c_str());
+        }
 
         ImGui::End();
 
@@ -691,5 +1152,6 @@ int main() {
     ::ReleaseDC(hwnd, g_MainWindow.hDC);
     ::DestroyWindow(hwnd);
     ::UnregisterClassW(wc.lpszClassName, wc.hInstance);
+
     return 0;
 }

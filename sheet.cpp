@@ -3,12 +3,17 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <functional>
 #include <iomanip>
 #include <sstream>
+#include <string>
 #include <utility>
+#include <vector>
 
 std::string col_to_name(uint32_t col) {
     std::string s;
@@ -156,7 +161,7 @@ std::string Sheet::display_text(uint32_t r, uint32_t c) {
     if (std::holds_alternative<std::monostate>(v)) return "";
     if (std::holds_alternative<double>(v)) {
         std::ostringstream oss;
-        oss << std::fixed << std::setprecision(2) << std::get<double>(v);
+        oss << std::fixed << std::setprecision(4) << std::get<double>(v);
         std::string s = oss.str();
         if (s.find('.') != std::string::npos) {
             s.erase(s.find_last_not_of('0') + 1, std::string::npos);
@@ -246,147 +251,242 @@ double Sheet::Parser::parse_factor() {
     return 0.0;
 }
 
-static std::string trim_ws(const std::string& s) {
-    size_t b = s.find_first_not_of(" \t\r\n");
-    if (b == std::string::npos) return "";
-    size_t e = s.find_last_not_of(" \t\r\n");
-    return s.substr(b, e - b + 1);
-}
+template <typename Fn>
+bool Sheet::Parser::eval_range(const std::string& arg, Fn&& callback) {
+    if (arg.empty()) return false;
 
-bool Sheet::Parser::eval_arg(const std::string& raw_arg, std::vector<double>& out) {
-    std::string arg = trim_ws(raw_arg);
-    if (arg.empty()) {
-        err = true;
-        err_msg = "#VALUE!";
-        return false;
-    }
-
-    bool has_paren = false, has_colon = false;
-    for (char ch : arg) {
-        if (ch == '(') has_paren = true;
-        if (ch == ':') has_colon = true;
-    }
-
-    if (has_colon && !has_paren) {
-        size_t colon = arg.find(':');
-        uint32_t r1, c1, r2, c2;
-        if (!parse_cell_ref(arg.substr(0, colon), r1, c1) ||
-            !parse_cell_ref(arg.substr(colon + 1), r2, c2)) {
-            err = true;
-            err_msg = "#VALUE!";
-            return false;
+    std::vector<std::string> tokens;
+    int depth = 0;
+    size_t start = 0;
+    for (size_t i = 0; i <= arg.size(); ++i) {
+        if (i == arg.size() || (arg[i] == ',' && depth == 0)) {
+            std::string part = arg.substr(start, i - start);
+            size_t first = part.find_first_not_of(" \t\r\n");
+            if (first == std::string::npos) return false;
+            size_t last = part.find_last_not_of(" \t\r\n");
+            tokens.push_back(part.substr(first, last - first + 1));
+            start = i + 1;
+        } else if (arg[i] == '(') {
+            depth++;
+        } else if (arg[i] == ')') {
+            depth--;
+            if (depth < 0) return false;
         }
-        if (r1 > r2) std::swap(r1, r2);
-        if (c1 > c2) std::swap(c1, c2);
-        for (uint32_t r = r1; r <= r2; ++r) {
-            for (uint32_t c = c1; c <= c2; ++c) {
-                double val = sheet.get_number(r, c, owner, err, err_msg);
-                if (err) return false;
-                out.push_back(val);
+    }
+    if (depth != 0) return false;
+
+    for (const std::string& tok : tokens) {
+        size_t colon = tok.find(':');
+        if (colon != std::string::npos) {
+            uint32_t r1, c1, r2, c2;
+            if (!parse_cell_ref(tok.substr(0, colon), r1, c1) ||
+                !parse_cell_ref(tok.substr(colon + 1), r2, c2)) {
+                return false;
             }
-        }
-        return true;
-    }
+            if (r1 > r2) std::swap(r1, r2);
+            if (c1 > c2) std::swap(c1, c2);
 
-    Parser sub{arg, 0, sheet, owner};
-    double val = sub.parse_expr();
-    sub.skip_ws();
-    if (sub.err || sub.pos != arg.size()) {
-        err = true;
-        err_msg = sub.err ? (sub.err_msg.empty() ? "#ERR!" : sub.err_msg) : "#ERR!";
-        return false;
+            for (uint32_t r = r1; r <= r2; ++r) {
+                for (uint32_t c = c1; c <= c2; ++c) {
+                    double val = sheet.get_number(r, c, owner, err, err_msg);
+                    if (err) return false;
+                    callback(val);
+                }
+            }
+        } else {
+            Parser sub{tok, 0, sheet, owner};
+            double val = sub.parse_expr();
+            sub.skip_ws();
+            if (sub.err || sub.pos != tok.size()) {
+                err = true;
+                if (!sub.err_msg.empty()) err_msg = sub.err_msg;
+                return false;
+            }
+            callback(val);
+        }
     }
-    out.push_back(val);
     return true;
 }
 
 double Sheet::Parser::parse_func(std::string name) {
-    // Collect raw argument substrings, splitting on top-level commas and
-    // stopping at the matching ')' (nested calls are tracked by depth).
-    std::vector<std::string> raw_args;
-    int depth = 0;
-    size_t arg_start = pos;
-    bool closed = false;
-    while (pos < src.size()) {
-        char ch = src[pos];
-        if (ch == '(') { depth++; pos++; continue; }
-        if (ch == ')') {
-            if (depth == 0) {
-                raw_args.push_back(src.substr(arg_start, pos - arg_start));
-                pos++;
-                closed = true;
-                break;
-            }
-            depth--; pos++; continue;
-        }
-        if (ch == ',' && depth == 0) {
-            raw_args.push_back(src.substr(arg_start, pos - arg_start));
-            pos++;
-            arg_start = pos;
-            continue;
-        }
-        pos++;
+    skip_ws();
+    size_t start = pos;
+    int depth = 1;
+    while (pos < src.size() && depth > 0) {
+        if (src[pos] == '(') depth++;
+        else if (src[pos] == ')') depth--;
+        if (depth > 0) pos++;
     }
-    if (!closed) {
+
+    if (depth != 0 || pos >= src.size() || src[pos] != ')') {
         err = true;
-        err_msg = "#ERR!";
         return 0.0;
     }
-    if (raw_args.size() == 1 && trim_ws(raw_args[0]).empty()) raw_args.clear();
+
+    std::string arg = src.substr(start, pos - start);
+    pos++;
 
     for (char& ch : name) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
 
-    std::vector<std::vector<double>> args;
-    args.reserve(raw_args.size());
-    for (const auto& a : raw_args) {
-        std::vector<double> vals;
-        if (!eval_arg(a, vals)) return 0.0;
-        args.push_back(std::move(vals));
+    using FuncHandler = std::function<double(const std::string&)>;
+    const std::unordered_map<std::string, FuncHandler> builtins = {
+        {"SUM", [this](const std::string& a) {
+            double total = 0.0;
+            if (!eval_range(a, [&](double v) { total += v; })) err = true;
+            return total;
+        }},
+        {"AVERAGE", [this](const std::string& a) {
+            double total = 0.0;
+            size_t count = 0;
+            if (!eval_range(a, [&](double v) { total += v; ++count; }) || count == 0) err = true;
+            return count > 0 ? total / count : 0.0;
+        }},
+        {"MIN", [this](const std::string& a) {
+            double best = 0.0;
+            bool first = true;
+            if (!eval_range(a, [&](double v) { best = first ? v : std::min(best, v); first = false; }) || first) err = true;
+            return best;
+        }},
+        {"MAX", [this](const std::string& a) {
+            double best = 0.0;
+            bool first = true;
+            if (!eval_range(a, [&](double v) { best = first ? v : std::max(best, v); first = false; }) || first) err = true;
+            return best;
+        }},
+        {"EXP", [this](const std::string& a) {
+            Parser sub{a, 0, sheet, owner};
+            double val = sub.parse_expr();
+            sub.skip_ws();
+            if (sub.err || sub.pos != a.size()) {
+                err = true;
+                if (!sub.err_msg.empty()) err_msg = sub.err_msg;
+                return 0.0;
+            }
+            return std::exp(val);
+        }},
+        {"COUNT", [this](const std::string& a) {
+            double count = 0.0;
+            if (!eval_range(a, [&](double) { count += 1.0; })) {
+                if (err_msg == "#VALUE!") {
+                    // Fallback pentru COUNT când intervalul/lista conține și celule cu text:
+                    // resetăm eroarea #VALUE! și numărăm elementele ne-goale (numere + text)
+                    err = false;
+                    err_msg.clear();
+                    count = 0.0;
+
+                    std::vector<std::string> tokens;
+                    int depth = 0;
+                    size_t start = 0;
+                    for (size_t i = 0; i <= a.size(); ++i) {
+                        if (i == a.size() || (a[i] == ',' && depth == 0)) {
+                            std::string part = a.substr(start, i - start);
+                            size_t first = part.find_first_not_of(" \t\r\n");
+                            if (first == std::string::npos) { err = true; return 0.0; }
+                            size_t last = part.find_last_not_of(" \t\r\n");
+                            tokens.push_back(part.substr(first, last - first + 1));
+                            start = i + 1;
+                        } else if (a[i] == '(') depth++;
+                        else if (a[i] == ')') depth--;
+                    }
+
+                    auto check_cell = [&](uint32_t r, uint32_t c) -> bool {
+                        bool cell_err = false;
+                        std::string cell_msg;
+                        sheet.get_number(r, c, owner, cell_err, cell_msg);
+                        if (!cell_err) {
+                            // Poate fi double sau std::monostate (celulă goală)
+                            if (!sheet.display_text(r, c).empty()) count += 1.0;
+                            return true;
+                        }
+                        if (cell_msg == "#VALUE!") {
+                            // Celula conține text (std::string)
+                            count += 1.0;
+                            return true;
+                        }
+                        // Alte erori reale (#CYCLE!, #DIV/0!, etc.) se propagă
+                        err = true;
+                        err_msg = cell_msg;
+                        return false;
+                    };
+
+                    for (const std::string& tok : tokens) {
+                        size_t colon = tok.find(':');
+                        if (colon != std::string::npos) {
+                            uint32_t r1, c1, r2, c2;
+                            if (!parse_cell_ref(tok.substr(0, colon), r1, c1) ||
+                                !parse_cell_ref(tok.substr(colon + 1), r2, c2)) {
+                                err = true;
+                                return 0.0;
+                            }
+                            if (r1 > r2) std::swap(r1, r2);
+                            if (c1 > c2) std::swap(c1, c2);
+                            for (uint32_t r = r1; r <= r2; ++r) {
+                                for (uint32_t c = c1; c <= c2; ++c) {
+                                    if (!check_cell(r, c)) return 0.0;
+                                }
+                            }
+                        } else {
+                            uint32_t r = 0, c = 0;
+                            if (parse_cell_ref(tok, r, c)) {
+                                if (!check_cell(r, c)) return 0.0;
+                            } else {
+                                Parser sub{tok, 0, sheet, owner};
+                                sub.parse_expr();
+                                sub.skip_ws();
+                                if (sub.err || sub.pos != tok.size()) {
+                                    err = true;
+                                    if (!sub.err_msg.empty()) err_msg = sub.err_msg;
+                                    return 0.0;
+                                }
+                                count += 1.0;
+                            }
+                        }
+                    }
+                    return count;
+                }
+                err = true;
+            }
+            return count;
+        }}
+    };
+
+    auto it = builtins.find(name);
+    if (it == builtins.end()) {
+        err = true;
+        err_msg = "#NAME?";
+        return 0.0;
     }
 
-    size_t total = 0;
-    for (const auto& v : args) total += v.size();
-
-    if (name == "SUM") {
-        double sum = 0.0;
-        for (const auto& v : args) for (double x : v) sum += x;
-        return sum;
-    }
-    if (name == "COUNT") return static_cast<double>(total);
-    if (name == "AVERAGE") {
-        if (total == 0) { err = true; err_msg = "#DIV/0!"; return 0.0; }
-        double sum = 0.0;
-        for (const auto& v : args) for (double x : v) sum += x;
-        return sum / static_cast<double>(total);
-    }
-    if (name == "MIN" || name == "MAX") {
-        if (total == 0) { err = true; err_msg = "#VALUE!"; return 0.0; }
-        double best = args[0][0];
-        for (const auto& v : args) for (double x : v)
-            best = (name == "MIN") ? std::min(best, x) : std::max(best, x);
-        return best;
-    }
-
-    err = true;
-    err_msg = "#NAME?";
-    return 0.0;
+    double result = it->second(arg);
+    if (err && err_msg.empty()) err_msg = "#VALUE!";
+    return err ? 0.0 : result;
 }
 
 CellValue Sheet::eval_formula(CellCoord owner, const std::string& expr) {
+    // Elimină spațiile de la început și sfârșit
+    size_t first = expr.find_first_not_of(" \t\r\n");
+    if (first != std::string::npos) {
+        size_t last = expr.find_last_not_of(" \t\r\n");
+        std::string trimmed = expr.substr(first, last - first + 1);
+
+        // Dacă formula este doar o referință directă (ex: =I2), păstrează tipul original (inclusiv text)
+        uint32_t r = 0, c = 0;
+        if (parse_cell_ref(trimmed, r, c)) {
+            CellCoord target = pack_coord(r, c);
+            if (owner != UINT64_MAX) {
+                cells[owner].deps.insert(target);
+                cells[target].rdeps.insert(owner);
+            }
+            return evaluate(r, c);
+        }
+    }
+
     Parser p{expr, 0, *this, owner};
     double res = p.parse_expr();
     p.skip_ws();
     if (p.err || p.pos != expr.size()) return CellError{p.err_msg};
     return res;
 }
-
-#include <algorithm>
-#include <cstdint>
-#include <fstream>
-#include <string>
-#include <utility>
-#include <vector>
-#include "sheet.hpp"
 
 // Escapes quotes and backslashes so strings/formulas remain valid C++ literals
 static std::string escape_cpp_string(const std::string& input) {
@@ -538,4 +638,3 @@ bool Sheet::export_json(const std::string& filepath) {
     out << "]}\n";
     return true;
 }
-
