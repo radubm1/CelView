@@ -196,7 +196,7 @@ static std::vector<std::pair<CellCoord, int>> infer_higher_order_ancestors(const
             if (!dist.count(p)) {
                 dist[p] = d + 1;
                 q.push_back(p);
-                if (d + 1 >= 1 && g.primary_cell.count(p)) {
+                if (d + 1 >= 2 && g.primary_cell.count(p)) {
                     result.push_back({g.primary_cell.at(p), d + 1});
                 }
             }
@@ -227,7 +227,7 @@ static std::vector<std::pair<CellCoord, int>> infer_higher_order_descendants(con
             if (!dist.count(ch)) {
                 dist[ch] = d + 1;
                 q.push_back(ch);
-                if (d + 1 >= 1 && g.primary_cell.count(ch)) {
+                if (d + 1 >= 2 && g.primary_cell.count(ch)) {
                     result.push_back({g.primary_cell.at(ch), d + 1});
                 }
             }
@@ -273,8 +273,7 @@ static std::string format_inferred_list(const std::vector<std::pair<CellCoord, i
         uint32_t c = static_cast<uint32_t>(id & 0xFFFFFFFFULL);
 
         std::string role;
-        if (deg == 1) role = is_ancestor ? "Parinte" : "Copil";
-        else if (deg == 2) role = is_ancestor ? "Bunic" : "Nepot";
+        if (deg == 2) role = is_ancestor ? "Bunic" : "Nepot";
         else if (deg == 3) role = is_ancestor ? "Strabunic" : "Stranepot";
         else role = "Grad " + std::to_string(deg);
 
@@ -359,7 +358,6 @@ int main() {
     ProfileMode prof_mode = ProfileMode::Weight;
     size_t last_cells_hash = 0;
     bool force_rebake = true;
-    bool show_all_edges = false;
 
     char macro_name_buf[64] = "";
     int selected_macro = 0;
@@ -806,10 +804,6 @@ int main() {
             prof_mode = static_cast<ProfileMode>(current_mode);
             if (prof_mode != ProfileMode::Off) force_rebake = true;
         }
-        ImGui::SameLine(0, 10);
-        ImGui::BeginDisabled(prof_mode == ProfileMode::Off);
-        ImGui::Checkbox("Toate sagetile", &show_all_edges);
-        ImGui::EndDisabled();
 
         ImGui::Separator();
 
@@ -839,10 +833,9 @@ int main() {
 
         ImGui::SameLine();
         if (ImGui::Button("Save", ImVec2(55, 0))) {
-            // Formatul baked e un supset lossless al CELVIEW_SHEET (păstrează raw-urile
-            // + IR-ul topologic), deci o singură scriere e suficientă.
-            bool ok = save_baked_cel(sheet, "autosave.cel");
-            status_msg = ok ? "Saved autosave.cel (baked)" : "Failed to save autosave.cel";
+            bool ok = sheet.save_to_file("autosave.cel");
+            save_baked_cel(sheet, "autosave.cel");
+            status_msg = ok ? "Saved autosave.cel" : "Failed to save autosave.cel";
         }
         ImGui::SameLine();
         if (ImGui::Button("CSV", ImVec2(55, 0))) {
@@ -988,6 +981,7 @@ int main() {
 
                             bool is_text_cell = inf_graph.cell_to_entity.count(coord) &&
                                                 inf_graph.cell_to_entity[coord].rfind("TXT:", 0) == 0;
+                            bool suppress_direct = is_text_cell && (!higher_anc.empty() || !higher_desc.empty());
 
                             if (it != baked_lookup.end() || cell_it != sheet.cells.end() || !f_in.empty() || !f_out.empty() || !higher_anc.empty() || !higher_desc.empty()) {
                                 std::string raw_txt = (cell_it != sheet.cells.end() && !cell_it->second.raw.empty())
@@ -999,19 +993,21 @@ int main() {
                                 ImGui::Separator();
                                 ImGui::Text("Continut:             %s", raw_txt.c_str());
 
-                                if (!f_in.empty()) {
-                                    ImGui::TextColored(ImVec4(0.15f, 0.90f, 1.00f, 1.00f),
-                                                       "Formule sursa:        %s", format_coord_list(f_in).c_str());
-                                }
-                                if (!f_out.empty()) {
-                                    ImGui::TextColored(ImVec4(1.00f, 0.75f, 0.10f, 1.00f),
-                                                       "Formule tinta:        %s", format_coord_list(f_out).c_str());
+                                if (!suppress_direct) {
+                                    if (!f_in.empty()) {
+                                        ImGui::TextColored(ImVec4(0.15f, 0.90f, 1.00f, 1.00f),
+                                                           "Formule sursa:        %s", format_coord_list(f_in).c_str());
+                                    }
+                                    if (!f_out.empty()) {
+                                        ImGui::TextColored(ImVec4(1.00f, 0.75f, 0.10f, 1.00f),
+                                                           "Formule tinta:        %s", format_coord_list(f_out).c_str());
+                                    }
                                 }
                                 if (is_text_cell) {
                                     ImGui::TextColored(ImVec4(0.85f, 0.45f, 1.00f, 1.00f),
-                                                       "Rude inferate:        %s", format_inferred_list(higher_anc, true).c_str());
+                                                       "Stramosi (ord >= 2):  %s", format_inferred_list(higher_anc, true).c_str());
                                     ImGui::TextColored(ImVec4(0.25f, 0.95f, 0.55f, 1.00f),
-                                                       "Urmasi inferate:      %s", format_inferred_list(higher_desc, false).c_str());
+                                                       "Descendenti (ord >=2):%s", format_inferred_list(higher_desc, false).c_str());
                                 }
 
                                 if (it != baked_lookup.end()) {
@@ -1057,21 +1053,6 @@ int main() {
             if (dst_pos_it != cell_centers.end()) {
                 ImDrawList* draw = ImGui::GetWindowDrawList();
                 ImVec2 dst = dst_pos_it->second;
-
-                // Muchii complete ale DAG-ului vizibil (subțiri, discrete) — opțional.
-                if (show_all_edges) {
-                    ImU32 col_all = ImGui::GetColorU32(ImVec4(0.55f, 0.55f, 0.65f, 0.28f));
-                    for (const auto& [coord, pos] : cell_centers) {
-                        auto it_p = inf_graph.formula_parents.find(coord);
-                        if (it_p == inf_graph.formula_parents.end()) continue;
-                        for (CellCoord p : it_p->second) {
-                            auto it2 = cell_centers.find(p);
-                            if (it2 != cell_centers.end()) {
-                                draw->AddLine(it2->second, pos, col_all, 1.0f);
-                            }
-                        }
-                    }
-                }
 
                 auto draw_arrow = [&](ImVec2 p1, ImVec2 p2, ImU32 col, float thickness = 2.0f) {
                     draw->AddLine(p1, p2, col, thickness);

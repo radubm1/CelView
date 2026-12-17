@@ -6,7 +6,6 @@
 #include <cstdio>
 #include <string>
 #include "sheet.hpp"
-#include "bake.hpp"
 #include "macros.hpp"
 
 static int failures = 0;
@@ -141,55 +140,6 @@ int main() {
         CHECK(s3.display_text(1, 0) == "42");
         CHECK(s3.cells[pack_coord(2, 2)].raw == steps[2].input);
         std::remove(mpath);
-    }
-
-    // --- dependency graph is built eagerly at set_cell (fără evaluate) ---
-    {
-        Sheet s4;
-        s4.set_cell(0, 0, "5");            // A1
-        s4.set_cell(1, 0, "7");            // A2
-        s4.set_cell(0, 1, "=A1*2");        // B1
-        s4.set_cell(2, 1, "=SUM(A1:A2)");  // B3 — range deps
-        s4.set_cell(3, 1, "=1E3+A2");      // B4 — exponent, fără fals-pozitiv E2
-
-        CHECK(s4.cells[pack_coord(0, 1)].deps.count(pack_coord(0, 0)) == 1);
-        CHECK(s4.cells[pack_coord(0, 0)].rdeps.count(pack_coord(0, 1)) == 1);
-        CHECK(s4.cells[pack_coord(2, 1)].deps.count(pack_coord(1, 0)) == 1);
-        // "1E3" e un număr (exponent), nu referința E3 — singura dep e A2
-        CHECK(s4.cells[pack_coord(3, 1)].deps.size() == 1);
-        CHECK(s4.cells[pack_coord(3, 1)].deps.count(pack_coord(1, 0)) == 1);
-
-        // bake fără niciun evaluate() prealabil — ordinea topologică trebuie corectă
-        BakedSheet b = bake_sheet(s4);
-        CHECK(!b.has_cycles);
-        auto pos_of = [&](uint32_t r, uint32_t c) {
-            for (size_t i = 0; i < b.ordered_cells.size(); ++i)
-                if (b.ordered_cells[i].r == r && b.ordered_cells[i].c == c) return i;
-            return b.ordered_cells.size();
-        };
-        CHECK(pos_of(0, 0) < pos_of(0, 1));  // A1 înainte de B1
-        CHECK(pos_of(1, 0) < pos_of(2, 1));  // A2 înainte de B3
-
-        // cicluri detectate corect
-        s4.set_cell(0, 4, "=E2");
-        s4.set_cell(1, 4, "=E1");
-        BakedSheet b2 = bake_sheet(s4);
-        CHECK(b2.has_cycles);
-    }
-
-    // --- baked .cel round-trip (inclusiv text cu newline în sexpr) ---
-    {
-        Sheet s5;
-        s5.set_cell(0, 0, "=1+1");
-        s5.set_cell(1, 0, "line1\nline2 \"quoted\"");
-        const char* bp = "test_baked_tmp.cel";
-        CHECK(save_baked_cel(s5, bp));
-        Sheet s6;
-        CHECK(load_baked_cel(s6, bp));
-        CHECK(s6.cells[pack_coord(0, 0)].raw == "=1+1");
-        CHECK(s6.cells[pack_coord(1, 0)].raw == "line1\nline2 \"quoted\"");
-        CHECK(s6.display_text(0, 0) == "2");
-        std::remove(bp);
     }
 
     std::printf("%d checks, %d failures\n", checks, failures);

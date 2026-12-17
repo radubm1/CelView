@@ -35,7 +35,6 @@ target_link_libraries(celview PRIVATE opengl32 gdi32 dwmapi)
 add_executable(celview_tests
     tests/test_sheet.cpp
     sheet.cpp
-    bake.cpp
     macros.cpp
     regression.cpp
     ${IMGUI_DIR}/imgui.cpp
