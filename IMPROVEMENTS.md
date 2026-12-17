@@ -122,3 +122,37 @@ ctest --test-dir build
 - Sortare/filtrare coloane, freeze rânduri/coloane multiple.
 - Deschidere fișiere `.xlsx`/`.csv` la start (Save As dialog).
 - CI (GitHub Actions) pentru build + teste.
+
+---
+
+## 7. CelView 1.0 — motor de inferență + autosave copt (`bake.cpp/.hpp`)
+
+### Ce a adăugat upstream
+- **`bake.cpp/.hpp`**: construiește un IR topologic (`BakedSheet`) — celulele sortate
+  Kahn, fiecare cu AST ponderat (`weight` = cost computațional, `depth` = nivel DAG,
+  `spatial_cost` = distanță Manhattan cumulată). Formatul `CELVIEW_BAKED_WEIGHTED`
+  stochează raw + S-expr per celulă — echivalentul "memoriei neprotejate cu adrese
+  fizice": la load, celulele se re-inserează în ordine topologică.
+- **Motor de inferență** (`main.cpp`): graf de entități (celule text identice se
+  unifică în `TXT:<text>`, restul `CELL:<coord>`), BFS pe părinți/copii direcți,
+  inferență de rude la orice ordin + heuristica orizontală text-stânga→dreapta.
+- **Moduri de vizualizare**: heat-map pe complexitate / nivel DAG / distanță spațială.
+- **Săgeți**: click pe celulă → săgeți cyan (surse) / portocaliu (destinații) pentru
+  formule, mov (rude inferate) / verde (urmași) pentru celule text.
+
+### Remedieri aplicate în această rundă
+| # | Problemă | Remediu |
+|---|----------|---------|
+| 1 | `deps`/`rdeps` se populau **doar la `evaluate()`** (leneș) — bake-ul vedea graf incomplet la prima activare a modului Inferență; celulele never-evaluate nu aveau muchii deloc | `extract_cell_refs()` în `set_cell` — scanare statică a formulei (inclusiv range-uri, cu bugete `MAX_RANGE_DEP_CELLS`/`MAX_FORMULA_DEPS`); graful e complet din momentul editării |
+| 2 | `Save` scria de două ori în `autosave.cel` (`CELVIEW_SHEET` apoi suprascris de baked) | o singură scriere `save_baked_cel` (format lossless) |
+| 3 | `serialize_ast_sexpr` nu escape-uia stringurile — `\n`/`"` într-un text corupea linia și pierdea celule la `load_baked_cel` | escaping complet (`\"` `\` `\n` `\r` `\t`) |
+| 4 | Inferența ascundea vecinii direcți (distanța ≥2) — click pe celula referită nu arăta copiii direcți | prag `>= 1`, roluri noi `Parinte`/`Copil`, tooltip actualizat; eliminat `suppress_direct` (listele de formule se afișează întotdeauna) |
+| 5 | `AstBuilder` nu parsea exponenți (`1e3`) — AST divergea de evaluator | `strtod` la fel ca `Parser`-ul de runtime |
+| 6 | Nu se vedeau muchiile decât pentru celula selectată | checkbox **"Toate sagetile"** — DAG-ul complet vizibil, linii subtile sub săgețile selectate |
+
+### Teste noi (`tests/test_sheet.cpp`, `bake.cpp` adăugat în `celview_tests`)
+- deps/rdeps populate static la `set_cell` (inclusiv range `SUM(A1:A2)`),
+  fără niciun `evaluate()` prealabil.
+- `bake_sheet` fără evaluare prealabilă → ordine topologică corectă, ciclu detectat.
+- `1E3` nu e interpretat ca referința `E3` (exponent vs. cell-ref).
+- Round-trip `save_baked_cel`/`load_baked_cel` cu text conținând `\n` și ghilimele.

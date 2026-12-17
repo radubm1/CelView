@@ -15,6 +15,85 @@
 #include <utility>
 #include <vector>
 
+namespace {
+
+// Bugete pentru expandarea statică a dependențelor (inclusiv range-urile).
+// Rețelele practice sunt mici; limitele previn blocarea UI-ului pe range-uri absurde.
+constexpr uint64_t MAX_RANGE_DEP_CELLS = 1000000;
+constexpr size_t MAX_FORMULA_DEPS = 2000000;
+
+// Extrage static toate referințele de celule din formula (inclusiv range-urile
+// A1:B2), fără evaluare. Acoperă același subset de gramatică ca Parser-ul de runtime;
+// e o supersetă sigură (include și referințele de pe ramuri care ar eșua la evaluare).
+void extract_cell_refs(const std::string& src, std::vector<CellCoord>& refs) {
+    const size_t n = src.size();
+    size_t i = (n > 0 && src[0] == '=') ? 1 : 0;
+    size_t total = 0;
+
+    auto add_range = [&](uint32_t r1, uint32_t c1, uint32_t r2, uint32_t c2) {
+        if (r1 > r2) std::swap(r1, r2);
+        if (c1 > c2) std::swap(c1, c2);
+        uint64_t area = static_cast<uint64_t>(r2 - r1 + 1) * static_cast<uint64_t>(c2 - c1 + 1);
+        if (area > MAX_RANGE_DEP_CELLS || total + area > MAX_FORMULA_DEPS) return;
+        for (uint32_t r = r1; r <= r2; ++r) {
+            for (uint32_t c = c1; c <= c2; ++c) {
+                refs.push_back(pack_coord(r, c));
+            }
+        }
+        total += static_cast<size_t>(area);
+    };
+
+    while (i < n && total < MAX_FORMULA_DEPS) {
+        unsigned char ch = static_cast<unsigned char>(src[i]);
+        if (std::isalpha(ch)) {
+            size_t start = i;
+            while (i < n) {
+                unsigned char t = static_cast<unsigned char>(src[i]);
+                if (!std::isalnum(t) && t != ':') break;
+                ++i;
+            }
+            // Urmat de '(' => nume de funcție, nu referință de celulă.
+            if (i < n && src[i] == '(') continue;
+
+            std::string tok = src.substr(start, i - start);
+            size_t colon = tok.find(':');
+            if (colon != std::string::npos) {
+                uint32_t r1 = 0, c1 = 0, r2 = 0, c2 = 0;
+                if (parse_cell_ref(tok.substr(0, colon), r1, c1) &&
+                    parse_cell_ref(tok.substr(colon + 1), r2, c2)) {
+                    add_range(r1, c1, r2, c2);
+                }
+            } else {
+                uint32_t r = 0, c = 0;
+                if (parse_cell_ref(tok, r, c)) {
+                    refs.push_back(pack_coord(r, c));
+                    ++total;
+                }
+            }
+        } else if (std::isdigit(ch) || ch == '.') {
+            // Număr: consumă ca strtod (inclusiv exponentul), ca "1E5" să nu fie
+            // interpretat greșit ca referința E5.
+            while (i < n) {
+                unsigned char t = static_cast<unsigned char>(src[i]);
+                if (!std::isdigit(t) && t != '.') break;
+                ++i;
+            }
+            if (i < n && (src[i] == 'e' || src[i] == 'E')) {
+                size_t j = i + 1;
+                if (j < n && (src[j] == '+' || src[j] == '-')) ++j;
+                if (j < n && std::isdigit(static_cast<unsigned char>(src[j]))) {
+                    i = j + 1;
+                    while (i < n && std::isdigit(static_cast<unsigned char>(src[i]))) ++i;
+                }
+            }
+        } else {
+            ++i;
+        }
+    }
+}
+
+} // namespace
+
 std::string col_to_name(uint32_t col) {
     std::string s;
     col += 1;
@@ -96,6 +175,18 @@ void Sheet::set_cell(uint32_t r, uint32_t c, const std::string& input) {
     }
     cell.deps.clear();
     cell.raw = input;
+
+    // Construiește imediat arcele deps/rdeps din formula (fără evaluare),
+    // ca bake-ul topologic, propagarea dirty și motorul de inferență să vadă
+    // graful complet chiar și pentru celulele niciodată afișate/evaluate.
+    if (!input.empty() && input[0] == '=') {
+        std::vector<CellCoord> refs;
+        extract_cell_refs(input, refs);
+        for (CellCoord dep : refs) {
+            cell.deps.insert(dep);
+            cells[dep].rdeps.insert(id);
+        }
+    }
     mark_dirty(id);
 }
 

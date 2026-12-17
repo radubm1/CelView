@@ -95,13 +95,20 @@ struct AstBuilder {
         }
 
         if (std::isdigit(static_cast<unsigned char>(src[pos])) || src[pos] == '.') {
-            size_t start = pos;
-            while (pos < src.size() && (std::isdigit(static_cast<unsigned char>(src[pos])) || src[pos] == '.')) {
+            // La fel ca Parser-ul de runtime: strtod consumă și exponenții (1e3, 1.5E-2).
+            char* endptr = nullptr;
+            double val = std::strtod(src.c_str() + pos, &endptr);
+            if (endptr == src.c_str() + pos) {
                 ++pos;
+                AstNode err;
+                err.kind = AstNode::Kind::Error;
+                err.text = "#NUM";
+                return err;
             }
+            pos = static_cast<size_t>(endptr - src.c_str());
             AstNode n;
             n.kind = AstNode::Kind::Number;
-            n.num = std::stod(src.substr(start, pos - start));
+            n.num = val;
             return n;
         }
 
@@ -241,9 +248,23 @@ void serialize_ast_sexpr(const AstNode& node, std::ostream& out) {
         case AstNode::Kind::Number:
             out << "NUM:w" << node.weight << ' ' << node.num;
             break;
-        case AstNode::Kind::String:
-            out << "STR:w" << node.weight << " \"" << node.text << '"';
+        case AstNode::Kind::String: {
+            // Escape-uim caracterele de control și ghilimelele: loader-ul citește
+            // sexpr-ul linie cu linie, iar un '\n' în text ar corupe următoarele celule.
+            out << "STR:w" << node.weight << " \"";
+            for (char ch : node.text) {
+                switch (ch) {
+                    case '"':  out << "\\\""; break;
+                    case '\\': out << "\\\\"; break;
+                    case '\n': out << "\\n"; break;
+                    case '\r': out << "\\r"; break;
+                    case '\t': out << "\\t"; break;
+                    default:   out << ch; break;
+                }
+            }
+            out << '"';
             break;
+        }
         case AstNode::Kind::CellRef:
             out << "REF:w" << node.weight << ":s" << node.spatial_cost
                 << ' ' << node.c1 << ' ' << node.r1;
