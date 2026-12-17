@@ -12,6 +12,8 @@
 * **Real-Time Insights:** Built-in formulas, incremental recalculation, and instant visual summaries.
 * **Undo / Redo:** Full edit history (Ctrl+Z / Ctrl+Y), including multi-cell operations and macros.
 * **Persistent Macros:** Record actions once, replay them forever — saved to `user_macros.celmac` and reloaded at startup.
+* **Inference Engine:** Entity graph over cells (identical text merges into one entity) with BFS kinship inference — click any cell to see its formula sources/targets or inferred ancestors/descendants.
+* **Weighted Bake & Baked Autosave:** `autosave.cel` stores a topologically sorted IR (per-cell AST with weight / DAG depth / spatial cost) — heat-map profiling modes plus cycle detection. Deps are extracted statically at edit time, so the graph is complete even for never-displayed cells.
 
 ## ⌨️ Controls
 | Action | Shortcut |
