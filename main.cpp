@@ -339,6 +339,7 @@ int main() {
     char formula_buf[256] = "10";
     bool is_editing_cell = false;
     bool focus_cell_input = false;
+    bool move_cursor_to_end = false;
     char cell_edit_buf[256] = "";
 
     struct ClipboardData {
@@ -448,7 +449,22 @@ int main() {
         else if (c >= view_c0 + WIN_COLS) view_c0 = c - WIN_COLS + 1;
     };
 
+    auto commit_cell_edit = [&](uint32_t r, uint32_t c) {
+        CellCoord id = pack_coord(r, c);
+        std::string old_raw = sheet.cells.count(id) ? sheet.cells[id].raw : "";
+        std::string new_raw(cell_edit_buf);
+        if (old_raw != new_raw) {
+            push_undo_coords({id});
+            sheet.set_cell(r, c, new_raw);
+        }
+        sync_formula_bar(r, c);
+        is_editing_cell = false;
+    };
+
     auto select_cell = [&](uint32_t r, uint32_t c, bool extend_selection = false) {
+        if (is_editing_cell && (r != cur_r || c != cur_c)) {
+            commit_cell_edit(cur_r, cur_c);
+        }
         cur_r = clamp_row(r);
         cur_c = clamp_col(c);
         ensure_visible(cur_r, cur_c);
@@ -467,6 +483,7 @@ int main() {
         ensure_visible(cur_r, cur_c);
         is_editing_cell = true;
         focus_cell_input = true;
+        move_cursor_to_end = !initial_text.empty();
         std::string start_str = initial_text;
         if (start_str.empty()) {
             CellCoord id = pack_coord(cur_r, cur_c);
@@ -679,10 +696,15 @@ int main() {
                 run_undo_redo(false);
                 sync_formula_bar(cur_r, cur_c);
             } else if (!io.KeyCtrl && !io.KeyAlt && io.InputQueueCharacters.Size > 0) {
-                ImWchar ch = io.InputQueueCharacters[0];
-                if (ch >= 32 && ch < 127) {
-                    std::string first_char(1, static_cast<char>(ch));
-                    start_editing(cur_r, cur_c, first_char);
+                std::string initial_chars;
+                for (int i = 0; i < io.InputQueueCharacters.Size; ++i) {
+                    ImWchar ch = io.InputQueueCharacters[i];
+                    if (ch >= 32 && ch < 127) {
+                        initial_chars.push_back(static_cast<char>(ch));
+                    }
+                }
+                if (!initial_chars.empty()) {
+                    start_editing(cur_r, cur_c, initial_chars);
                 }
             }
         }
@@ -934,24 +956,38 @@ int main() {
                             ImGui::SetKeyboardFocusHere();
                             focus_cell_input = false;
                         }
-                        if (ImGui::InputText("##cell_edit", cell_edit_buf, sizeof(cell_edit_buf),
-                                             ImGuiInputTextFlags_EnterReturnsTrue)) {
-                            push_undo_coords({pack_coord(r, c)});
-                            sheet.set_cell(r, c, std::string(cell_edit_buf));
-                            sync_formula_bar(r, c);
+
+                        auto edit_cb = [](ImGuiInputTextCallbackData* data) -> int {
+                            bool* to_end = static_cast<bool*>(data->UserData);
+                            if (*to_end) {
+                                data->CursorPos = data->BufTextLen;
+                                data->SelectionStart = data->BufTextLen;
+                                data->SelectionEnd = data->BufTextLen;
+                                *to_end = false;
+                            }
+                            return 0;
+                        };
+
+                        bool enter_pressed = ImGui::InputText(
+                            "##cell_edit", cell_edit_buf, sizeof(cell_edit_buf),
+                            ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CallbackAlways,
+                            edit_cb, &move_cursor_to_end
+                        );
+
+                        if (ImGui::IsKeyPressed(ImGuiKey_Escape)) {
                             is_editing_cell = false;
+                        } else if (enter_pressed) {
+                            commit_cell_edit(r, c);
                             if (cur_r + 1 < MAX_CELL_ROW) select_cell(cur_r + 1, cur_c, false);
-                        }
-                        if (ImGui::IsKeyPressed(ImGuiKey_Escape) ||
-                            (!ImGui::IsItemActive() && !focus_cell_input && ImGui::IsMouseClicked(0))) {
-                            is_editing_cell = false;
+                        } else if (ImGui::IsItemDeactivatedAfterEdit() ||
+                                   (!ImGui::IsItemActive() && !focus_cell_input && ImGui::IsMouseClicked(0))) {
+                            commit_cell_edit(r, c);
                         }
                     } else {
                         std::string display = sheet.display_text(r, c);
                         std::string label = display + "##cell";
                         if (ImGui::Selectable(label.c_str(), in_range,
                                               ImGuiSelectableFlags_AllowDoubleClick, ImVec2(0, 20))) {
-                            is_editing_cell = false;
                             select_cell(r, c, io.KeyShift);
                             if (ImGui::IsMouseDoubleClicked(0)) {
                                 start_editing(r, c);
@@ -960,7 +996,6 @@ int main() {
 
                         // Suport click + drag cu mouse-ul pentru selectia unui interval (range)
                         if (ImGui::IsItemClicked(0)) {
-                            is_editing_cell = false;
                             is_mouse_dragging = true;
                             select_cell(r, c, io.KeyShift);
                         }

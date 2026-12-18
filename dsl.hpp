@@ -86,6 +86,67 @@ struct Query {
         return acc;
     }
 
+    template <typename Sheet>
+    constexpr size_t count(const Sheet& s) const {
+        size_t cnt = 0;
+        for (uint32_t r = SrcRange::r1; r <= SrcRange::r2; ++r)
+            for (uint32_t c = SrcRange::c1; c <= SrcRange::c2; ++c) {
+                if (pred(s.at(c, r))) ++cnt;
+            }
+        return cnt;
+    }
+
+    template <typename Sheet>
+    constexpr double average(const Sheet& s) const {
+        double acc = 0.0;
+        size_t cnt = 0;
+        for (uint32_t r = SrcRange::r1; r <= SrcRange::r2; ++r)
+            for (uint32_t c = SrcRange::c1; c <= SrcRange::c2; ++c) {
+                double val = s.at(c, r);
+                if (pred(val)) {
+                    acc += map_fn(val);
+                    ++cnt;
+                }
+            }
+        return cnt > 0 ? acc / static_cast<double>(cnt) : 0.0;
+    }
+
+    template <typename Sheet>
+    constexpr double min(const Sheet& s) const {
+        double best = 0.0;
+        bool first = true;
+        for (uint32_t r = SrcRange::r1; r <= SrcRange::r2; ++r)
+            for (uint32_t c = SrcRange::c1; c <= SrcRange::c2; ++c) {
+                double val = s.at(c, r);
+                if (pred(val)) {
+                    double mapped = map_fn(val);
+                    if (first || mapped < best) {
+                        best = mapped;
+                        first = false;
+                    }
+                }
+            }
+        return best;
+    }
+
+    template <typename Sheet>
+    constexpr double max(const Sheet& s) const {
+        double best = 0.0;
+        bool first = true;
+        for (uint32_t r = SrcRange::r1; r <= SrcRange::r2; ++r)
+            for (uint32_t c = SrcRange::c1; c <= SrcRange::c2; ++c) {
+                double val = s.at(c, r);
+                if (pred(val)) {
+                    double mapped = map_fn(val);
+                    if (first || mapped > best) {
+                        best = mapped;
+                        first = false;
+                    }
+                }
+            }
+        return best;
+    }
+
     template <typename Sheet, uint32_t DC, uint32_t DR>
     constexpr void into(Sheet& s, Cell<DC, DR>) const {
         uint32_t dr = DR;

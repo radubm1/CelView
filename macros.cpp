@@ -2,6 +2,7 @@
 #include "regression.hpp"
 #include <fstream>
 #include <cctype>
+#include <optional>
 
 static bool ensure_macro_header(const std::string& filepath);
 
@@ -34,6 +35,64 @@ static std::string sanitize_macro_name(const std::string& name) {
     return out;
 }
 
+struct ParsedAggMacro {
+    std::string method; // "sum", "average", "min", "max", "count"
+    std::string c1, r1;
+    std::string c2, r2;
+};
+
+static std::string trim_ws(const std::string& s) {
+    size_t first = s.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) return "";
+    size_t last = s.find_last_not_of(" \t\r\n");
+    return s.substr(first, last - first + 1);
+}
+
+static std::optional<ParsedAggMacro> try_parse_dsl_agg(const std::string& raw_input) {
+    std::string input = trim_ws(raw_input);
+    if (input.size() < 8 || input[0] != '=') return std::nullopt;
+
+    size_t open_paren = input.find('(');
+    size_t close_paren = input.rfind(')');
+    if (open_paren == std::string::npos || close_paren != input.size() - 1) return std::nullopt;
+
+    std::string func = trim_ws(input.substr(1, open_paren - 1));
+    for (char& ch : func) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
+
+    std::string dsl_method;
+    if (func == "SUM") dsl_method = "sum";
+    else if (func == "AVERAGE") dsl_method = "average";
+    else if (func == "MIN") dsl_method = "min";
+    else if (func == "MAX") dsl_method = "max";
+    else if (func == "COUNT") dsl_method = "count";
+    else return std::nullopt;
+
+    std::string arg = trim_ws(input.substr(open_paren + 1, close_paren - open_paren - 1));
+    if (arg.find(',') != std::string::npos) return std::nullopt;
+
+    size_t colon = arg.find(':');
+    if (colon == std::string::npos) return std::nullopt;
+
+    auto split_ref = [](const std::string& tok, std::string& col_out, std::string& row_out) -> bool {
+        std::string ref = trim_ws(tok);
+        size_t i = 0;
+        while (i < ref.size() && std::isalpha(static_cast<unsigned char>(ref[i]))) {
+            col_out.push_back(static_cast<char>(std::toupper(static_cast<unsigned char>(ref[i++]))));
+        }
+        if (i == 0 || i == ref.size()) return false;
+        while (i < ref.size()) {
+            if (!std::isdigit(static_cast<unsigned char>(ref[i]))) return false;
+            row_out.push_back(ref[i++]);
+        }
+        return true;
+    };
+
+    ParsedAggMacro res{dsl_method, "", "", "", ""};
+    if (!split_ref(arg.substr(0, colon), res.c1, res.r1)) return std::nullopt;
+    if (!split_ref(arg.substr(colon + 1), res.c2, res.r2)) return std::nullopt;
+    return res;
+}
+
 void MacroRecorder::export_tmp_cpp(const std::string& macro_name) const {
     std::ofstream out("recorded_macros.hpp", std::ios::app);
     if (!out) return;
@@ -41,8 +100,19 @@ void MacroRecorder::export_tmp_cpp(const std::string& macro_name) const {
     out << "// Auto-generated TMP macro: " << macro_name << "\n";
     out << "macros.add(\"" << safe << "\", [](Sheet& s) {\n";
     for (const auto& st : steps) {
-        out << "    s.set(\"" << col_to_name(st.c) << ":" << (st.r + 1) << "\"_c, \""
-            << escape_cpp_string(st.input) << "\");\n";
+        std::string dst = "\"" + col_to_name(st.c) + ":" + std::to_string(st.r + 1) + "\"_c";
+
+        if (auto agg = try_parse_dsl_agg(st.input)) {
+            std::string start_cell = "\"" + agg->c1 + ":" + agg->r1 + "\"_c";
+            std::string end_cell   = "\"" + agg->c2 + ":" + agg->r2 + "\"_c";
+            std::string expr = "from(" + start_cell + " >> " + end_cell + ")." + agg->method + "(s)";
+            if (agg->method == "count") {
+                expr = "static_cast<double>(" + expr + ")";
+            }
+            out << "    s.set(" << dst << ", " << expr << ");\n";
+        } else {
+            out << "    s.set(" << dst << ", \"" << escape_cpp_string(st.input) << "\");\n";
+        }
     }
     out << "});\n\n";
 }
