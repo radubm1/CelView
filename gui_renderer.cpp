@@ -11,6 +11,7 @@
 #include "dsl.hpp"
 #include "imgui.h"
 #include "inference_graph.hpp"
+#include "regex_lowering.hpp"
 #include "regression.hpp"
 
 void handle_keyboard_input(EditorState& state, Sheet& sheet, MacroRecorder& recorder) {
@@ -112,6 +113,14 @@ void render_workspace_ui(EditorState& state, Sheet& sheet, MacroRecorder& record
             std::string name(state.macro_name_buf);
             if (!name.empty()) {
                 auto captured = recorder.steps;
+                for (auto& step : captured) {
+                    if (auto rx = lower_to_regex(step.input)) {
+                        std::string ref = rx->cell_col + rx->cell_row;
+                        step.input = rx->is_replace
+                            ? ("=REGEXREPLACE(" + ref + ", \"" + rx->pattern + "\", \"" + rx->replacement + "\")")
+                            : ("=REGEXEXTRACT(" + ref + ", \"" + rx->pattern + "\")");
+                    }
+                }
                 macros.add(name, [captured](Sheet& s) {
                     for (const auto& step : captured) s.set_cell(step.r, step.c, step.input);
                 });
@@ -133,6 +142,10 @@ void render_workspace_ui(EditorState& state, Sheet& sheet, MacroRecorder& record
 
     ImGui::SameLine();
     ImGui::SetNextItemWidth(120);
+    if (!state.macro_names.empty() &&
+        (state.selected_macro < 0 || state.selected_macro >= static_cast<int>(state.macro_names.size()))) {
+        state.selected_macro = 0;
+    }
     const char* current_macro_label = state.macro_names.empty() ? "" : state.macro_names[state.selected_macro].c_str();
     if (ImGui::BeginCombo("##MacroSelect", current_macro_label)) {
         for (int i = 0; i < static_cast<int>(state.macro_names.size()); ++i) {
@@ -448,7 +461,7 @@ void render_workspace_ui(EditorState& state, Sheet& sheet, MacroRecorder& record
         CellCoord sel_id = pack_coord(state.cur_r, state.cur_c);
         auto dst_pos_it = cell_centers.find(sel_id);
         if (dst_pos_it != cell_centers.end()) {
-            ImDrawList* draw = ImGui::GetWindowDrawList();
+            ImDrawList* draw = ImGui::GetForegroundDrawList();
             ImVec2 dst = dst_pos_it->second;
 
             auto draw_arrow = [&](ImVec2 p1, ImVec2 p2, ImU32 col, float thickness = 2.0f) {
@@ -466,30 +479,31 @@ void render_workspace_ui(EditorState& state, Sheet& sheet, MacroRecorder& record
                 }
             };
 
+            // Desenează mereu săgețile directe ale formulelor (surse și ținte)
+            ImU32 col_f_in = ImGui::GetColorU32(ImVec4(0.15f, 0.90f, 1.00f, 0.95f));
+            if (state.inf_graph.formula_parents.count(sel_id)) {
+                for (CellCoord f_src : state.inf_graph.formula_parents[sel_id]) {
+                    auto src_pos_it = cell_centers.find(f_src);
+                    if (src_pos_it != cell_centers.end()) {
+                        draw_arrow(src_pos_it->second, dst, col_f_in, 2.2f);
+                    }
+                }
+            }
+
+            ImU32 col_f_out = ImGui::GetColorU32(ImVec4(1.00f, 0.75f, 0.10f, 0.95f));
+            if (state.inf_graph.formula_children.count(sel_id)) {
+                for (CellCoord f_dst : state.inf_graph.formula_children[sel_id]) {
+                    auto out_pos_it = cell_centers.find(f_dst);
+                    if (out_pos_it != cell_centers.end()) {
+                        draw_arrow(dst, out_pos_it->second, col_f_out, 2.2f);
+                    }
+                }
+            }
+
+            // În plus, pentru celulele text desenează și relațiile de ordin >= 2 (strămoși / descendenți)
             bool is_text_cell = state.inf_graph.cell_to_entity.count(sel_id) &&
                                 state.inf_graph.cell_to_entity[sel_id].rfind("TXT:", 0) == 0;
-
-            if (!is_text_cell) {
-                ImU32 col_f_in = ImGui::GetColorU32(ImVec4(0.15f, 0.90f, 1.00f, 0.95f));
-                if (state.inf_graph.formula_parents.count(sel_id)) {
-                    for (CellCoord f_src : state.inf_graph.formula_parents[sel_id]) {
-                        auto src_pos_it = cell_centers.find(f_src);
-                        if (src_pos_it != cell_centers.end()) {
-                            draw_arrow(src_pos_it->second, dst, col_f_in, 2.2f);
-                        }
-                    }
-                }
-
-                ImU32 col_f_out = ImGui::GetColorU32(ImVec4(1.00f, 0.75f, 0.10f, 0.95f));
-                if (state.inf_graph.formula_children.count(sel_id)) {
-                    for (CellCoord f_dst : state.inf_graph.formula_children[sel_id]) {
-                        auto out_pos_it = cell_centers.find(f_dst);
-                        if (out_pos_it != cell_centers.end()) {
-                            draw_arrow(dst, out_pos_it->second, col_f_out, 2.2f);
-                        }
-                    }
-                }
-            } else {
+            if (is_text_cell) {
                 auto higher_ancestors = infer_higher_order_ancestors(state.inf_graph, sel_id);
                 auto higher_descendants = infer_higher_order_descendants(state.inf_graph, sel_id);
 

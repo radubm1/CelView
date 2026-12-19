@@ -45,3 +45,8 @@ macros.add("tst_cnt", [](Sheet& s) {
     s.set("A:14"_c, static_cast<double>(from("A:11"_c >> "A:13"_c).count(s)));
 });
 
+// Auto-generated TMP macro: tst_mid
+macros.add("tst_mid", [](Sheet& s) {
+    s.set("D:17"_c, "=REGEXEXTRACT(E15, \"^.{0,0}(.{0,2})\")");
+});
+

@@ -35,12 +35,20 @@
 				</Linker>
 			</Target>
 		</Build>
+		<Unit filename="app_config.hpp" />
 		<Unit filename="bake.cpp" />
 		<Unit filename="bake.hpp" />
 		<Unit filename="dsl.hpp" />
+		<Unit filename="editor_state.cpp" />
+		<Unit filename="editor_state.hpp" />
+		<Unit filename="gui_renderer.cpp" />
+		<Unit filename="gui_renderer.hpp" />
+		<Unit filename="inference_graph.cpp" />
+		<Unit filename="inference_graph.hpp" />
 		<Unit filename="macros.cpp" />
 		<Unit filename="macros.hpp" />
 		<Unit filename="main.cpp" />
+		<Unit filename="regex_lowering.hpp" />
 		<Unit filename="regression.cpp" />
 		<Unit filename="regression.hpp" />
 		<Unit filename="sheet.cpp" />

@@ -71,6 +71,30 @@ struct AstBuilder {
             return err;
         }
 
+        if (src[pos] == '"') {
+            ++pos;
+            std::string lit;
+            while (pos < src.size()) {
+                if (src[pos] == '"' && pos + 1 < src.size() && src[pos + 1] == '"') {
+                    lit.push_back('"');
+                    pos += 2;
+                } else if (src[pos] == '\\' && pos + 1 < src.size() &&
+                           (src[pos + 1] == '"' || src[pos + 1] == '\\')) {
+                    lit.push_back(src[pos + 1]);
+                    pos += 2;
+                } else if (src[pos] == '"') {
+                    ++pos;
+                    break;
+                } else {
+                    lit.push_back(src[pos++]);
+                }
+            }
+            AstNode s;
+            s.kind = AstNode::Kind::String;
+            s.text = std::move(lit);
+            return s;
+        }
+
         if (src[pos] == '(') {
             ++pos;
             AstNode inside = parse_expr();
@@ -99,9 +123,18 @@ struct AstBuilder {
             while (pos < src.size() && (std::isdigit(static_cast<unsigned char>(src[pos])) || src[pos] == '.')) {
                 ++pos;
             }
+            char* endptr = nullptr;
+            std::string num_str = src.substr(start, pos - start);
+            double val = std::strtod(num_str.c_str(), &endptr);
+            if (endptr == num_str.c_str()) {
+                AstNode err;
+                err.kind = AstNode::Kind::Error;
+                err.text = "#NUM!";
+                return err;
+            }
             AstNode n;
             n.kind = AstNode::Kind::Number;
-            n.num = std::stod(src.substr(start, pos - start));
+            n.num = val;
             return n;
         }
 
@@ -124,9 +157,14 @@ struct AstBuilder {
                         ++pos;
                         break;
                     }
+                    size_t before = pos;
                     fn.children.push_back(parse_expr());
                     skip_ws();
-                    if (pos < src.size() && src[pos] == ',') ++pos;
+                    if (pos < src.size() && src[pos] == ',') {
+                        ++pos;
+                    } else if (pos == before) {
+                        ++pos; // evita bucla infinita pe token neconsumat
+                    }
                 }
                 return fn;
             }
@@ -156,6 +194,7 @@ struct AstBuilder {
             }
         }
 
+        ++pos; // consuma caracterul necunoscut ca sa nu blocheze parserul
         AstNode err;
         err.kind = AstNode::Kind::Error;
         err.text = "#SYNTAX";

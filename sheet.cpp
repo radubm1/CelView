@@ -1,5 +1,6 @@
 #include "sheet.hpp"
 #include "macros.hpp"
+#include "regex_lowering.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -10,6 +11,7 @@
 #include <fstream>
 #include <functional>
 #include <iomanip>
+#include <regex>
 #include <sstream>
 #include <string>
 #include <utility>
@@ -50,7 +52,20 @@ std::string shift_formula_refs(const std::string& raw, int dr, int dc) {
     if (raw.empty() || raw[0] != '=' || (dr == 0 && dc == 0)) return raw;
     std::string out = "=";
     size_t i = 1;
+    bool in_quotes = false;
     while (i < raw.size()) {
+        if (raw[i] == '"') {
+            in_quotes = !in_quotes;
+            out.push_back(raw[i++]);
+            continue;
+        }
+        if (in_quotes) {
+            if (raw[i] == '\\' && i + 1 < raw.size()) {
+                out.push_back(raw[i++]);
+            }
+            out.push_back(raw[i++]);
+            continue;
+        }
         if (std::isalpha(static_cast<unsigned char>(raw[i]))) {
             size_t start = i;
             while (i < raw.size() && std::isalnum(static_cast<unsigned char>(raw[i]))) i++;
@@ -72,6 +87,22 @@ std::string shift_formula_refs(const std::string& raw, int dr, int dc) {
         }
     }
     return out;
+}
+
+static std::string cell_value_to_string(const CellValue& v) {
+    if (std::holds_alternative<std::monostate>(v)) return "";
+    if (std::holds_alternative<std::string>(v)) return std::get<std::string>(v);
+    if (std::holds_alternative<double>(v)) {
+        std::ostringstream oss;
+        oss << std::fixed << std::setprecision(4) << std::get<double>(v);
+        std::string s = oss.str();
+        if (s.find('.') != std::string::npos) {
+            s.erase(s.find_last_not_of('0') + 1, std::string::npos);
+            if (!s.empty() && s.back() == '.') s.pop_back();
+        }
+        return s;
+    }
+    return "";
 }
 
 double Sheet::at(uint32_t c, uint32_t r) const {
@@ -165,7 +196,7 @@ std::string Sheet::display_text(uint32_t r, uint32_t c) {
         std::string s = oss.str();
         if (s.find('.') != std::string::npos) {
             s.erase(s.find_last_not_of('0') + 1, std::string::npos);
-            if (s.back() == '.') s.pop_back();
+            if (!s.empty() && s.back() == '.') s.pop_back();
         }
         return s;
     }
@@ -368,8 +399,6 @@ double Sheet::Parser::parse_func(std::string name) {
             double count = 0.0;
             if (!eval_range(a, [&](double) { count += 1.0; })) {
                 if (err_msg == "#VALUE!") {
-                    // Fallback pentru COUNT când intervalul/lista conține și celule cu text:
-                    // resetăm eroarea #VALUE! și numărăm elementele ne-goale (numere + text)
                     err = false;
                     err_msg.clear();
                     count = 0.0;
@@ -394,16 +423,13 @@ double Sheet::Parser::parse_func(std::string name) {
                         std::string cell_msg;
                         sheet.get_number(r, c, owner, cell_err, cell_msg);
                         if (!cell_err) {
-                            // Poate fi double sau std::monostate (celulă goală)
                             if (!sheet.display_text(r, c).empty()) count += 1.0;
                             return true;
                         }
                         if (cell_msg == "#VALUE!") {
-                            // Celula conține text (std::string)
                             count += 1.0;
                             return true;
                         }
-                        // Alte erori reale (#CYCLE!, #DIV/0!, etc.) se propagă
                         err = true;
                         err_msg = cell_msg;
                         return false;
@@ -463,13 +489,44 @@ double Sheet::Parser::parse_func(std::string name) {
 }
 
 CellValue Sheet::eval_formula(CellCoord owner, const std::string& expr) {
-    // Elimină spațiile de la început și sfârșit
-    size_t first = expr.find_first_not_of(" \t\r\n");
-    if (first != std::string::npos) {
-        size_t last = expr.find_last_not_of(" \t\r\n");
-        std::string trimmed = expr.substr(first, last - first + 1);
+    if (auto rx = lower_to_regex("=" + expr)) {
+        uint32_t r = 0, c = 0;
+        if (!parse_cell_ref(rx->cell_col + rx->cell_row, r, c)) {
+            return CellError{"#REF!"};
+        }
+        CellCoord target = pack_coord(r, c);
+        if (owner != UINT64_MAX) {
+            cells[owner].deps.insert(target);
+            cells[target].rdeps.insert(owner);
+        }
+        CellValue src_val = evaluate(r, c);
+        if (std::holds_alternative<CellError>(src_val)) {
+            return src_val;
+        }
+        std::string text = cell_value_to_string(src_val);
+        try {
+            std::regex re(rx->pattern);
+            if (rx->is_replace) {
+                return std::regex_replace(text, re, rx->replacement);
+            } else {
+                std::smatch match;
+                if (std::regex_search(text, match, re)) {
+                    if (match.size() > 1 && match[1].matched) {
+                        return match[1].str();
+                    }
+                    return match[0].str();
+                }
+                return CellError{"#N/A"};
+            }
+        } catch (const std::regex_error&) {
+            return CellError{"#VALUE!"};
+        } catch (...) {
+            return CellError{"#VALUE!"};
+        }
+    }
 
-        // Dacă formula este doar o referință directă (ex: =I2), păstrează tipul original (inclusiv text)
+    std::string trimmed = rx_trim_ws(expr);
+    if (!trimmed.empty()) {
         uint32_t r = 0, c = 0;
         if (parse_cell_ref(trimmed, r, c)) {
             CellCoord target = pack_coord(r, c);
@@ -488,17 +545,6 @@ CellValue Sheet::eval_formula(CellCoord owner, const std::string& expr) {
     return res;
 }
 
-// Escapes quotes and backslashes so strings/formulas remain valid C++ literals
-static std::string escape_cpp_string(const std::string& input) {
-    std::string out;
-    out.reserve(input.size());
-    for (char ch : input) {
-        if (ch == '"' || ch == '\\') out += '\\';
-        out += ch;
-    }
-    return out;
-}
-
 bool Sheet::save_to_file(const std::string& filepath) const {
     std::ofstream out(filepath, std::ios::binary);
     if (!out.is_open()) return false;
@@ -510,7 +556,6 @@ bool Sheet::save_to_file(const std::string& filepath) const {
         uint32_t r = static_cast<uint32_t>(coord >> 32);
         uint32_t c = static_cast<uint32_t>(coord & 0xFFFFFFFFULL);
 
-        // Format: r c byte_length\n<exact raw bytes>\n
         out << r << ' ' << c << ' ' << data.raw.size() << '\n';
         out.write(data.raw.data(), static_cast<std::streamsize>(data.raw.size()));
         out.put('\n');
@@ -528,21 +573,19 @@ bool Sheet::load_from_file(const std::string& filepath) {
         return false;
     }
 
-    // Clear existing grid state before loading
     cells.clear();
     visiting.clear();
 
     uint32_t r = 0, c = 0;
     size_t len = 0;
     while (in >> r >> c >> len) {
-        in.get(); // Consume the single '\n' after byte_length
+        in.get();
         std::string raw(len, '\0');
         if (len > 0) {
             in.read(&raw[0], static_cast<std::streamsize>(len));
         }
-        in.get(); // Consume trailing '\n'
+        in.get();
 
-        // Re-populates cell and rebuilds dependency graph (deps/rdeps)
         set_cell(r, c, raw);
     }
     return true;

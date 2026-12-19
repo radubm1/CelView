@@ -1,8 +1,12 @@
 #include "macros.hpp"
+#include "regex_lowering.hpp"
 #include "regression.hpp"
-#include <fstream>
+#include <algorithm>
 #include <cctype>
+#include <fstream>
 #include <optional>
+#include <string>
+#include <vector>
 
 static bool ensure_macro_header(const std::string& filepath);
 
@@ -41,22 +45,15 @@ struct ParsedAggMacro {
     std::string c2, r2;
 };
 
-static std::string trim_ws(const std::string& s) {
-    size_t first = s.find_first_not_of(" \t\r\n");
-    if (first == std::string::npos) return "";
-    size_t last = s.find_last_not_of(" \t\r\n");
-    return s.substr(first, last - first + 1);
-}
-
 static std::optional<ParsedAggMacro> try_parse_dsl_agg(const std::string& raw_input) {
-    std::string input = trim_ws(raw_input);
+    std::string input = rx_trim_ws(raw_input);
     if (input.size() < 8 || input[0] != '=') return std::nullopt;
 
     size_t open_paren = input.find('(');
     size_t close_paren = input.rfind(')');
     if (open_paren == std::string::npos || close_paren != input.size() - 1) return std::nullopt;
 
-    std::string func = trim_ws(input.substr(1, open_paren - 1));
+    std::string func = rx_trim_ws(input.substr(1, open_paren - 1));
     for (char& ch : func) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
 
     std::string dsl_method;
@@ -67,29 +64,15 @@ static std::optional<ParsedAggMacro> try_parse_dsl_agg(const std::string& raw_in
     else if (func == "COUNT") dsl_method = "count";
     else return std::nullopt;
 
-    std::string arg = trim_ws(input.substr(open_paren + 1, close_paren - open_paren - 1));
+    std::string arg = rx_trim_ws(input.substr(open_paren + 1, close_paren - open_paren - 1));
     if (arg.find(',') != std::string::npos) return std::nullopt;
 
     size_t colon = arg.find(':');
     if (colon == std::string::npos) return std::nullopt;
 
-    auto split_ref = [](const std::string& tok, std::string& col_out, std::string& row_out) -> bool {
-        std::string ref = trim_ws(tok);
-        size_t i = 0;
-        while (i < ref.size() && std::isalpha(static_cast<unsigned char>(ref[i]))) {
-            col_out.push_back(static_cast<char>(std::toupper(static_cast<unsigned char>(ref[i++]))));
-        }
-        if (i == 0 || i == ref.size()) return false;
-        while (i < ref.size()) {
-            if (!std::isdigit(static_cast<unsigned char>(ref[i]))) return false;
-            row_out.push_back(ref[i++]);
-        }
-        return true;
-    };
-
     ParsedAggMacro res{dsl_method, "", "", "", ""};
-    if (!split_ref(arg.substr(0, colon), res.c1, res.r1)) return std::nullopt;
-    if (!split_ref(arg.substr(colon + 1), res.c2, res.r2)) return std::nullopt;
+    if (!rx_split_cell_ref(arg.substr(0, colon), res.c1, res.r1)) return std::nullopt;
+    if (!rx_split_cell_ref(arg.substr(colon + 1), res.c2, res.r2)) return std::nullopt;
     return res;
 }
 
@@ -99,6 +82,8 @@ void MacroRecorder::export_tmp_cpp(const std::string& macro_name) const {
     std::string safe = sanitize_macro_name(macro_name);
     out << "// Auto-generated TMP macro: " << macro_name << "\n";
     out << "macros.add(\"" << safe << "\", [](Sheet& s) {\n";
+
+    size_t agg_idx = 0;
     for (const auto& st : steps) {
         std::string dst = "\"" + col_to_name(st.c) + ":" + std::to_string(st.r + 1) + "\"_c";
 
@@ -109,7 +94,16 @@ void MacroRecorder::export_tmp_cpp(const std::string& macro_name) const {
             if (agg->method == "count") {
                 expr = "static_cast<double>(" + expr + ")";
             }
-            out << "    s.set(" << dst << ", " << expr << ");\n";
+            std::string var_name = (agg_idx == 0) ? "dst" : ("dst_" + std::to_string(agg_idx));
+            agg_idx++;
+            out << "    constexpr auto " << var_name << " = " << dst << ";\n";
+            out << "    s.set_raw(" << var_name << ".col, " << var_name << ".row, " << expr << ");\n";
+        } else if (auto rx = lower_to_regex(st.input)) {
+            std::string ref = rx->cell_col + rx->cell_row;
+            std::string regex_formula = rx->is_replace
+                ? ("=REGEXREPLACE(" + ref + ", \"" + rx->pattern + "\", \"" + rx->replacement + "\")")
+                : ("=REGEXEXTRACT(" + ref + ", \"" + rx->pattern + "\")");
+            out << "    s.set(" << dst << ", \"" << escape_cpp_string(regex_formula) << "\");\n";
         } else {
             out << "    s.set(" << dst << ", \"" << escape_cpp_string(st.input) << "\");\n";
         }
@@ -127,8 +121,15 @@ bool append_macro_to_file(const std::string& filepath, const std::string& name,
     out << "NAME " << name.size() << "\n" << name << "\n";
     out << "STEPS " << steps.size() << "\n";
     for (const auto& st : steps) {
-        out << "STEP " << st.r << ' ' << st.c << ' ' << st.input.size() << "\n"
-            << st.input << "\n";
+        std::string stored_input = st.input;
+        if (auto rx = lower_to_regex(st.input)) {
+            std::string ref = rx->cell_col + rx->cell_row;
+            stored_input = rx->is_replace
+                ? ("=REGEXREPLACE(" + ref + ", \"" + rx->pattern + "\", \"" + rx->replacement + "\")")
+                : ("=REGEXEXTRACT(" + ref + ", \"" + rx->pattern + "\")");
+        }
+        out << "STEP " << st.r << ' ' << st.c << ' ' << stored_input.size() << "\n"
+            << stored_input << "\n";
     }
     out << "END\n";
     return true;
