@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['sheet_0',['Sheet',['../class_sheet.html',1,'']]]
+  ['query_0',['Query',['../struct_query.html',1,'']]]
 ];

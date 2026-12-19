@@ -48,6 +48,14 @@ var NAVTREE =
       [ "5. Cum build-uiești", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md21", null ],
       [ "6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)", "md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22", null ]
     ] ],
+    [ "Namespaces", "namespaces.html", [
+      [ "Namespace List", "namespaces.html", "namespaces_dup" ],
+      [ "Namespace Members", "namespacemembers.html", [
+        [ "All", "namespacemembers.html", null ],
+        [ "Functions", "namespacemembers_func.html", null ],
+        [ "Variables", "namespacemembers_vars.html", null ]
+      ] ]
+    ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -73,7 +81,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"annotated.html"
+"annotated.html",
+"struct_editor_state.html#aa289e206730779877909eb8535236afa"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

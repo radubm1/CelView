@@ -1,6 +1,8 @@
 var recorded__macros_8hpp =
 [
-    [ "add", "recorded__macros_8hpp.html#a503a40585e987b3bbc2115141c6a631e", null ],
-    [ "add", "recorded__macros_8hpp.html#a8760ca7181c17218dd111ebf9b0d0a25", null ],
-    [ "add", "recorded__macros_8hpp.html#ad8401bafdbb72b7fe32fdb5e2c6b487b", null ]
+    [ "add", "recorded__macros_8hpp.html#a425de0ea0c96ccb4a81aaab065678d96", null ],
+    [ "add", "recorded__macros_8hpp.html#a73c655f8d544fba3e29dd21118636bc7", null ],
+    [ "add", "recorded__macros_8hpp.html#a427e243d9f0b59609c3dd9fc7a168158", null ],
+    [ "add", "recorded__macros_8hpp.html#ad8401bafdbb72b7fe32fdb5e2c6b487b", null ],
+    [ "add", "recorded__macros_8hpp.html#a46e3c481c23e88c0dacb66e80b1ec8e1", null ]
 ];

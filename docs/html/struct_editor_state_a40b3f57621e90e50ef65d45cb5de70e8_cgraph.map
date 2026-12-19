@@ -1,0 +1,14 @@
+<map id="EditorState::start_editing" name="EditorState::start_editing">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,125,126,168"/>
+<area shape="rect" id="Node000002" href="$namespaceapp__cfg.html#a35482e74750aa2bb423ac550e68ca23f" title=" " alt="" coords="176,29,310,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,123,128,94,172,66,187,61,183,64,175,70,131,98,94,127"/>
+<area shape="rect" id="Node000003" href="$namespaceapp__cfg.html#ac15ed11f33c9d1244c406c05ff717d34" title=" " alt="" coords="174,104,312,131"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="125,134,161,130,156,133,127,139"/>
+<area shape="rect" id="Node000004" href="$struct_editor_state.html#a32a2a9a52dbf9fa6f1d430c824ade9e1" title=" " alt="" coords="176,155,310,197"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="126,154,163,161,159,164,126,159"/>
+<area shape="rect" id="Node000005" href="$sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="199,245,287,272"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="102,166,210,236,205,238,100,171"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="212,29,207,21,211,11,223,5,243,3,264,5,277,14,272,14,262,10,243,8,224,10,215,15,212,20,217,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="212,103,207,95,211,86,223,79,243,77,264,80,277,89,272,89,262,85,243,83,224,85,215,89,212,95,217,104"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="212,244,207,237,211,227,223,221,243,219,264,221,277,230,272,230,262,226,243,224,224,226,215,231,212,236,217,246"/>
+</map>

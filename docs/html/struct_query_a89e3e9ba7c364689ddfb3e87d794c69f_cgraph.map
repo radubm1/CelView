@@ -1,0 +1,13 @@
+<map id="Query::count" name="Query::count">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,102,57"/>
+<area shape="rect" id="Node000002" href="$class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="150,31,224,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,41,137,44,131,44,102,47"/>
+<area shape="rect" id="Node000003" href="$class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="272,31,403,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,41,259,44,254,44,224,47"/>
+<area shape="rect" id="Node000004" href="$class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="451,5,564,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="403,32,433,30,439,29,404,37"/>
+<area shape="rect" id="Node000005" href="$sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="612,31,700,57"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="404,41,599,44,593,44,404,47"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="565,26,599,34,594,34,564,31"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="630,29,625,22,629,12,639,6,656,4,674,7,685,16,679,15,672,12,656,9,641,11,633,16,631,21,635,32"/>
+</map>

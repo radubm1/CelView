@@ -1,0 +1,17 @@
+<map id="D:/Interfete/WS/inference_graph.hpp" name="D:/Interfete/WS/inference_graph.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="315,5,485,48"/>
+<area shape="rect" id="Node000002" href="$editor__state_8hpp.html" title=" " alt="" coords="165,96,315,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="347,57,279,98,276,93,351,54"/>
+<area shape="rect" id="Node000005" href="$gui__renderer_8cpp.html" title=" " alt="" coords="325,277,459,320"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="401,62,395,278,390,276,397,65"/>
+<area shape="rect" id="Node000007" href="$inference__graph_8cpp.html" title=" " alt="" coords="438,96,608,139"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="441,55,497,95,491,95,440,60"/>
+<area shape="rect" id="Node000003" href="$editor__state_8cpp.html" title=" " alt="" coords="5,187,155,229"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="187,149,119,188,116,184,191,145"/>
+<area shape="rect" id="Node000004" href="$gui__renderer_8hpp.html" title=" " alt="" coords="229,187,363,229"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="262,149,286,187,280,186,260,154"/>
+<area shape="rect" id="Node000006" href="$main_8cpp.html" title=" " alt="" coords="123,285,293,312"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="228,151,220,187,213,241,210,286,206,284,207,241,215,186,225,156"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="330,238,372,277,367,277,329,243"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="267,239,222,287,219,283,262,241"/>
+</map>

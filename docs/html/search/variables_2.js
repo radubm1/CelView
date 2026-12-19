@@ -1,8 +1,19 @@
 var searchData=
 [
-  ['deps_0',['deps',['../struct_cell_data.html#a29726250fdfa578e0c16eacc1dd715a4',1,'CellData']]],
-  ['depth_1',['depth',['../struct_ast_node.html#a7815a08557ac17459b4bbb5410446c6d',1,'AstNode']]],
-  ['direct_5fchildren_2',['direct_children',['../struct_inference_graph.html#a4964bf5c448bbbbf11c2c5ce17604c2a',1,'InferenceGraph']]],
-  ['direct_5fparents_3',['direct_parents',['../struct_inference_graph.html#ae28d8965fac15e3c1790e74656aa49fa',1,'InferenceGraph']]],
-  ['dirty_4',['dirty',['../struct_cell_data.html#a5a754f9799059c043370859bafe0814a',1,'CellData']]]
+  ['c_0',['c',['../struct_baked_cell.html#aa9d28429802e798f9b2a106d2810ddee',1,'BakedCell::c'],['../struct_recorded_step.html#ab80390ed9e5dd6f65b0833cdd872ef7d',1,'RecordedStep::c']]],
+  ['c1_1',['c1',['../struct_ast_node.html#a87d6509058c1ee763d750507193c8e7f',1,'AstNode::c1'],['../struct_range.html#a528418beaf1724d874bd70b2c4b78a7e',1,'Range::c1'],['../struct_parsed_agg_macro.html#a34d4556238c83ca7ff1bbc9396f33a15',1,'ParsedAggMacro::c1']]],
+  ['c2_2',['c2',['../struct_ast_node.html#a831f998fbc097cd99f495e733a2cdb2a',1,'AstNode::c2'],['../struct_range.html#a08583a9e3384780a3c26ef9470b18789',1,'Range::c2'],['../struct_parsed_agg_macro.html#af13b3d2789cc1b6f4adaa8396548daaa',1,'ParsedAggMacro::c2']]],
+  ['cached_3',['cached',['../struct_cell_data.html#a2a98b36bd15b7a34e993435c55828d42',1,'CellData']]],
+  ['cell_5fedit_5fbuf_4',['cell_edit_buf',['../struct_editor_state.html#ad87bdbb95bfb3d01b90f1f6f273cd89f',1,'EditorState']]],
+  ['cell_5fto_5fentity_5',['cell_to_entity',['../struct_inference_graph.html#a23fd70ad340c9f534490804e57c85c04',1,'InferenceGraph']]],
+  ['cells_6',['cells',['../class_sheet.html#a00ccb4853135632a43eef2eac2d3807f',1,'Sheet']]],
+  ['changes_7',['changes',['../struct_undo_entry.html#a647b39f1647baebff01db89fa5a9f129',1,'UndoEntry']]],
+  ['children_8',['children',['../struct_ast_node.html#afbcba3aacb2c50a29ef8f123a19e03b9',1,'AstNode']]],
+  ['clipboard_9',['clipboard',['../struct_editor_state.html#a5f056f3b460b0ab00c83692104622742',1,'EditorState']]],
+  ['col_10',['col',['../struct_cell.html#aae3264f1ce0990662c8d4dfae5684d1d',1,'Cell']]],
+  ['cols_11',['cols',['../struct_clipboard_data.html#a037e7778c6d0530b3d472ebe991fc8f6',1,'ClipboardData']]],
+  ['coord_12',['coord',['../struct_baked_cell.html#a939995749987129066814e7aa0b100fd',1,'BakedCell']]],
+  ['cur_5fc_13',['cur_c',['../struct_editor_state.html#adbb51edb62445268773e2f5097ad16a6',1,'EditorState']]],
+  ['cur_5fr_14',['cur_r',['../struct_editor_state.html#aea89d2af0dd3fe458aa6013382aa5ecc',1,'EditorState']]],
+  ['current_5freg_15',['current_reg',['../struct_editor_state.html#ab34efe28cad2d63926deac46cd46b4e3',1,'EditorState']]]
 ];

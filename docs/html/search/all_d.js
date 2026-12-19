@@ -8,5 +8,8 @@ var searchData=
   ['get_5fcell_5fvalue_5',['get_cell_value',['../class_sheet.html#a043b8315dd90ae6b1a756935cfbf0cdf',1,'Sheet']]],
   ['get_5fnames_6',['get_names',['../class_macro_book.html#a818859c4c821ad26205b82609703ed03',1,'MacroBook']]],
   ['get_5fnumber_7',['get_number',['../class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c',1,'Sheet']]],
-  ['gui_20main_20cpp_20—_20rescris_20semnificativ_8',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]]
+  ['get_5fsel_5fbounds_8',['get_sel_bounds',['../struct_editor_state.html#ad72a60ec21a710728d55c091ecf308c0',1,'EditorState']]],
+  ['gui_20main_20cpp_20—_20rescris_20semnificativ_9',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]],
+  ['gui_5frenderer_2ecpp_10',['gui_renderer.cpp',['../gui__renderer_8cpp.html',1,'']]],
+  ['gui_5frenderer_2ehpp_11',['gui_renderer.hpp',['../gui__renderer_8hpp.html',1,'']]]
 ];

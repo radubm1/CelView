@@ -1,0 +1,8 @@
+<map id="EditorState::selection_coords" name="EditorState::selection_coords">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,47,152,89"/>
+<area shape="rect" id="Node000002" href="$struct_editor_state.html#ad72a60ec21a710728d55c091ecf308c0" title=" " alt="" coords="200,5,336,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,49,187,44,182,46,153,55"/>
+<area shape="rect" id="Node000003" href="$sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="224,96,312,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,81,211,96,206,97,152,87"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="235,94,230,87,234,78,247,71,268,69,290,72,304,81,299,80,289,77,268,75,248,77,238,81,235,87,240,97"/>
+</map>

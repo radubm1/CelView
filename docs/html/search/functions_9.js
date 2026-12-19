@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
-  ['map_1',['map',['../struct_query.html#aff482af5a7cd46ffae62046fb7e2b43d',1,'Query']]],
-  ['mark_5fdirty_2',['mark_dirty',['../class_sheet.html#ae0f0024bc46ea606f02b42d0bab530cf',1,'Sheet']]]
+  ['load_5fbaked_5fcel_0',['load_baked_cel',['../bake_8cpp.html#a0107bce291577eb1e50973a97ad3b71e',1,'load_baked_cel(Sheet &amp;sheet, const std::string &amp;filepath):&#160;bake.cpp'],['../bake_8hpp.html#a0107bce291577eb1e50973a97ad3b71e',1,'load_baked_cel(Sheet &amp;sheet, const std::string &amp;filepath):&#160;bake.cpp']]],
+  ['load_5ffrom_5ffile_1',['load_from_file',['../class_sheet.html#a3f526cccad4d94cd0a44de7de97a7cd3',1,'Sheet']]],
+  ['load_5fruntime_5fmacros_2',['load_runtime_macros',['../macros_8cpp.html#a6b3dbf0b747e8b3402ac3680a92d396d',1,'load_runtime_macros(MacroBook&lt; Sheet &gt; &amp;macros, const std::string &amp;filepath):&#160;macros.cpp'],['../macros_8hpp.html#a6b3dbf0b747e8b3402ac3680a92d396d',1,'load_runtime_macros(MacroBook&lt; Sheet &gt; &amp;macros, const std::string &amp;filepath):&#160;macros.cpp']]]
 ];

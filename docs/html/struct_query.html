@@ -123,6 +123,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aff482af5a7cd46ffae62046fb7e2b43d template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#aff482af5a7cd46ffae62046fb7e2b43d">map</a> (NextMap m) const</td></tr>
 <tr class="memitem:a11fa22e51a783b75637370a64032e96b" id="r_a11fa22e51a783b75637370a64032e96b"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </td></tr>
 <tr class="memitem:a11fa22e51a783b75637370a64032e96b template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a11fa22e51a783b75637370a64032e96b">sum</a> (const <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
+<tr class="memitem:a89e3e9ba7c364689ddfb3e87d794c69f" id="r_a89e3e9ba7c364689ddfb3e87d794c69f"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </td></tr>
+<tr class="memitem:a89e3e9ba7c364689ddfb3e87d794c69f template"><td class="memItemLeft">constexpr size_t&#160;</td><td class="memItemRight"><a class="el" href="#a89e3e9ba7c364689ddfb3e87d794c69f">count</a> (const <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
+<tr class="memitem:a5949a28a967b101b2b31954aaaaae1a3" id="r_a5949a28a967b101b2b31954aaaaae1a3"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </td></tr>
+<tr class="memitem:a5949a28a967b101b2b31954aaaaae1a3 template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a5949a28a967b101b2b31954aaaaae1a3">average</a> (const <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
+<tr class="memitem:a437cb54ed58148a74fe9e6716fc5a5e4" id="r_a437cb54ed58148a74fe9e6716fc5a5e4"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </td></tr>
+<tr class="memitem:a437cb54ed58148a74fe9e6716fc5a5e4 template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a437cb54ed58148a74fe9e6716fc5a5e4">min</a> (const <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
+<tr class="memitem:a642c58cfd724ca887f84008c9a0f507a" id="r_a642c58cfd724ca887f84008c9a0f507a"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </td></tr>
+<tr class="memitem:a642c58cfd724ca887f84008c9a0f507a template"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a642c58cfd724ca887f84008c9a0f507a">max</a> (const <a class="el" href="class_sheet.html">Sheet</a> &amp;s) const</td></tr>
 <tr class="memitem:a92d1ba673b57ad15a1c86bab726cc4ce" id="r_a92d1ba673b57ad15a1c86bab726cc4ce"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>, uint32_t DC, uint32_t DR&gt; </td></tr>
 <tr class="memitem:a92d1ba673b57ad15a1c86bab726cc4ce template"><td class="memItemLeft">constexpr void&#160;</td><td class="memItemRight"><a class="el" href="#a92d1ba673b57ad15a1c86bab726cc4ce">into</a> (<a class="el" href="class_sheet.html">Sheet</a> &amp;s, <a class="el" href="struct_cell.html">Cell</a>&lt; DC, DR &gt;) const</td></tr>
 </table><table class="memberdecls">
@@ -133,6 +141,100 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a263d9f25b5be3fd0156cb7f0f8bf94c5" id="r_a263d9f25b5be3fd0156cb7f0f8bf94c5"><td class="memItemLeft">MapFn&#160;</td><td class="memItemRight"><a class="el" href="#a263d9f25b5be3fd0156cb7f0f8bf94c5">map_fn</a></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a5949a28a967b101b2b31954aaaaae1a3" name="a5949a28a967b101b2b31954aaaaae1a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5949a28a967b101b2b31954aaaaae1a3">&#9670;&#160;</a></span>average()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename SrcRange, typename Pred, typename MapFn&gt; </div>
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="struct_query.html">Query</a>&lt; SrcRange, Pred, MapFn &gt;::average </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_sheet.html">Sheet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="struct_query_a5949a28a967b101b2b31954aaaaae1a3_cgraph.png" border="0" usemap="#astruct_query_a5949a28a967b101b2b31954aaaaae1a3_cgraph" loading="lazy" alt=""/></div>
+<map name="astruct_query_a5949a28a967b101b2b31954aaaaae1a3_cgraph" id="astruct_query_a5949a28a967b101b2b31954aaaaae1a3_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,116,57"/>
+<area shape="rect" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="164,31,238,57"/>
+<area shape="poly" title=" " alt="" coords="116,41,151,44,145,44,116,47"/>
+<area shape="rect" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="286,31,417,57"/>
+<area shape="poly" title=" " alt="" coords="238,41,273,44,268,44,238,47"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="465,5,578,32"/>
+<area shape="poly" title=" " alt="" coords="417,32,447,30,453,29,418,37"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="626,31,714,57"/>
+<area shape="poly" title=" " alt="" coords="418,41,613,44,607,44,418,47"/>
+<area shape="poly" title=" " alt="" coords="579,26,613,34,608,34,578,31"/>
+<area shape="poly" title=" " alt="" coords="644,29,639,22,643,12,653,6,670,4,688,7,699,16,693,15,686,12,670,9,655,11,647,16,645,21,649,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a89e3e9ba7c364689ddfb3e87d794c69f" name="a89e3e9ba7c364689ddfb3e87d794c69f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89e3e9ba7c364689ddfb3e87d794c69f">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename SrcRange, typename Pred, typename MapFn&gt; </div>
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="struct_query.html">Query</a>&lt; SrcRange, Pred, MapFn &gt;::count </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_sheet.html">Sheet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="struct_query_a89e3e9ba7c364689ddfb3e87d794c69f_cgraph.png" border="0" usemap="#astruct_query_a89e3e9ba7c364689ddfb3e87d794c69f_cgraph" loading="lazy" alt=""/></div>
+<map name="astruct_query_a89e3e9ba7c364689ddfb3e87d794c69f_cgraph" id="astruct_query_a89e3e9ba7c364689ddfb3e87d794c69f_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,102,57"/>
+<area shape="rect" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="150,31,224,57"/>
+<area shape="poly" title=" " alt="" coords="102,41,137,44,131,44,102,47"/>
+<area shape="rect" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="272,31,403,57"/>
+<area shape="poly" title=" " alt="" coords="224,41,259,44,254,44,224,47"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="451,5,564,32"/>
+<area shape="poly" title=" " alt="" coords="403,32,433,30,439,29,404,37"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="612,31,700,57"/>
+<area shape="poly" title=" " alt="" coords="404,41,599,44,593,44,404,47"/>
+<area shape="poly" title=" " alt="" coords="565,26,599,34,594,34,564,31"/>
+<area shape="poly" title=" " alt="" coords="630,29,625,22,629,12,639,6,656,4,674,7,685,16,679,15,672,12,656,9,641,11,633,16,631,21,635,32"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a4edca568c92d1e5e1994324e2dedef5f" name="a4edca568c92d1e5e1994324e2dedef5f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4edca568c92d1e5e1994324e2dedef5f">&#9670;&#160;</a></span>filter()</h2>
 
@@ -248,6 +350,100 @@ template&lt;typename NextMap&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a642c58cfd724ca887f84008c9a0f507a" name="a642c58cfd724ca887f84008c9a0f507a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a642c58cfd724ca887f84008c9a0f507a">&#9670;&#160;</a></span>max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename SrcRange, typename Pred, typename MapFn&gt; </div>
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="struct_query.html">Query</a>&lt; SrcRange, Pred, MapFn &gt;::max </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_sheet.html">Sheet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="struct_query_a642c58cfd724ca887f84008c9a0f507a_cgraph.png" border="0" usemap="#astruct_query_a642c58cfd724ca887f84008c9a0f507a_cgraph" loading="lazy" alt=""/></div>
+<map name="astruct_query_a642c58cfd724ca887f84008c9a0f507a_cgraph" id="astruct_query_a642c58cfd724ca887f84008c9a0f507a_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,95,57"/>
+<area shape="rect" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="143,31,217,57"/>
+<area shape="poly" title=" " alt="" coords="95,41,130,44,125,44,95,47"/>
+<area shape="rect" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="265,31,396,57"/>
+<area shape="poly" title=" " alt="" coords="217,41,252,44,247,44,217,47"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="444,5,557,32"/>
+<area shape="poly" title=" " alt="" coords="396,32,426,30,432,29,397,37"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="605,31,693,57"/>
+<area shape="poly" title=" " alt="" coords="397,41,592,44,586,44,397,47"/>
+<area shape="poly" title=" " alt="" coords="558,26,592,34,587,34,557,31"/>
+<area shape="poly" title=" " alt="" coords="623,29,618,22,622,12,632,6,649,4,667,7,678,16,672,15,665,12,649,9,634,11,626,16,624,21,628,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a437cb54ed58148a74fe9e6716fc5a5e4" name="a437cb54ed58148a74fe9e6716fc5a5e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a437cb54ed58148a74fe9e6716fc5a5e4">&#9670;&#160;</a></span>min()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename SrcRange, typename Pred, typename MapFn&gt; </div>
+<div class="memtemplate">
+template&lt;typename <a class="el" href="class_sheet.html">Sheet</a>&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="struct_query.html">Query</a>&lt; SrcRange, Pred, MapFn &gt;::min </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_sheet.html">Sheet</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="struct_query_a437cb54ed58148a74fe9e6716fc5a5e4_cgraph.png" border="0" usemap="#astruct_query_a437cb54ed58148a74fe9e6716fc5a5e4_cgraph" loading="lazy" alt=""/></div>
+<map name="astruct_query_a437cb54ed58148a74fe9e6716fc5a5e4_cgraph" id="astruct_query_a437cb54ed58148a74fe9e6716fc5a5e4_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,91,57"/>
+<area shape="rect" href="class_sheet.html#aef5cce37b215df629a2d4c9d73a4dfcc" title=" " alt="" coords="139,31,213,57"/>
+<area shape="poly" title=" " alt="" coords="91,41,126,44,120,44,91,47"/>
+<area shape="rect" href="class_sheet.html#a5ab1062b2e6446924b5b231526a89c3c" title=" " alt="" coords="261,31,392,57"/>
+<area shape="poly" title=" " alt="" coords="213,41,248,44,243,44,213,47"/>
+<area shape="rect" href="class_sheet.html#a4fbd323242fa6e03ed2ffdd8597f83f4" title=" " alt="" coords="440,5,553,32"/>
+<area shape="poly" title=" " alt="" coords="392,32,422,30,428,29,393,37"/>
+<area shape="rect" href="sheet_8hpp.html#a3ce9a6d45a640659345df4f59c843e91" title=" " alt="" coords="601,31,689,57"/>
+<area shape="poly" title=" " alt="" coords="393,41,588,44,582,44,393,47"/>
+<area shape="poly" title=" " alt="" coords="554,26,588,34,583,34,553,31"/>
+<area shape="poly" title=" " alt="" coords="619,29,614,22,618,12,628,6,645,4,663,7,674,16,668,15,661,12,645,9,630,11,622,16,620,21,624,32"/>
+</map>
+</div>
 
 </div>
 </div>

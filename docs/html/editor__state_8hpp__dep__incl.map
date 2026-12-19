@@ -1,0 +1,12 @@
+<map id="D:/Interfete/WS/editor_state.hpp" name="D:/Interfete/WS/editor_state.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="171,5,320,48"/>
+<area shape="rect" id="Node000002" href="$editor__state_8cpp.html" title=" " alt="" coords="5,96,155,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,58,120,98,117,93,195,54"/>
+<area shape="rect" id="Node000003" href="$gui__renderer_8hpp.html" title=" " alt="" coords="178,96,312,139"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,61,248,97,243,95,244,66"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title=" " alt="" coords="264,195,434,221"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="290,55,310,74,326,95,338,121,346,148,351,195,347,193,341,149,333,123,322,97,306,77,289,61"/>
+<area shape="rect" id="Node000004" href="$gui__renderer_8cpp.html" title=" " alt="" coords="106,187,240,229"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="221,150,192,188,188,184,217,152"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="282,146,337,194,332,194,280,151"/>
+</map>
