@@ -229,19 +229,43 @@ void render_workspace_ui(EditorState& state, Sheet& sheet, MacroRecorder& record
         state.is_editing_cell = false;
     }
 
+        // --- Save / Export Helper + Periodic Autosave ---
+    auto perform_save = [&](bool manual) {
+        bool ok = sheet.save_to_file("autosave.cel");
+        if (ok) {
+            save_baked_cel(sheet, "autosave.cel");
+            state.status_msg = manual ? "Saved autosave.cel!" : "Auto-saved (autosave.cel)";
+        } else {
+            state.status_msg = "ERROR: Failed to save autosave.cel!";
+        }
+    };
+
+    static double last_autosave_time = ImGui::GetTime();
+    static size_t last_autosave_hash = 0;
+    constexpr double AUTOSAVE_INTERVAL_SEC = 30.0;
+
+    if (ImGui::GetTime() - last_autosave_time >= AUTOSAVE_INTERVAL_SEC) {
+        size_t cur_hash = compute_sheet_hash(sheet);
+        if (cur_hash != last_autosave_hash) {
+            perform_save(false);
+            last_autosave_hash = cur_hash;
+        }
+        last_autosave_time = ImGui::GetTime();
+    }
+
     ImGui::SameLine();
     if (ImGui::Button("Save", ImVec2(55, 0))) {
-        bool ok = sheet.save_to_file("autosave.cel");
-        save_baked_cel(sheet, "autosave.cel");
-        state.status_msg = ok ? "Saved autosave.cel" : "Failed to save autosave.cel";
+        perform_save(true);
+        last_autosave_hash = compute_sheet_hash(sheet);
+        last_autosave_time = ImGui::GetTime();
     }
     ImGui::SameLine();
     if (ImGui::Button("CSV", ImVec2(55, 0))) {
-        state.status_msg = sheet.export_csv("export.csv") ? "Exported export.csv" : "CSV export failed";
+        state.status_msg = sheet.export_csv("export.csv") ? "Exported export.csv!" : "ERROR: CSV export failed!";
     }
     ImGui::SameLine();
     if (ImGui::Button("JSON", ImVec2(55, 0))) {
-        state.status_msg = sheet.export_json("export.json") ? "Exported export.json" : "JSON export failed";
+        state.status_msg = sheet.export_json("export.json") ? "Exported export.json!" : "ERROR: JSON export failed!";
     }
 
     ImGui::Separator();
@@ -540,6 +564,32 @@ void render_workspace_ui(EditorState& state, Sheet& sheet, MacroRecorder& record
     } else {
         ImGui::TextDisabled("Status: %s  |  Cell %s | View @%s | Tips: Arrows/Wheel navigate, Drag/Shift+Click range, Ctrl+Z/Y undo/redo",
                             state.status_msg.c_str(), active_label.c_str(),
+                            (col_to_name(state.view_c0) + std::to_string(state.view_r0 + 1)).c_str());
+    }
+
+    // Highlighted Status Message
+    bool is_err = state.status_msg.rfind("ERROR", 0) == 0;
+    ImVec4 status_col = is_err ? ImVec4(1.0f, 0.35f, 0.35f, 1.0f) : ImVec4(0.35f, 0.90f, 0.45f, 1.0f);
+    ImGui::TextColored(status_col, "Status: %s", state.status_msg.empty() ? "Ready" : state.status_msg.c_str());
+    ImGui::SameLine();
+
+    if (state.prof_mode != ProfileMode::Off) {
+        if (state.baked_info.has_cycles) {
+            ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f),
+                " | Cell %s | View @%s | Graf: %zu celule active | Nivel max: %u [CICLU DETECTAT!]",
+                active_label.c_str(),
+                (col_to_name(state.view_c0) + std::to_string(state.view_r0 + 1)).c_str(),
+                state.baked_info.ordered_cells.size(), state.baked_info.max_depth);
+        } else {
+            ImGui::TextDisabled(
+                " | Cell %s | View @%s | Graf: %zu celule active | Nivel max: %u",
+                active_label.c_str(),
+                (col_to_name(state.view_c0) + std::to_string(state.view_r0 + 1)).c_str(),
+                state.baked_info.ordered_cells.size(), state.baked_info.max_depth);
+        }
+    } else {
+        ImGui::TextDisabled(" | Cell %s | View @%s | Tips: Arrows/Wheel navigate, Drag/Shift+Click range, Ctrl+Z/Y undo/redo",
+                            active_label.c_str(),
                             (col_to_name(state.view_c0) + std::to_string(state.view_r0 + 1)).c_str());
     }
 

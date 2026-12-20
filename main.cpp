@@ -1,5 +1,8 @@
 #include <windows.h>
 #include <gl/GL.h>
+#include <csignal>
+#include <cstdlib>
+#include <exception>
 
 #include "imgui.h"
 #include "imgui_impl_opengl2.h"
@@ -13,6 +16,42 @@
 #include "regression.hpp"
 #include "sheet.hpp"
 #include "win32_gl.hpp"
+
+static Sheet* g_emergency_sheet = nullptr;
+
+static void emergency_save() {
+    if (g_emergency_sheet) {
+        Sheet* target = g_emergency_sheet;
+        g_emergency_sheet = nullptr; // Prevent double save
+        target->save_to_file("autosave.cel");
+        save_baked_cel(*target, "autosave.cel");
+    }
+}
+
+static BOOL WINAPI console_ctrl_handler(DWORD ctrl_type) {
+    switch (ctrl_type) {
+        case CTRL_C_EVENT:
+        case CTRL_BREAK_EVENT:
+        case CTRL_CLOSE_EVENT:
+        case CTRL_LOGOFF_EVENT:
+        case CTRL_SHUTDOWN_EVENT:
+            emergency_save();
+            return FALSE; // Allow default OS termination after saving
+        default:
+            return FALSE;
+    }
+}
+
+static LONG WINAPI seh_crash_handler(EXCEPTION_POINTERS*) {
+    emergency_save();
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static void signal_handler(int sig) {
+    emergency_save();
+    std::signal(sig, SIG_DFL);
+    std::raise(sig);
+}
 
 int main() {
     WNDCLASSEXW wc = { sizeof(wc), CS_OWNDC, WndProc, 0L, 0L, GetModuleHandle(nullptr),
@@ -47,6 +86,16 @@ int main() {
         loaded = load_baked_cel(sheet, "autosave.cel");
     }
 
+    // Register all exit / crash / forced-close hooks
+    g_emergency_sheet = &sheet;
+    std::atexit(emergency_save);
+    std::set_terminate([]() { emergency_save(); std::abort(); });
+    ::SetConsoleCtrlHandler(console_ctrl_handler, TRUE);
+    ::SetUnhandledExceptionFilter(seh_crash_handler);
+    std::signal(SIGINT, signal_handler);
+    std::signal(SIGTERM, signal_handler);
+    std::signal(SIGABRT, signal_handler);
+
     MacroRecorder recorder;
     sheet.recorder = &recorder;
 
@@ -57,12 +106,14 @@ int main() {
     EditorState state;
     state.macro_names = macros.get_names();
 
+    /*
     if (!loaded && sheet.cells.empty()) {
         sheet.set("A:1"_c, "10");
         sheet.set("A:2"_c, "25");
         sheet.set("A:3"_c, "40");
         sheet.set("A:4"_c, "=SUM(A1:A3)");
     }
+    */
 
     bool done = false;
     while (!done) {
@@ -89,6 +140,18 @@ int main() {
         ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
         ::SwapBuffers(g_MainWindow.hDC);
     }
+
+    ImGui_ImplOpenGL2_Shutdown();
+    ImGui_ImplWin32_Shutdown();
+    ImGui::DestroyContext();
+    wglMakeCurrent(nullptr, nullptr);
+    wglDeleteContext(g_hRC);
+    ::ReleaseDC(hwnd, g_MainWindow.hDC);
+    ::DestroyWindow(hwnd);
+    ::UnregisterClassW(wc.lpszClassName, wc.hInstance);
+
+    // Normal exit save right after the main loop finishes
+    emergency_save();
 
     ImGui_ImplOpenGL2_Shutdown();
     ImGui_ImplWin32_Shutdown();

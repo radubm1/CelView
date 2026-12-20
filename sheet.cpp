@@ -2,6 +2,7 @@
 #include "macros.hpp"
 #include "regex_lowering.hpp"
 
+#include <filesystem>
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -546,21 +547,34 @@ CellValue Sheet::eval_formula(CellCoord owner, const std::string& expr) {
 }
 
 bool Sheet::save_to_file(const std::string& filepath) const {
-    std::ofstream out(filepath, std::ios::binary);
-    if (!out.is_open()) return false;
+    std::string tmp_path = filepath + ".tmp";
+    {
+        std::ofstream out(tmp_path, std::ios::binary | std::ios::trunc);
+        if (!out.is_open()) return false;
 
-    out << "CELVIEW_SHEET 1\n";
-    for (const auto& [coord, data] : cells) {
-        if (data.raw.empty()) continue;
+        out << "CELVIEW_SHEET 1\n";
+        for (const auto& [coord, data] : cells) {
+            if (data.raw.empty()) continue;
 
-        uint32_t r = static_cast<uint32_t>(coord >> 32);
-        uint32_t c = static_cast<uint32_t>(coord & 0xFFFFFFFFULL);
+            uint32_t r = static_cast<uint32_t>(coord >> 32);
+            uint32_t c = static_cast<uint32_t>(coord & 0xFFFFFFFFULL);
 
-        out << r << ' ' << c << ' ' << data.raw.size() << '\n';
-        out.write(data.raw.data(), static_cast<std::streamsize>(data.raw.size()));
-        out.put('\n');
+            out << r << ' ' << c << ' ' << data.raw.size() << '\n';
+            out.write(data.raw.data(), static_cast<std::streamsize>(data.raw.size()));
+            out.put('\n');
+        }
+        out.flush();
+        if (!out.good()) return false;
     }
-    return true;
+
+    std::error_code ec;
+    std::filesystem::rename(tmp_path, filepath, ec);
+    if (ec) {
+        std::filesystem::remove(filepath, ec);
+        ec.clear();
+        std::filesystem::rename(tmp_path, filepath, ec);
+    }
+    return !ec;
 }
 
 bool Sheet::load_from_file(const std::string& filepath) {

@@ -77,6 +77,10 @@ static std::optional<ParsedAggMacro> try_parse_dsl_agg(const std::string& raw_in
 }
 
 void MacroRecorder::export_tmp_cpp(const std::string& macro_name) const {
+#ifdef NDEBUG
+    (void)macro_name;
+        return;
+#else
     std::ofstream out("recorded_macros.hpp", std::ios::app);
     if (!out) return;
     std::string safe = sanitize_macro_name(macro_name);
@@ -109,6 +113,7 @@ void MacroRecorder::export_tmp_cpp(const std::string& macro_name) const {
         }
     }
     out << "});\n\n";
+#endif
 }
 
 bool append_macro_to_file(const std::string& filepath, const std::string& name,
@@ -203,9 +208,9 @@ static bool ensure_macro_header(const std::string& filepath) {
 }
 
 void register_user_macros(MacroBook<Sheet>& macros) {
-    #if __has_include("recorded_macros.hpp")
-        #include "recorded_macros.hpp"
-    #endif
+#if !defined(NDEBUG) && __has_include("recorded_macros.hpp")
+    #include "recorded_macros.hpp"
+#endif
 
     macros.add("tva", [](Sheet& s) {
         double total = from("A:1"_c >> "A:10"_c)
