@@ -1,11 +1,11 @@
 var searchData=
 [
-  ['realitate_0',['Mismatch documentație ↔ realitate',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md7',1,'']]],
-  ['recipe_20without_20touching_20the_20data_20from_20filter_20map_1',['2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
-  ['recommended_2',['CMake (recommended)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md27',1,'']]],
-  ['registration_20and_20invocation_20macrobook_3',['4. Runtime Registration and Invocation (&lt;span class=&quot;tt&quot;&gt;MacroBook&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md34',1,'']]],
-  ['remedieri_20aplicate_4',['2. Remedieri aplicate',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md10',1,'']]],
-  ['rescris_20semnificativ_5',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]],
-  ['rules_6',['Rules',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md2',1,'']]],
-  ['runtime_20registration_20and_20invocation_20macrobook_7',['4. Runtime Registration and Invocation (&lt;span class=&quot;tt&quot;&gt;MacroBook&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md34',1,'']]]
+  ['s_20a_20făcut_20posibile_20îmbunătățiri_20viitoare_0',['6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22',1,'']]],
+  ['semnificativ_1',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]],
+  ['sheet_20cpp_2',['Parser de formule (&lt;span class=&quot;tt&quot;&gt;sheet.cpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md11',1,'']]],
+  ['sheet_20cpp_20hpp_3',['Model de date (&lt;span class=&quot;tt&quot;&gt;sheet.cpp/.hpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md12',1,'']]],
+  ['shortcuts_4',['⌨️ Controls &amp;amp; Shortcuts',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md27',1,'']]],
+  ['source_5',['🛠 Building from Source',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md35',1,'']]],
+  ['structură_6',['Build &amp;amp; structură',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md15',1,'']]],
+  ['supported_20operators_20functions_7',['Supported Operators &amp;amp; Functions',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md30',1,'']]]
 ];

@@ -138,6 +138,7 @@ Files</h2></td></tr>
 <tr class="memitem:macros_2Ehpp" id="r_macros_2Ehpp"><td class="memItemLeft"><a href="macros_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="macros_8hpp.html">macros.hpp</a></td></tr>
 <tr class="memitem:main_2Ecpp" id="r_main_2Ecpp"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="main_8cpp.html">main.cpp</a></td></tr>
 <tr class="memitem:recorded_5Fmacros_2Ehpp" id="r_recorded_5Fmacros_2Ehpp"><td class="memItemLeft"><a href="recorded__macros_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="recorded__macros_8hpp.html">recorded_macros.hpp</a></td></tr>
+<tr class="memitem:regex_5Flowering_2Ehpp" id="r_regex_5Flowering_2Ehpp"><td class="memItemLeft"><a href="regex__lowering_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="regex__lowering_8hpp.html">regex_lowering.hpp</a></td></tr>
 <tr class="memitem:regression_2Ecpp" id="r_regression_2Ecpp"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="regression_8cpp.html">regression.cpp</a></td></tr>
 <tr class="memitem:regression_2Ehpp" id="r_regression_2Ehpp"><td class="memItemLeft"><a href="regression_8hpp_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight"><a class="el" href="regression_8hpp.html">regression.hpp</a></td></tr>
 <tr class="memitem:sheet_2Ecpp" id="r_sheet_2Ecpp"><td class="memItemLeft"><span class="icondoc"><div class="doc-icon"></div></span>&#160;</td><td class="memItemRight"><a class="el" href="sheet_8cpp.html">sheet.cpp</a></td></tr>
@@ -147,117 +148,133 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><img src="logo.jpg" alt="" class="inline"/></p>
-<p><b>CelView</b> is a modern, lightweight spreadsheet and data-grid application built to organize, calculate, and visualize tabular data effortlessly.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+CelView</h1>
+<p><b>A modern, lightweight C++ spreadsheet &amp; data-grid engine powered by a compile-time Template Metaprogramming (TMP) DSL, real-time dependency inference, and crash-safe autosaving.</b></p>
 <p><img src="CelView.png" alt="" class="inline"/></p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 ✨ Key Features</h2>
 <ul>
-<li><b>Fast Grid Engine:</b> Smooth scrolling and instant cell calculations.</li>
-<li><b>Unbounded Grid:</b> Navigate up to 1,000,000 rows × 16,384 columns with mouse-wheel or keyboard panning.</li>
-<li><b>Clean Interface:</b> Distraction-free workspace focused on data clarity.</li>
-<li><b>Flexible Export:</b> Native <span class="tt">.cel</span> format plus <span class="tt">export.csv</span> and <span class="tt">export.json</span> via one-click buttons.</li>
-<li><b>Real-Time Insights:</b> Built-in formulas, incremental recalculation, and instant visual summaries.</li>
-<li><b>Undo / Redo:</b> Full edit history (Ctrl+Z / Ctrl+Y), including multi-cell operations and macros.</li>
-<li><b>Persistent Macros:</b> Record actions once, replay them forever — saved to <span class="tt">user_macros.celmac</span> and reloaded at startup.</li>
+<li><b>High-Speed Sparse Grid Engine:</b> Smooth viewport panning and instant incremental recalculation across up to <b>1,000,000 rows × 16,384 columns</b> (<span class="tt">A</span> to <span class="tt">XFD</span>).</li>
+<li><b>Smart Dependency &amp; Inference Graph:</b> Tracks formula dependencies (<span class="tt">formula_parents</span> / <span class="tt">formula_children</span>) and higher-order ancestors/descendants with real-time visual heatmaps (<b>Complexity</b>, <b>DAG Level</b>, <b>Spatial Distance</b>) and directional dependency arrows.</li>
+<li><b>Built-In Statistical Analysis:</b> Interactive <b>MSE Linear Regression</b> plotter (<span class="tt">Plot MSE</span>) for instant trendline calculation across any two columns.</li>
+<li><b>Crash-Safe Atomic Autosave:</b> Automatically saves work in the background every 30 seconds and intercepts normal exits, crashes, and termination signals using atomic <span class="tt">.tmp</span> file swaps so <span class="tt">autosave.cel</span> is never corrupted.</li>
+<li><b>Flexible Import / Export:</b> Native <span class="tt">.cel</span> format plus one-click export to <b><span class="tt">export.csv</span></b> and <b><span class="tt">export.json</span></b>.</li>
+<li><b>Full Undo / Redo History:</b> Multi-step undo/redo stack (<span class="tt">Ctrl+Z</span> / <span class="tt">Ctrl+Y</span>) supporting single-cell edits, range operations, clipboard actions, and macro executions.</li>
+<li><b>Hybrid Macro System:</b> Record actions visually into <span class="tt">user_macros.celmac</span> at runtime, or author zero-overhead C++ compile-time macros using the <b>TMP DSL</b> (with automatic Debug-only <span class="tt">.hpp</span> code generation).</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-⌨️ Controls</h2>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
+⌨️ Controls &amp; Shortcuts</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Action  </th><th class="markdownTableHeadNone">Shortcut  </th></tr>
+<th class="markdownTableHeadNone">Action  </th><th class="markdownTableHeadNone">Shortcut / Input  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Move cell  </td><td class="markdownTableBodyNone">Arrow keys / PageUp / PageDown / Ctrl+Home  </td></tr>
+<td class="markdownTableBodyNone">Navigate Cells  </td><td class="markdownTableBodyNone"><span class="tt">Arrow Keys</span> / <span class="tt">PageUp</span> / <span class="tt">PageDown</span> / <span class="tt">Ctrl + Home</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Extend selection  </td><td class="markdownTableBodyNone">Shift + arrows / Shift + click  </td></tr>
+<td class="markdownTableBodyNone">Extend Selection  </td><td class="markdownTableBodyNone"><span class="tt">Shift + Arrows</span> / <span class="tt">Shift + Click</span> / Click &amp; Drag  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Edit cell  </td><td class="markdownTableBodyNone">Double-click, F2, Enter, or just start typing  </td></tr>
+<td class="markdownTableBodyNone">Edit <a class="el" href="struct_cell.html">Cell</a>  </td><td class="markdownTableBodyNone"><span class="tt">Double-Click</span>, <span class="tt">F2</span>, <span class="tt">Enter</span>, or start typing directly  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Copy / Cut / Paste  </td><td class="markdownTableBodyNone">Ctrl+C / Ctrl+X / Ctrl+V (TSV-compatible with Excel)  </td></tr>
+<td class="markdownTableBodyNone">Copy / Cut / Paste  </td><td class="markdownTableBodyNone"><span class="tt">Ctrl + C</span> / <span class="tt">Ctrl + X</span> / <span class="tt">Ctrl + V</span> <em>(Excel/TSV compatible)</em>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Clear selection  </td><td class="markdownTableBodyNone">Del / Backspace  </td></tr>
+<td class="markdownTableBodyNone">Clear Selection  </td><td class="markdownTableBodyNone"><span class="tt">Delete</span> / <span class="tt">Backspace</span>  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Undo / Redo  </td><td class="markdownTableBodyNone">Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z)  </td></tr>
+<td class="markdownTableBodyNone">Undo / Redo  </td><td class="markdownTableBodyNone"><span class="tt">Ctrl + Z</span> / <span class="tt">Ctrl + Y</span> <em>(or <span class="tt">Ctrl + Shift + Z</span>)</em>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Pan viewport  </td><td class="markdownTableBodyNone">Mouse wheel (vertical) / Shift+wheel or horizontal wheel (columns)  </td></tr>
+<td class="markdownTableBodyNone">Pan Viewport  </td><td class="markdownTableBodyNone"><span class="tt">Mouse Wheel</span> (vertical) / <span class="tt">Shift + Wheel</span> or Horizontal Wheel (columns)  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
-🧮 Formulas</h2>
-<p>Cells starting with <span class="tt">=</span> are evaluated with a dependency graph — editing a cell instantly recalculates everything that depends on it. Cycles are detected and reported as <span class="tt">#CYCLE!</span>.</p>
-<p>Supported: <span class="tt">+ - * /</span>, parentheses, unary <span class="tt">+</span>/<span class="tt">-</span>, cell refs (<span class="tt">A1</span>), ranges (<span class="tt">A1:B2</span>), and functions <span class="tt">SUM</span>, <span class="tt">AVERAGE</span>, <span class="tt">MIN</span>, <span class="tt">MAX</span>, <span class="tt">COUNT</span> with multiple arguments and nesting:</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+🧮 Formulas &amp; Functions</h2>
+<p>Cells starting with <span class="tt">=</span> are parsed into an AST and evaluated through a directed acyclic graph (DAG). Editing any cell immediately recalculates only its downstream dependents. Circular references are automatically detected and flagged as <b><span class="tt">#CYCLE!</span></b>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+Supported Operators &amp; Functions</h3>
+<ul>
+<li><b>Arithmetic:</b> <span class="tt">+</span>, <span class="tt">-</span>, <span class="tt">*</span>, <span class="tt">/</span>, unary <span class="tt">+</span>/<span class="tt">-</span>, and nested parentheses <span class="tt">(...)</span></li>
+<li><b>References:</b> Single cells (<span class="tt">A1</span>) and 2D ranges (<span class="tt">A1:B10</span>)</li>
+<li><b>Math &amp; Aggregation:</b> <span class="tt">SUM(...)</span>, <span class="tt">AVERAGE(...)</span>, <span class="tt">MIN(...)</span>, <span class="tt">MAX(...)</span>, <span class="tt">COUNT(...)</span>, <span class="tt">EXP(...)</span></li>
+<li><b>Regex Lowering:</b> <span class="tt">=REGEXEXTRACT(ref, "pattern")</span> and <span class="tt">=REGEXREPLACE(ref, "pattern", "replacement")</span></li>
+</ul>
 <div class="fragment"><div class="line">=SUM(A1:A10, B1, MAX(C1:C5))</div>
-<div class="line">=-(A1+B2)*1.19</div>
-<div class="line">=SUM(SUM(A1:A3), 10)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
-🛠 Build</h2>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
-CMake (recommended)</h3>
-<div class="fragment"><div class="line">cmake -B build</div>
-<div class="line">cmake --build build --config Release</div>
-<div class="line">./build/Release/celview.exe</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
-Code::Blocks</h3>
-<p>Open <span class="tt">WS.cbp</span> (MinGW gcc) and build. Third-party ImGui sources live in <span class="tt">third_party/imgui/</span>.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
-Tests</h3>
-<div class="fragment"><div class="line">cmake -B build &amp;&amp; cmake --build build --target celview_tests</div>
-<div class="line">ctest --test-dir build</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
-📜 The TMP DSL</h2>
-<p>The following code snippet works by combining compile-time evaluation (for addresses and operation composition) with runtime polymorphism (for storing and invoking functions by name).</p>
-<div class="fragment"><div class="line"><span class="comment">// Defining a macro at compile time and registering it:</span></div>
-<div class="line"><a class="code hl_class" href="class_macro_book.html">MacroBook&lt;MySheet&gt;</a> macros;</div>
+<div class="line">=-(A1 + B2) * 1.19</div>
+<div class="line">=AVERAGE(SUM(A1:A3), EXP(B1))</div>
+<div class="line">=REGEXEXTRACT(A1, &quot;[0-9]+&quot;)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+📜 The Compile-Time TMP DSL</h2>
+<p>CelView pairs <b>C++ Template Metaprogramming</b> (resolving cell addresses, ranges, and lazy filter/map pipelines at compile time) with <b>runtime type erasure</b> (<span class="tt"><a class="el" href="class_macro_book.html">MacroBook</a></span>) so macros can be triggered dynamically from the UI.</p>
+<div class="fragment"><div class="line"><a class="code hl_class" href="class_macro_book.html">MacroBook&lt;Sheet&gt;</a> macros;</div>
 <div class="line"> </div>
-<div class="line">macros.<a class="code hl_function" href="class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722">add</a>(<span class="stringliteral">&quot;apply_vat_and_filter&quot;</span>, [](MySheet&amp; sheet) {</div>
+<div class="line"><span class="comment">// Define a compile-time pipeline and register it by name:</span></div>
+<div class="line">macros.<a class="code hl_function" href="class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722">add</a>(<span class="stringliteral">&quot;apply_vat_and_filter&quot;</span>, [](<a class="code hl_class" href="class_sheet.html">Sheet</a>&amp; sheet) {</div>
 <div class="line">    <a class="code hl_function" href="dsl_8hpp.html#abf37473fd3da56548d5a49d16352c694">from</a>(<span class="stringliteral">&quot;A:1&quot;</span>_c &gt;&gt; <span class="stringliteral">&quot;B:10&quot;</span>_c)</div>
-<div class="line">        .filter([](<span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> v &gt; 100.0; }) <span class="comment">// Keeps values &gt; 100</span></div>
-<div class="line">        .map([](<span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> v * 1.19; })     <span class="comment">// Adds 19% VAT</span></div>
-<div class="line">        .into(sheet, <span class="stringliteral">&quot;D:1&quot;</span>_c);                      <span class="comment">// Writes the result starting at D1</span></div>
+<div class="line">        .filter([](<span class="keywordtype">double</span> v) { <span class="keywordflow">return</span> v &gt; 100.0; }) <span class="comment">// Keep values &gt; 100</span></div>
+<div class="line">        .map([](<span class="keywordtype">double</span> v)    { <span class="keywordflow">return</span> v * 1.19; }) <span class="comment">// Apply 19% VAT</span></div>
+<div class="line">        .into(sheet, <span class="stringliteral">&quot;D:1&quot;</span>_c);                     <span class="comment">// Write compactly starting at D1</span></div>
 <div class="line">});</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">// Runtime execution:</span></div>
+<div class="line"><span class="comment">// Invoke at runtime:</span></div>
 <div class="line">macros.<a class="code hl_function" href="class_macro_book.html#a80441477fa865fb78f95588f5d6952f9">exec</a>(<span class="stringliteral">&quot;apply_vat_and_filter&quot;</span>, my_sheet);</div>
 <div class="ttc" id="aclass_macro_book_html"><div class="ttname"><a href="class_macro_book.html">MacroBook</a></div><div class="ttdef"><b>Definition</b> dsl.hpp:177</div></div>
 <div class="ttc" id="aclass_macro_book_html_a80441477fa865fb78f95588f5d6952f9"><div class="ttname"><a href="class_macro_book.html#a80441477fa865fb78f95588f5d6952f9">MacroBook::exec</a></div><div class="ttdeci">bool exec(const std::string &amp;name, Sheet &amp;s) const</div><div class="ttdef"><b>Definition</b> dsl.hpp:188</div></div>
 <div class="ttc" id="aclass_macro_book_html_aecd3a8623c74e1f2d2fd0760b11cf722"><div class="ttname"><a href="class_macro_book.html#aecd3a8623c74e1f2d2fd0760b11cf722">MacroBook::add</a></div><div class="ttdeci">void add(const std::string &amp;name, std::function&lt; void(Sheet &amp;)&gt; fn)</div><div class="ttdef"><b>Definition</b> dsl.hpp:180</div></div>
+<div class="ttc" id="aclass_sheet_html"><div class="ttname"><a href="class_sheet.html">Sheet</a></div><div class="ttdef"><b>Definition</b> sheet.hpp:35</div></div>
 <div class="ttc" id="adsl_8hpp_html_abf37473fd3da56548d5a49d16352c694"><div class="ttname"><a href="dsl_8hpp.html#abf37473fd3da56548d5a49d16352c694">from</a></div><div class="ttdeci">constexpr auto from(Range&lt; C1, R1, C2, R2 &gt; r)</div><div class="ttdef"><b>Definition</b> dsl.hpp:169</div></div>
-</div><!-- fragment --><p>Here is a step-by-step breakdown of what happens behind the scenes, from compilation to execution:</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
-1. Compile-Time Address Translation (<span class="tt">"A:1"_c &gt;&gt; "B:10"_c</span>)</h3>
-<ul>
-<li><b><span class="tt">"A:1"_c</span> and <span class="tt">"B:10"_c</span>:</b> When the compiler sees the <span class="tt">_c</span> suffix, it invokes the literal operator <span class="tt">operator""_c()</span>. The <span class="tt"><a class="el" href="dsl_8hpp.html#a4379115c373d7e2e3024a32e181bd9c2">parse_chars</a></span> function runs at compile time, converting the string into zero-indexed numeric coordinates: <span class="tt"><a class="el" href="struct_cell.html">Cell</a>&lt;0, 0&gt;</span> and <span class="tt"><a class="el" href="struct_cell.html">Cell</a>&lt;1, 9&gt;</span>.</li>
-<li><b>The <span class="tt">&gt;&gt;</span> Operator:</b> Combines the two cells into a single type: <span class="tt"><a class="el" href="struct_range.html">Range</a>&lt;0, 0, 1, 9&gt;</span>. These numbers become part of the expression's data type, meaning they take up zero runtime memory and require no parsing when the program runs.</li>
-</ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
-2. Building the "Recipe" Without Touching the Data (<span class="tt">from(...).filter(...).map(...)</span>)</h3>
-<p>This chain uses a pattern called <b>Lazy Evaluation</b>. None of these methods read from the sheet yet; they simply build a complex object that stores the steps to be executed:</p><ol type="1">
-<li><span class="tt">from(...)</span> creates an initial <span class="tt"><a class="el" href="struct_query.html">Query</a></span> object with a pass-through filter (<span class="tt">true</span>) and an identity transformation (<span class="tt">v</span>).</li>
-<li><span class="tt">.filter(...)</span> creates a new <span class="tt"><a class="el" href="struct_query.html">Query</a></span> object that wraps the old filter together with the new condition (<span class="tt">v &gt; 100.0</span>).</li>
-<li><span class="tt">.map(...)</span> creates another <span class="tt"><a class="el" href="struct_query.html">Query</a></span> object that layers the multiplication by <span class="tt">1.19</span> on top of the previous steps.</li>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+How It Works Under the Hood</h3>
+<ol type="1">
+<li><b>Compile-Time Address Parsing (<span class="tt">"A:1"_c &gt;&gt; "B:10"_c</span>):</b> The user-defined literal <span class="tt">operator""_c()</span> parses cell coordinates at compile time into zero-indexed types (<span class="tt"><a class="el" href="struct_cell.html">Cell</a>&lt;0, 0&gt;</span> and <span class="tt"><a class="el" href="struct_cell.html">Cell</a>&lt;1, 9&gt;</span>), which <span class="tt">operator&gt;&gt;</span> combines into <span class="tt"><a class="el" href="struct_range.html">Range</a>&lt;0, 0, 1, 9&gt;</span>—incurring <b>zero runtime parsing overhead</b>.</li>
+<li><b>Lazy Pipeline Composition (<span class="tt">from(...).filter(...).map(...)</span>):</b> Each chained call wraps the previous predicate and transformation into a nested <span class="tt"><a class="el" href="struct_query.html">Query</a></span> type without touching cell data.</li>
+<li><b>Fused Loop Execution (<span class="tt">.into(sheet, "D:1"_c)</span>):</b> Knowing the exact loop bounds at compile time allows the compiler to inline and unroll the entire lambda chain into a single tight loop, skipping filtered rows without leaving gaps in the destination range.</li>
+<li><b>Runtime Dispatch (<span class="tt"><a class="el" href="class_macro_book.html">MacroBook</a></span>):</b> <span class="tt">macros.add(...)</span> type-erases the compiled lambda into <span class="tt">std::function&lt;void(<a class="el" href="class_sheet.html">Sheet</a>&amp;)&gt;</span> inside an <span class="tt">std::unordered_map</span> for instant lookup from the toolbar dropdown.</li>
 </ol>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
-3. Actual Execution (<span class="tt">.into(sheet, "D:1"_c)</span>)</h3>
-<p>Only when <span class="tt">.into()</span> is called does the program begin iterating through the cells:</p><ul>
-<li>The compiler knows the exact bounds of the <span class="tt">for</span> loops (columns <span class="tt">0..1</span>, rows <span class="tt">0..9</span>), allowing it to heavily optimize the code (via loop unrolling and inlining), collapsing the entire chain of lambda functions into a single, high-speed loop.</li>
-<li>For each cell, it checks the condition (<span class="tt">val &gt; 100.0</span>). If true, it applies the formula (<span class="tt">val * 1.19</span>) and writes the result to the sheet starting at <span class="tt">D:1</span> (<span class="tt"><a class="el" href="struct_cell.html">Cell</a>&lt;3, 0&gt;</span>).</li>
-<li>If no value greater than <span class="tt">100</span> is found on a given row, the write cursor does not advance to the next row, preventing blank rows in the destination.</li>
-</ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
-4. Runtime Registration and Invocation (<span class="tt">MacroBook</span>)</h3>
-<ul>
-<li><b><span class="tt">macros.add(...)</span>:</b> The entire <span class="tt">[](MySheet&amp; sheet) { ... }</span> block is a lambda function. <span class="tt"><a class="el" href="class_macro_book.html">MacroBook</a></span> converts it into a <span class="tt">std::function&lt;void(MySheet&amp;)&gt;</span> (a process known as <em>type erasure</em>) and stores it in a <span class="tt">std::unordered_map</span> under the key <span class="tt">"apply_vat_and_filter"</span>.</li>
-<li><b><span class="tt">macros.exec(...)</span>:</b> At runtime, when the user (or another module) requests to execute the macro by its string name, <span class="tt"><a class="el" href="class_macro_book.html">MacroBook</a></span> looks up the key in the map and invokes the previously compiled, optimized function.</li>
-</ul>
+<hr  />
 <h2 class="doxsection"><a class="anchor" id="autotoc_md35"></a>
-📁 Project Layout</h2>
-<div class="fragment"><div class="line">main.cpp            GUI shell (ImGui + Win32/OpenGL2), input, undo/redo</div>
-<div class="line">sheet.cpp/hpp       Cell store, formula parser, dependency graph, .cel/CSV/JSON I/O</div>
-<div class="line">dsl.hpp             Compile-time Cell/Range DSL + MacroBook registry</div>
-<div class="line">macros.cpp/hpp      Built-in macros, action recorder, runtime macro persistence</div>
-<div class="line">regression.cpp/hpp  Linear regression (MSE) analysis window</div>
-<div class="line">win32_gl.cpp/hpp    Win32 window + WGL/GL context setup</div>
-<div class="line">third_party/imgui/  Dear ImGui (vendored)</div>
-<div class="line">tests/              Headless unit tests (parser, deps, serialization)</div>
-</div><!-- fragment --> </div></div><!-- contents -->
+🛠 Building from Source</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+Option 1: CMake (Recommended)</h3>
+<div class="fragment"><div class="line">cmake -B build</div>
+<div class="line">cmake --build build --config Release</div>
+<div class="line">./build/Release/WS.exe</div>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md37"></a>
+Option 2: Code::Blocks (MinGW-w64)</h3>
+<ol type="1">
+<li>Open <span class="tt">WS.cbp</span> in <b>Code::Blocks</b>.</li>
+<li>Select the <b>Release</b> target.</li>
+<li>Ensure static linking flags (<span class="tt">-static</span>, <span class="tt">-static-libgcc</span>, <span class="tt">-static-libstdc++</span>) are set under <em>Project → Build options → Linker settings</em> to produce a standalone portable <span class="tt">.exe</span>.</li>
+<li>Press <span class="tt">Ctrl + F11</span> (<b>Build → Rebuild</b>).</li>
+</ol>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
+Running Unit Tests</h3>
+<div class="fragment"><div class="line">cmake -B build &amp;&amp; cmake --build build --target celview_tests</div>
+<div class="line">ctest --test-dir build --output-on-failure</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
+📁 Project Architecture</h2>
+<div class="fragment"><div class="line">├── main.cpp                # Win32 + OpenGL2 window setup, main loop, crash/exit autosave hooks</div>
+<div class="line">├── gui_renderer.cpp/hpp    # Dear ImGui workspace, grid viewport, inference overlay, periodic autosave</div>
+<div class="line">├── editor_state.cpp/hpp    # Selection state, clipboard (TSV), undo/redo history, profiling modes</div>
+<div class="line">├── sheet.cpp/hpp           # Sparse cell storage, formula parser, DAG evaluator, atomic .cel/CSV/JSON I/O</div>
+<div class="line">├── dsl.hpp                 # Compile-time Cell/Range TMP DSL &amp; MacroBook registry</div>
+<div class="line">├── macros.cpp/hpp          # Built-in macros, action recorder, runtime (.celmac) &amp; Debug TMP (.hpp) export</div>
+<div class="line">├── inference_graph.cpp/hpp # Formula dependency &amp; higher-order ancestor/descendant inference engine</div>
+<div class="line">├── bake.cpp/hpp            # AST complexity, DAG depth, and spatial cost profiler</div>
+<div class="line">├── regression.cpp/hpp      # Mean Squared Error (MSE) linear regression solver &amp; plot window</div>
+<div class="line">├── regex_lowering.cpp/hpp  # REGEXEXTRACT / REGEXREPLACE formula lowering</div>
+<div class="line">├── win32_gl.cpp/hpp        # WGL context management &amp; Win32 message handling</div>
+<div class="line">├── third_party/imgui/      # Vendored Dear ImGui library</div>
+<div class="line">└── tests/                  # Headless unit tests (parser, dependency graph, serialization)</div>
+</div><!-- fragment --><hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
+📄 License</h2>
+<p>Distributed under the <b>GNU General Public License v3.0 (GPL-3.0)</b>. See <span class="tt">LICENSE</span> for more information.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+⚠️ Disclaimer &amp; Warranty</h2>
+<p><b>Use at your own risk.</b> This software is provided <b>"AS IS"</b>, without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages, data loss, or other liability arising from the use of this software. Always keep independent backups of important spreadsheets and data. </p>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

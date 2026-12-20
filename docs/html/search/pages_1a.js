@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['verificare_0',['4. Verificare',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md20',1,'']]],
-  ['viitoare_1',['6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22',1,'']]]
+  ['w64_0',['Option 2: Code::Blocks (MinGW-w64)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md37',1,'']]],
+  ['warranty_1',['⚠️ Disclaimer &amp;amp; Warranty',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md44',1,'']]],
+  ['works_20under_20the_20hood_2',['How It Works Under the Hood',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]]
 ];

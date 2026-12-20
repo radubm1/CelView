@@ -10,7 +10,8 @@ var searchData=
   ['redo_5fstack_7',['redo_stack',['../struct_editor_state.html#a9183965eeeb69fdcea922277be3492ab',1,'EditorState']]],
   ['reg_5fcol_5fx_8',['reg_col_x',['../struct_editor_state.html#ab051f6a21999296d1fc88d82166d0649',1,'EditorState']]],
   ['reg_5fcol_5fy_9',['reg_col_y',['../struct_editor_state.html#a1a38c8513bae6401da107184bc4653fe',1,'EditorState']]],
-  ['rng_10',['rng',['../struct_query.html#a0ddfb9a022594db979f695b49a6ce16c',1,'Query']]],
-  ['row_11',['row',['../struct_cell.html#ad0b524662092cc13306d369e06f869c6',1,'Cell']]],
-  ['rows_12',['rows',['../struct_clipboard_data.html#a96d281864beb179d951f46109db64142',1,'ClipboardData']]]
+  ['replacement_10',['replacement',['../struct_regex_formula.html#ac1297b6727db4e8c63ba60c20b62b670',1,'RegexFormula']]],
+  ['rng_11',['rng',['../struct_query.html#a0ddfb9a022594db979f695b49a6ce16c',1,'Query']]],
+  ['row_12',['row',['../struct_cell.html#ad0b524662092cc13306d369e06f869c6',1,'Cell']]],
+  ['rows_13',['rows',['../struct_clipboard_data.html#a96d281864beb179d951f46109db64142',1,'ClipboardData']]]
 ];

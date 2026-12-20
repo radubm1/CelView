@@ -1,13 +1,8 @@
 var searchData=
 [
-  ['tests_0',['Tests',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md29',1,'']]],
-  ['the_20data_20from_20filter_20map_1',['2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
-  ['the_20recipe_20without_20touching_20the_20data_20from_20filter_20map_2',['2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
-  ['the_20tmp_20dsl_3',['📜 The TMP DSL',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md30',1,'']]],
-  ['time_20address_20translation_20a_3a1_20_5fc_20b_3a10_20_5fc_4',['1. Compile-Time Address Translation (&lt;span class=&quot;tt&quot;&gt;&quot;A:1&quot;_c &amp;gt;&amp;gt; &quot;B:10&quot;_c&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md31',1,'']]],
-  ['tmp_20dsl_5',['📜 The TMP DSL',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md30',1,'']]],
-  ['to_20celview_6',['Contributing to CelView',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html',1,'']]],
-  ['to_20contribute_7',['How to Contribute',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1',1,'']]],
-  ['touching_20the_20data_20from_20filter_20map_8',['2. Building the &quot;Recipe&quot; Without Touching the Data (&lt;span class=&quot;tt&quot;&gt;from(...).filter(...).map(...)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
-  ['translation_20a_3a1_20_5fc_20b_3a10_20_5fc_9',['1. Compile-Time Address Translation (&lt;span class=&quot;tt&quot;&gt;&quot;A:1&quot;_c &amp;gt;&amp;gt; &quot;B:10&quot;_c&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md31',1,'']]]
+  ['uiești_0',['5. Cum build-uiești',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md21',1,'']]],
+  ['under_20the_20hood_1',['How It Works Under the Hood',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]],
+  ['unit_20tests_2',['Running Unit Tests',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md38',1,'']]],
+  ['uri_20critice_3',['Bug-uri critice',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md6',1,'']]],
+  ['uri_20macros_20cpp_20hpp_20dsl_20hpp_4',['Macro-uri (&lt;span class=&quot;tt&quot;&gt;macros.cpp/.hpp&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;dsl.hpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md13',1,'']]]
 ];

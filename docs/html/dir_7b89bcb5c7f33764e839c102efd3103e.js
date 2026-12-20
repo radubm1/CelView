@@ -14,6 +14,7 @@ var dir_7b89bcb5c7f33764e839c102efd3103e =
     [ "macros.hpp", "macros_8hpp.html", "macros_8hpp" ],
     [ "main.cpp", "main_8cpp.html", "main_8cpp" ],
     [ "recorded_macros.hpp", "recorded__macros_8hpp.html", "recorded__macros_8hpp" ],
+    [ "regex_lowering.hpp", "regex__lowering_8hpp.html", "regex__lowering_8hpp" ],
     [ "regression.cpp", "regression_8cpp.html", "regression_8cpp" ],
     [ "regression.hpp", "regression_8hpp.html", "regression_8hpp" ],
     [ "sheet.cpp", "sheet_8cpp.html", "sheet_8cpp" ],

@@ -1,11 +1,20 @@
 var searchData=
 [
-  ['handle_5fkeyboard_5finput_0',['handle_keyboard_input',['../gui__renderer_8cpp.html#a2d74386c6bea4c8aeeebe81e348c1a70',1,'handle_keyboard_input(EditorState &amp;state, Sheet &amp;sheet, MacroRecorder &amp;recorder):&#160;gui_renderer.cpp'],['../gui__renderer_8hpp.html#a2d74386c6bea4c8aeeebe81e348c1a70',1,'handle_keyboard_input(EditorState &amp;state, Sheet &amp;sheet, MacroRecorder &amp;recorder):&#160;gui_renderer.cpp']]],
-  ['has_5fcycles_1',['has_cycles',['../struct_baked_sheet.html#a5acb5c555950a3fb2ce45c9456fce58d',1,'BakedSheet']]],
-  ['has_5finternal_2',['has_internal',['../struct_clipboard_data.html#a71e35e4c2640e7fcf65da81bfde26ae8',1,'ClipboardData']]],
-  ['hdc_3',['hDC',['../struct_w_g_l___window_data.html#a09f865b8a17e2e19154df6a4b47e325b',1,'WGL_WindowData']]],
-  ['heat_5fcolor_4',['heat_color',['../inference__graph_8cpp.html#aaa8576fee79fdbbfc279f850c4193793',1,'heat_color(float t, float alpha):&#160;inference_graph.cpp'],['../inference__graph_8hpp.html#a6d57584a2e6adcc1d44011032c848d9a',1,'heat_color(float t, float alpha=0.38f):&#160;inference_graph.cpp']]],
-  ['how_20to_20contribute_5',['How to Contribute',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1',1,'']]],
-  ['hpp_6',['hpp',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md13',1,'Macro-uri (&lt;span class=&quot;tt&quot;&gt;macros.cpp/.hpp&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;dsl.hpp&lt;/span&gt;)'],['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md12',1,'Model de date (&lt;span class=&quot;tt&quot;&gt;sheet.cpp/.hpp&lt;/span&gt;)']]],
-  ['hpp_20dsl_20hpp_7',['Macro-uri (&lt;span class=&quot;tt&quot;&gt;macros.cpp/.hpp&lt;/span&gt;, &lt;span class=&quot;tt&quot;&gt;dsl.hpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md13',1,'']]]
+  ['imgui_5fimplwin32_5fwndprochandler_0',['ImGui_ImplWin32_WndProcHandler',['../win32__gl_8cpp.html#a87a3f9652a75339308cf5fd5699ef1fd',1,'win32_gl.cpp']]],
+  ['improvements_2emd_1',['IMPROVEMENTS.md',['../_i_m_p_r_o_v_e_m_e_n_t_s_8md.html',1,'']]],
+  ['inf_5fgraph_2',['inf_graph',['../struct_editor_state.html#a29d96d172c8bd5671f3a5c327cd81758',1,'EditorState']]],
+  ['infer_5fhigher_5forder_5fancestors_3',['infer_higher_order_ancestors',['../inference__graph_8cpp.html#a15011532594c80bee302a750f814de49',1,'infer_higher_order_ancestors(const InferenceGraph &amp;g, CellCoord start_coord):&#160;inference_graph.cpp'],['../inference__graph_8hpp.html#a15011532594c80bee302a750f814de49',1,'infer_higher_order_ancestors(const InferenceGraph &amp;g, CellCoord start_coord):&#160;inference_graph.cpp']]],
+  ['infer_5fhigher_5forder_5fdescendants_4',['infer_higher_order_descendants',['../inference__graph_8cpp.html#a2a66ac4a923c11f691a569ecf73e9c5e',1,'infer_higher_order_descendants(const InferenceGraph &amp;g, CellCoord start_coord):&#160;inference_graph.cpp'],['../inference__graph_8hpp.html#a2a66ac4a923c11f691a569ecf73e9c5e',1,'infer_higher_order_descendants(const InferenceGraph &amp;g, CellCoord start_coord):&#160;inference_graph.cpp']]],
+  ['inference_5fgraph_2ecpp_5',['inference_graph.cpp',['../inference__graph_8cpp.html',1,'']]],
+  ['inference_5fgraph_2ehpp_6',['inference_graph.hpp',['../inference__graph_8hpp.html',1,'']]],
+  ['inferencegraph_7',['InferenceGraph',['../struct_inference_graph.html',1,'']]],
+  ['input_8',['input',['../struct_recorded_step.html#a30e98ca11aeba80af561325c4a9126d1',1,'RecordedStep']]],
+  ['intercept_9',['intercept',['../struct_regression_result.html#a73a4ee1d712f4487130dfb4359aafece',1,'RegressionResult']]],
+  ['into_10',['into',['../struct_query.html#a92d1ba673b57ad15a1c86bab726cc4ce',1,'Query']]],
+  ['is_5fcut_11',['is_cut',['../struct_clipboard_data.html#acbb2a8093df6615bbcf7c61b6b0bf954',1,'ClipboardData']]],
+  ['is_5fediting_5fcell_12',['is_editing_cell',['../struct_editor_state.html#a122ccf3ad78cef3f7f9a8f375e9829c8',1,'EditorState']]],
+  ['is_5fmouse_5fdragging_13',['is_mouse_dragging',['../struct_editor_state.html#ab26bd1d4e1b629b086e423a999279473',1,'EditorState']]],
+  ['is_5fpure_5ftext_5fvalue_14',['is_pure_text_value',['../inference__graph_8cpp.html#a82879c89d9ca721625b5c5b10ece646a',1,'is_pure_text_value(const CellValue &amp;v, std::string &amp;out_norm):&#160;inference_graph.cpp'],['../inference__graph_8hpp.html#a82879c89d9ca721625b5c5b10ece646a',1,'is_pure_text_value(const CellValue &amp;v, std::string &amp;out_norm):&#160;inference_graph.cpp']]],
+  ['is_5freplace_15',['is_replace',['../struct_regex_formula.html#a7c14134a5f898cbef52bfe735ad8e477',1,'RegexFormula']]],
+  ['it_20works_20under_20the_20hood_16',['How It Works Under the Hood',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]]
 ];

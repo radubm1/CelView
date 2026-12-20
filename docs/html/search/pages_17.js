@@ -1,9 +1,10 @@
 var searchData=
 [
-  ['s_20a_20făcut_20posibile_20îmbunătățiri_20viitoare_0',['6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22',1,'']]],
-  ['semnificativ_1',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]],
-  ['sheet_20cpp_2',['Parser de formule (&lt;span class=&quot;tt&quot;&gt;sheet.cpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md11',1,'']]],
-  ['sheet_20cpp_20hpp_3',['Model de date (&lt;span class=&quot;tt&quot;&gt;sheet.cpp/.hpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md12',1,'']]],
-  ['sheet_20d_3a1_20_5fc_4',['3. Actual Execution (&lt;span class=&quot;tt&quot;&gt;.into(sheet, &quot;D:1&quot;_c)&lt;/span&gt;)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]],
-  ['structură_5',['Build &amp;amp; structură',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md15',1,'']]]
+  ['tests_0',['Running Unit Tests',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md38',1,'']]],
+  ['the_20compile_20time_20tmp_20dsl_1',['📜 The Compile-Time TMP DSL',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
+  ['the_20hood_2',['How It Works Under the Hood',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md33',1,'']]],
+  ['time_20tmp_20dsl_3',['📜 The Compile-Time TMP DSL',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
+  ['tmp_20dsl_4',['📜 The Compile-Time TMP DSL',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md32',1,'']]],
+  ['to_20celview_5',['Contributing to CelView',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html',1,'']]],
+  ['to_20contribute_6',['How to Contribute',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md1',1,'']]]
 ];

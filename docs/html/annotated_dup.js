@@ -15,6 +15,7 @@ var annotated_dup =
     [ "Query", "struct_query.html", "struct_query" ],
     [ "Range", "struct_range.html", null ],
     [ "RecordedStep", "struct_recorded_step.html", "struct_recorded_step" ],
+    [ "RegexFormula", "struct_regex_formula.html", "struct_regex_formula" ],
     [ "RegressionResult", "struct_regression_result.html", "struct_regression_result" ],
     [ "Sheet", "class_sheet.html", "class_sheet" ],
     [ "UndoEntry", "struct_undo_entry.html", "struct_undo_entry" ],

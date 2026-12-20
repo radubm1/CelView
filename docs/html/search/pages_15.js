@@ -1,7 +1,9 @@
 var searchData=
 [
-  ['parser_20de_20formule_20sheet_20cpp_0',['Parser de formule (&lt;span class=&quot;tt&quot;&gt;sheet.cpp&lt;/span&gt;)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md11',1,'']]],
-  ['posibile_20îmbunătățiri_20viitoare_1',['6. Ce NU s-a făcut (posibile îmbunătățiri viitoare)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md22',1,'']]],
-  ['probleme_20găsite_20în_20codul_20original_2',['1. Probleme găsite în codul original',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md5',1,'']]],
-  ['project_20layout_3',['📁 Project Layout',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md35',1,'']]]
+  ['realitate_0',['Mismatch documentație ↔ realitate',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md7',1,'']]],
+  ['recommended_1',['Option 1: CMake (Recommended)',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md36',1,'']]],
+  ['remedieri_20aplicate_2',['2. Remedieri aplicate',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md10',1,'']]],
+  ['rescris_20semnificativ_3',['GUI (&lt;span class=&quot;tt&quot;&gt;main.cpp&lt;/span&gt; — rescris semnificativ)',['../md__d_1_2_interfete_2_w_s_2_i_m_p_r_o_v_e_m_e_n_t_s.html#autotoc_md14',1,'']]],
+  ['rules_4',['Rules',['../md__d_1_2_interfete_2_w_s_2_c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md2',1,'']]],
+  ['running_20unit_20tests_5',['Running Unit Tests',['../dir_7b89bcb5c7f33764e839c102efd3103e.html#autotoc_md38',1,'']]]
 ];
