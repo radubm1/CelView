@@ -283,6 +283,18 @@ double Sheet::Parser::parse_factor() {
     return 0.0;
 }
 
+// Găsește primul ':' la nivel de parantezare 0. Un ':' înăuntrul unor paranteze
+// (ex. argumentul "MAX(A1:A2)") nu marchează un range pentru funcția curentă.
+static size_t find_top_level_colon(const std::string& s) {
+    int depth = 0;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '(') ++depth;
+        else if (s[i] == ')') { if (depth > 0) --depth; }
+        else if (s[i] == ':' && depth == 0) return i;
+    }
+    return std::string::npos;
+}
+
 template <typename Fn>
 bool Sheet::Parser::eval_range(const std::string& arg, Fn&& callback) {
     if (arg.empty()) return false;
@@ -308,7 +320,7 @@ bool Sheet::Parser::eval_range(const std::string& arg, Fn&& callback) {
     if (depth != 0) return false;
 
     for (const std::string& tok : tokens) {
-        size_t colon = tok.find(':');
+        size_t colon = find_top_level_colon(tok);
         if (colon != std::string::npos) {
             uint32_t r1, c1, r2, c2;
             if (!parse_cell_ref(tok.substr(0, colon), r1, c1) ||
@@ -370,7 +382,11 @@ double Sheet::Parser::parse_func(std::string name) {
         {"AVERAGE", [this](const std::string& a) {
             double total = 0.0;
             size_t count = 0;
-            if (!eval_range(a, [&](double v) { total += v; ++count; }) || count == 0) err = true;
+            if (!eval_range(a, [&](double v) { total += v; ++count; }) || count == 0) {
+                err = true;
+                // Media unei mulțimi goale = div/0 (consistent cu testele și Excel)
+                if (err_msg == "#ERR!" || err_msg.empty()) err_msg = "#DIV/0!";
+            }
             return count > 0 ? total / count : 0.0;
         }},
         {"MIN", [this](const std::string& a) {
@@ -437,7 +453,7 @@ double Sheet::Parser::parse_func(std::string name) {
                     };
 
                     for (const std::string& tok : tokens) {
-                        size_t colon = tok.find(':');
+                        size_t colon = find_top_level_colon(tok);
                         if (colon != std::string::npos) {
                             uint32_t r1, c1, r2, c2;
                             if (!parse_cell_ref(tok.substr(0, colon), r1, c1) ||
