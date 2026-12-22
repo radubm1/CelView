@@ -38,42 +38,143 @@
 					<Add library="dwmapi" />
 				</Linker>
 			</Target>
+			<Target title="Tests">
+				<Option output="WS" prefix_auto="1" extension_auto="1" />
+				<Option type="1" />
+				<Option compiler="gcc-mingw64" />
+				<Compiler>
+					<Add directory="D:/Interfete/WS/" />
+					<Add directory="D:/Interfete/WS/third_party/imgui" />
+				</Compiler>
+				<Linker>
+					<Add library="opengl32" />
+					<Add library="gdi32" />
+					<Add library="dwmapi" />
+				</Linker>
+			</Target>
 		</Build>
-		<Unit filename="app_config.hpp" />
-		<Unit filename="bake.cpp" />
-		<Unit filename="bake.hpp" />
-		<Unit filename="dsl.hpp" />
-		<Unit filename="editor_state.cpp" />
-		<Unit filename="editor_state.hpp" />
-		<Unit filename="gui_renderer.cpp" />
-		<Unit filename="gui_renderer.hpp" />
-		<Unit filename="inference_graph.cpp" />
-		<Unit filename="inference_graph.hpp" />
+		<Unit filename="app_config.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="bake.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="bake.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="dsl.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="editor_state.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="editor_state.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="gui_renderer.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="gui_renderer.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="inference_graph.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="inference_graph.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Unit filename="macros.cpp" />
-		<Unit filename="macros.hpp" />
-		<Unit filename="main.cpp" />
-		<Unit filename="regex_lowering.hpp" />
+		<Unit filename="macros.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="main.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="regex_lowering.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Unit filename="regression.cpp" />
-		<Unit filename="regression.hpp" />
+		<Unit filename="regression.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Unit filename="sheet.cpp" />
-		<Unit filename="sheet.hpp" />
-		<Unit filename="third_party/imgui/imconfig.h" />
+		<Unit filename="sheet.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="tests/test_sheet.cpp">
+			<Option target="Tests" />
+		</Unit>
+		<Unit filename="third_party/imgui/imconfig.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Unit filename="third_party/imgui/imgui.cpp" />
-		<Unit filename="third_party/imgui/imgui.h" />
-		<Unit filename="third_party/imgui/imgui_demo.cpp" />
+		<Unit filename="third_party/imgui/imgui.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imgui_demo.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Unit filename="third_party/imgui/imgui_draw.cpp" />
-		<Unit filename="third_party/imgui/imgui_impl_opengl2.cpp" />
-		<Unit filename="third_party/imgui/imgui_impl_opengl2.h" />
-		<Unit filename="third_party/imgui/imgui_impl_win32.cpp" />
-		<Unit filename="third_party/imgui/imgui_impl_win32.h" />
-		<Unit filename="third_party/imgui/imgui_internal.h" />
+		<Unit filename="third_party/imgui/imgui_impl_opengl2.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imgui_impl_opengl2.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imgui_impl_win32.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imgui_impl_win32.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imgui_internal.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Unit filename="third_party/imgui/imgui_tables.cpp" />
 		<Unit filename="third_party/imgui/imgui_widgets.cpp" />
-		<Unit filename="third_party/imgui/imstb_rectpack.h" />
-		<Unit filename="third_party/imgui/imstb_textedit.h" />
-		<Unit filename="third_party/imgui/imstb_truetype.h" />
-		<Unit filename="win32_gl.cpp" />
-		<Unit filename="win32_gl.hpp" />
+		<Unit filename="third_party/imgui/imstb_rectpack.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imstb_textedit.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="third_party/imgui/imstb_truetype.h">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="win32_gl.cpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
+		<Unit filename="win32_gl.hpp">
+			<Option target="Debug" />
+			<Option target="Release" />
+		</Unit>
 		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

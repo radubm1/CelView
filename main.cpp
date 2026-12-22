@@ -53,6 +53,88 @@ static void signal_handler(int sig) {
     std::raise(sig);
 }
 
+#include <chrono>
+#include <vector>
+
+template <typename Func>
+double measure_ms(Func&& fn, int runs = 10) {
+    fn(); // warm-up
+    double total = 0.0;
+    for (int i = 0; i < runs; ++i) {
+        auto t0 = std::chrono::high_resolution_clock::now();
+        fn();
+        auto t1 = std::chrono::high_resolution_clock::now();
+        total += std::chrono::duration<double, std::milli>(t1 - t0).count();
+    }
+    return total / runs;
+}
+
+void run_benchmarks() {
+    std::printf("\n=== CELVIEW AUTOMATED BENCHMARKS (avg of 10 runs) ===\n");
+
+    // 1. Lant liniar adanc (10.000 celule: A1 -> A2 -> ... -> A10000)
+    {
+        const uint32_t N = 10000;
+        Sheet s;
+        double build_ms = measure_ms([&]() {
+            s = Sheet();
+            s.set_cell(0, 0, "1");
+            for (uint32_t r = 1; r < N; ++r) {
+                s.set_cell(r, 0, "=A" + std::to_string(r) + "+1");
+            }
+        });
+
+        double eval_ms = measure_ms([&]() {
+            s.set_cell(0, 0, "2"); // forteaza recalcularea lantului
+            volatile auto res = s.display_text(N - 1, 0);
+            (void)res;
+        });
+
+        const char* path = "bench_chain.cel";
+        double save_ms = measure_ms([&]() { s.save_to_file(path); });
+        double load_ms = measure_ms([&]() {
+            Sheet s_tmp;
+            s_tmp.load_from_file(path);
+        });
+        std::remove(path);
+
+        std::printf("[Chain N=%u] Build: %.2f ms | Recalc: %.2f ms | Save: %.2f ms | Load: %.2f ms\n",
+                    N, build_ms, eval_ms, save_ms, load_ms);
+    }
+
+    // 2. Agregare pe niveluri (10.000 intrari + 1.000 formule SUM)
+    {
+        const uint32_t N = 10000;
+        Sheet s;
+        s.set_cell(0, 0, "1");
+        for (uint32_t r = 0; r < N; ++r) {
+            s.set_cell(r, 0, std::to_string(r % 100));
+        }
+        for (uint32_t k = 0; k < 1000; ++k) {
+            uint32_t start = k * 10 + 1;
+            uint32_t end = start + 9;
+            s.set_cell(k, 1, "=SUM(A" + std::to_string(start) + ":A" + std::to_string(end) + ")");
+        }
+
+        double recalc_ms = measure_ms([&]() {
+            s.set_cell(0, 0, "99");
+            volatile auto res = s.display_text(0, 1);
+            (void)res;
+        });
+
+        const char* path = "bench_agg.cel";
+        double save_ms = measure_ms([&]() { s.save_to_file(path); });
+        double load_ms = measure_ms([&]() {
+            Sheet s_tmp;
+            s_tmp.load_from_file(path);
+        });
+        std::remove(path);
+
+        std::printf("[Aggregation 10k+1k] Recalc: %.2f ms | Save: %.2f ms | Load: %.2f ms\n",
+                    recalc_ms, save_ms, load_ms);
+    }
+}
+
 int main() {
     WNDCLASSEXW wc = { sizeof(wc), CS_OWNDC, WndProc, 0L, 0L, GetModuleHandle(nullptr),
                        nullptr, nullptr, nullptr, nullptr, L"CelViewClass", nullptr };
@@ -162,5 +244,6 @@ int main() {
     ::DestroyWindow(hwnd);
     ::UnregisterClassW(wc.lpszClassName, wc.hInstance);
 
+    run_benchmarks();
     return 0;
 }
