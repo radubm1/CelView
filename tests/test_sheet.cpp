@@ -1,10 +1,12 @@
 // Headless tests for the CelView formula parser, dependency graph,
 // formula-ref shifting and sheet serialization.
-// Build & run via CMake:  cmake -B build && cmake --build build && ctest --test-dir build
+// Build & run via CMake:  cmake -B build && cmake --build build && ctest --test-dir build -V
 
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <vector>
 #include "sheet.hpp"
 #include "macros.hpp"
 
@@ -24,6 +26,89 @@ static double num(Sheet& s, uint32_t r, uint32_t c) {
     bool err = false;
     std::string msg;
     return s.get_number(r, c, UINT64_MAX, err, msg);
+}
+
+template <typename Func>
+double measure_ms(Func&& fn, int runs = 10) {
+    fn(); // warm-up
+    double total = 0.0;
+    for (int i = 0; i < runs; ++i) {
+        auto t0 = std::chrono::high_resolution_clock::now();
+        fn();
+        auto t1 = std::chrono::high_resolution_clock::now();
+        total += std::chrono::duration<double, std::milli>(t1 - t0).count();
+    }
+    return total / runs;
+}
+
+void run_benchmarks() {
+    std::printf("\n=== CELVIEW AUTOMATED BENCHMARKS (avg of 10 runs) ===\n");
+    std::fflush(stdout);
+
+    volatile std::size_t sink = 0;
+
+    // 1. Lant liniar adanc (10.000 celule: A1 -> A2 -> ... -> A10000)
+    {
+        const uint32_t N = 10000;
+        Sheet s;
+        double build_ms = measure_ms([&]() {
+            s = Sheet();
+            s.set_cell(0, 0, "1");
+            for (uint32_t r = 1; r < N; ++r) {
+                s.set_cell(r, 0, "=A" + std::to_string(r) + "+1");
+            }
+        });
+
+        int toggle = 0;
+        double eval_ms = measure_ms([&]() {
+            s.set_cell(0, 0, (++toggle % 2 == 0) ? "2" : "3"); // forteaza recalcularea lantului
+            sink += s.display_text(N - 1, 0).size();
+        });
+
+        const char* path = "bench_chain.cel";
+        double save_ms = measure_ms([&]() { s.save_to_file(path); });
+        double load_ms = measure_ms([&]() {
+            Sheet s_tmp;
+            s_tmp.load_from_file(path);
+        });
+        std::remove(path);
+
+        std::printf("[Chain N=%u] Build: %.2f ms | Recalc: %.2f ms | Save: %.2f ms | Load: %.2f ms\n",
+                    N, build_ms, eval_ms, save_ms, load_ms);
+        std::fflush(stdout);
+    }
+
+    // 2. Agregare pe niveluri (10.000 intrari + 1.000 formule SUM)
+    {
+        const uint32_t N = 10000;
+        Sheet s;
+        for (uint32_t r = 0; r < N; ++r) {
+            s.set_cell(r, 0, std::to_string(r % 100));
+        }
+        for (uint32_t k = 0; k < 1000; ++k) {
+            uint32_t start = k * 10 + 1;
+            uint32_t end = start + 9;
+            s.set_cell(k, 1, "=SUM(A" + std::to_string(start) + ":A" + std::to_string(end) + ")");
+        }
+
+        int toggle = 0;
+        double recalc_ms = measure_ms([&]() {
+            s.set_cell(0, 0, (++toggle % 2 == 0) ? "99" : "100");
+            sink += s.display_text(0, 1).size();
+        });
+
+        const char* path = "bench_agg.cel";
+        double save_ms = measure_ms([&]() { s.save_to_file(path); });
+        double load_ms = measure_ms([&]() {
+            Sheet s_tmp;
+            s_tmp.load_from_file(path);
+        });
+        std::remove(path);
+
+        std::printf("[Aggregation 10k+1k] Recalc: %.2f ms | Save: %.2f ms | Load: %.2f ms\n",
+                    recalc_ms, save_ms, load_ms);
+        std::fflush(stdout);
+    }
 }
 
 int main() {
@@ -143,5 +228,9 @@ int main() {
     }
 
     std::printf("%d checks, %d failures\n", checks, failures);
+    std::fflush(stdout);
+
+    run_benchmarks();
+
     return failures ? 1 : 0;
 }

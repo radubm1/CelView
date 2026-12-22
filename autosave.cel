@@ -7,14 +7,14 @@ Min_Loss | (STR:w1 "Min_Loss")
 Final_y | (STR:w1 "Final_y")
 21 2 0 1 0 7
 Final_b | (STR:w1 "Final_b")
-1 1 0 1 0 3
-0.8 | (NUM:w1 0.8)
-0 2 0 1 0 8
-y_target | (STR:w1 "y_target")
-3 6 0 1 0 5
-delta | (STR:w1 "delta")
 0 0 0 1 0 2
 x1 | (STR:w1 "x1")
+0 2 0 1 0 8
+y_target | (STR:w1 "y_target")
+1 1 0 1 0 3
+0.8 | (NUM:w1 0.8)
+3 6 0 1 0 5
+delta | (STR:w1 "delta")
 0 1 0 1 0 2
 x2 | (STR:w1 "x2")
 1 0 0 1 0 3
