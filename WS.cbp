@@ -47,6 +47,7 @@
 					<Add directory="D:/Interfete/WS/third_party/imgui" />
 				</Compiler>
 				<Linker>
+					<Add option="-Wl,--stack,33554432" />
 					<Add library="opengl32" />
 					<Add library="gdi32" />
 					<Add library="dwmapi" />
